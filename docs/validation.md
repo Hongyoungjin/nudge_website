@@ -1,5 +1,33 @@
 # Website validation
 
+## Anonymous host compatibility (September 15, 2026)
+
+Observed directly at `https://anonymous.4open.science/w/nudge_website-2765/`:
+the host sends `Content-Security-Policy: sandbox allow-scripts allow-popups
+allow-forms allow-modals` and omits `Access-Control-Allow-Origin`. Chromium
+blocked `app.js` as an ES module and all three fonts from origin `null`.
+The replay stayed at its initial loading message; geometry downloads never
+started. This is independent of the earlier normal-host bandwidth optimization.
+
+The generated `site/app.js` is a classic IIFE bundle (esbuild 0.28.2). In an
+opaque-origin sandbox, the asset loader uses generated classic scripts carrying
+the same gzip payloads, then decompresses them with the browser API. Ordinary
+hosts retain fetch/gzip and the older-browser fallback. Fonts use embedded
+WOFF2 data in `site/style.css`. The font conversion retained all glyph names,
+character mappings and horizontal advance metrics. No source replay values,
+model coordinates, video frames, outcomes or research claims changed.
+
+`scripts/browser-anonymous-check.js`: **18 checks passed**, using the observed
+CSP header and no CORS permission on a local build. Covers all four paired
+outcomes and final-frame hold, reversed methods, linked orbit, physical wrist
+camera timing, variable-delay playback, results, fonts, no fetch/XHR, and one
+default geometry request. No application errors. Report:
+`docs/browser-anonymous-check.json`. The sandbox remains enabled throughout.
+
+The anonymous mirror must sync the committed generated bundle and asset scripts
+before this fix appears at its public URL; local policy emulation does not
+prove the remote mirror has updated.
+
 ## Completed
 
 Final browser run: **75 checks passed**, with zero page errors and zero HTTP failures. Summary: `browser-check.json`; runnable checklist: `scripts/browser-check.js`. Both methods have validated 3D replay, including after reversing the comparison.

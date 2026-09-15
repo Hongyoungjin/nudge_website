@@ -1,4 +1,5 @@
 """Small independent checks for exported public data and site references."""
+import base64
 import gzip
 import json
 import math
@@ -7,8 +8,12 @@ import struct
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
-for source in [*(root/'data').glob('*.json'), *(root/'models').glob('*/geometry.bin')]:
+for source in [*(root/'data').glob('*.json'), *(root/'models').glob('*/model.json'), *(root/'models').glob('*/geometry.bin')]:
     assert gzip.decompress(source.with_suffix(source.suffix+'.gz').read_bytes())==source.read_bytes(),f'Stale compressed asset: {source}; run npm run build'
+    script=source.with_suffix(source.suffix+'.js').read_text()
+    prefix=f'globalThis.nudgeAssets[{json.dumps(source.relative_to(root).as_posix())}]='
+    assert script.startswith(prefix) and script.endswith(';\n')
+    assert gzip.decompress(base64.b64decode(json.loads(script[len(prefix):-2])))==source.read_bytes(),f'Stale script asset: {source}'
 for path in (root/'data').glob('*.json'):
     d=json.loads(path.read_text())
     if 'frames' not in d:continue

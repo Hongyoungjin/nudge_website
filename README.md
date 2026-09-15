@@ -17,10 +17,12 @@ Open **http://127.0.0.1:4173**. Setup requires Node and Python 3; the site itsel
 is static HTML/CSS/JavaScript. The local server supports byte-range requests for
 video seeking. The repository root is the deployable website, including the
 checked-in Three.js bundle. Relative URLs also work under `/nudge_website/`.
-`npm run build` refreshes `vendor/`, generates lossless `.gz` copies of replay
-data and geometry, and creates an optional clean `dist/` export. Commit the
-compressed copies after changing or re-exporting these assets. Both viewers
-share model downloads; older browsers fall back to the original assets.
+`npm run build` generates the classic browser bundle and embedded-font CSS in
+`site/`, refreshes `vendor/`, and creates lossless `.gz` and `.js` copies of data
+and geometry. It also creates an optional clean `dist/` export. Run it after
+editing browser code, styles or replay assets; commit the generated files too.
+Both viewers share model downloads. Ordinary hosts use gzip/fetch; sandboxed
+anonymous hosts use classic script assets without needing CORS headers.
 
 `paper.pdf` is the anonymous eight-page ICRA version, copied from
 `../paper/venues/icra_2027/main.pdf` (September 14, 2026 build).
@@ -37,7 +39,32 @@ The HTML, browser scripts, videos, data and renderer are committed at the root;
 GitHub does not need to run npm. `_config.yml` includes `vendor/` (normally
 excluded by Jekyll) and excludes source assets, internal evidence and development
 files. There is no custom deployment workflow. After changing dependencies,
-run `npm ci` and `npm run build`, then commit the refreshed `vendor/` files.
+run `npm ci` and `npm run build`, then commit the refreshed generated files.
+
+## Anonymous GitHub
+
+The `/w/` host applies `Content-Security-Policy: sandbox allow-scripts
+allow-popups allow-forms allow-modals` without CORS headers. The page therefore
+uses a classic script bundle. In the sandbox, data and geometry load as gzip
+payloads inside classic scripts, and WOFF2 fonts are embedded in the stylesheet.
+All URLs stay on the anonymous host. No identified external asset host is used.
+Refresh the anonymous repository after pushing so its website receives the new
+`index.html`, `site/`, and generated data/model scripts together.
+
+`scripts/browser-anonymous-check.js` tests a local build under the observed
+sandbox/CORS policy. The original fonts are retained; WOFF2 conversion preserves
+all glyphs, character mappings and advance widths. To regenerate a WOFF2 file,
+use FontTools 4.65.0 with Brotli 1.2.0:
+
+```python
+from fontTools.ttLib import TTFont
+font = TTFont('fonts/Lato-Regular.ttf', recalcTimestamp=False)
+font.flavor = 'woff2'
+font.save('fonts/Lato-Regular.woff2')
+```
+
+Repeat for Lato Bold and TeX Gyre Pagella. FontTools is only needed when changing
+the fonts; ordinary builds use the checked-in WOFF2 files.
 
 ## Implemented
 

@@ -171,5 +171,5 @@ function drawResults(){
     const tr=document.createElement('tr');for(const text of [label,...data.map(r=>(r.success_rate*100).toFixed(1))]){const cell=document.createElement(tr.children.length?'td':'th');cell.textContent=text;tr.append(cell);}$('results-table').querySelector('tbody').append(tr);
   }
 }
-fetch('data/results.json').then(r=>{if(!r.ok)throw new Error('Results unavailable');return r.json();}).then(data=>{results=data;drawResults();}).catch(()=>{$('results-caption').textContent='Interactive chart unavailable. See the complete results in the paper.';});
+loadAsset('data/results.json').then(data=>{results=data;drawResults();}).catch(()=>{$('results-caption').textContent='Interactive chart unavailable. See the complete results in the paper.';});
 $('suite').addEventListener('change',()=>{if(results)drawResults();});

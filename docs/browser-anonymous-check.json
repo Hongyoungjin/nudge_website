@@ -1,0 +1,25 @@
+{
+  "base": "http://127.0.0.1:4174/nudge_website/",
+  "passed": 18,
+  "checks": [
+    "Page runs with the anonymous host’s opaque origin",
+    "36006: correct paired outcomes",
+    "36006: shared time and shorter-rollout hold",
+    "39002: correct paired outcomes",
+    "39002: shared time and shorter-rollout hold",
+    "39007: correct paired outcomes",
+    "39007: shared time and shorter-rollout hold",
+    "43001: correct paired outcomes",
+    "43001: shared time and shorter-rollout hold",
+    "Reversing methods preserves recorded outcome",
+    "Linked orbit works inside sandbox",
+    "Physical recording and camera switching work",
+    "Variable-delay replay plays in sandbox",
+    "Results load without fetch",
+    "Embedded fonts load without CORS",
+    "No blocked fetch or XHR requests",
+    "Default geometry downloads once",
+    "No application errors: "
+  ],
+  "errors": []
+}

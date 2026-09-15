@@ -49,7 +49,7 @@ export async function createRobot(stage, onViewChange=()=>{}) {
     if(modelName===name){++token;return;}
     const id=++token;
     if(!models.has(name))models.set(name,Promise.all([
-      fetch(`models/${name}/model.json`).then(r=>{if(!r.ok)throw new Error('Robot geometry is unavailable.');return r.json();}),
+      loadAsset(`models/${name}/model.json`),
       loadAsset(`models/${name}/geometry.bin`,'arrayBuffer')
     ]).catch(error=>{models.delete(name);throw error;}));
     const [model,buffer]=await models.get(name);
