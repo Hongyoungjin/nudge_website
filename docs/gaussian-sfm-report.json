@@ -1,0 +1,242 @@
+{
+  "status": "SfM only; Gaussian fitting follows separately",
+  "input_images": 30,
+  "samples": {
+    "cam_high/0000.png": {
+      "camera": "cam_high",
+      "frame": 0,
+      "t": 0.0
+    },
+    "cam_low/0000.png": {
+      "camera": "cam_low",
+      "frame": 0,
+      "t": 0.0
+    },
+    "cam_left_wrist/0000.png": {
+      "camera": "cam_left_wrist",
+      "frame": 0,
+      "t": 0.0
+    },
+    "cam_left_wrist/0010.png": {
+      "camera": "cam_left_wrist",
+      "frame": 10,
+      "t": 0.713247
+    },
+    "cam_left_wrist/0020.png": {
+      "camera": "cam_left_wrist",
+      "frame": 20,
+      "t": 1.05647
+    },
+    "cam_left_wrist/0030.png": {
+      "camera": "cam_left_wrist",
+      "frame": 30,
+      "t": 1.524118
+    },
+    "cam_left_wrist/0040.png": {
+      "camera": "cam_left_wrist",
+      "frame": 40,
+      "t": 1.882127
+    },
+    "cam_left_wrist/0050.png": {
+      "camera": "cam_left_wrist",
+      "frame": 50,
+      "t": 2.239369
+    },
+    "cam_left_wrist/0060.png": {
+      "camera": "cam_left_wrist",
+      "frame": 60,
+      "t": 2.654369
+    },
+    "cam_left_wrist/0070.png": {
+      "camera": "cam_left_wrist",
+      "frame": 70,
+      "t": 3.014105
+    },
+    "cam_left_wrist/0080.png": {
+      "camera": "cam_left_wrist",
+      "frame": 80,
+      "t": 3.413036
+    },
+    "cam_left_wrist/0090.png": {
+      "camera": "cam_left_wrist",
+      "frame": 90,
+      "t": 3.781182
+    },
+    "cam_left_wrist/0100.png": {
+      "camera": "cam_left_wrist",
+      "frame": 100,
+      "t": 4.142399
+    },
+    "cam_left_wrist/0110.png": {
+      "camera": "cam_left_wrist",
+      "frame": 110,
+      "t": 4.551528
+    },
+    "cam_left_wrist/0120.png": {
+      "camera": "cam_left_wrist",
+      "frame": 120,
+      "t": 4.914214
+    },
+    "cam_left_wrist/0130.png": {
+      "camera": "cam_left_wrist",
+      "frame": 130,
+      "t": 5.299471
+    },
+    "cam_left_wrist/0140.png": {
+      "camera": "cam_left_wrist",
+      "frame": 140,
+      "t": 5.674021
+    },
+    "cam_left_wrist/0150.png": {
+      "camera": "cam_left_wrist",
+      "frame": 150,
+      "t": 6.032087
+    },
+    "cam_left_wrist/0160.png": {
+      "camera": "cam_left_wrist",
+      "frame": 160,
+      "t": 6.422728
+    },
+    "cam_left_wrist/0170.png": {
+      "camera": "cam_left_wrist",
+      "frame": 170,
+      "t": 6.786735
+    },
+    "cam_left_wrist/0180.png": {
+      "camera": "cam_left_wrist",
+      "frame": 180,
+      "t": 7.188966
+    },
+    "cam_left_wrist/0190.png": {
+      "camera": "cam_left_wrist",
+      "frame": 190,
+      "t": 7.561048
+    },
+    "cam_left_wrist/0200.png": {
+      "camera": "cam_left_wrist",
+      "frame": 200,
+      "t": 7.914388
+    },
+    "cam_left_wrist/0210.png": {
+      "camera": "cam_left_wrist",
+      "frame": 210,
+      "t": 8.319338
+    },
+    "cam_left_wrist/0220.png": {
+      "camera": "cam_left_wrist",
+      "frame": 220,
+      "t": 8.679059
+    },
+    "cam_left_wrist/0230.png": {
+      "camera": "cam_left_wrist",
+      "frame": 230,
+      "t": 9.067117
+    },
+    "cam_right_wrist/0000.png": {
+      "camera": "cam_right_wrist",
+      "frame": 0,
+      "t": 0.0
+    },
+    "cam_right_wrist/0080.png": {
+      "camera": "cam_right_wrist",
+      "frame": 80,
+      "t": 3.413036
+    },
+    "cam_right_wrist/0160.png": {
+      "camera": "cam_right_wrist",
+      "frame": 160,
+      "t": 6.422728
+    },
+    "cam_right_wrist/0234.png": {
+      "camera": "cam_right_wrist",
+      "frame": 234,
+      "t": 9.305572
+    }
+  },
+  "calibration": "Estimated SIMPLE_RADIAL intrinsics and poses, arbitrary scale",
+  "limitations": [
+    "Dynamic robot and objects are not masked",
+    "Repeated frames are not independent calibration evidence",
+    "No measured camera calibration or depth"
+  ],
+  "models": [
+    {
+      "id": 0,
+      "registered_images": [
+        "cam_left_wrist/0220.png",
+        "cam_left_wrist/0230.png"
+      ],
+      "camera_coverage": {
+        "cam_left_wrist": 2
+      },
+      "points": 269,
+      "mean_reprojection_error_px": 0.5057928847947737,
+      "mean_track_length": 2.0
+    },
+    {
+      "id": 1,
+      "registered_images": [
+        "cam_left_wrist/0000.png",
+        "cam_left_wrist/0010.png",
+        "cam_left_wrist/0020.png"
+      ],
+      "camera_coverage": {
+        "cam_left_wrist": 3
+      },
+      "points": 6,
+      "mean_reprojection_error_px": 0.24108241448651194,
+      "mean_track_length": 3.0
+    },
+    {
+      "id": 2,
+      "registered_images": [
+        "cam_left_wrist/0000.png",
+        "cam_left_wrist/0010.png",
+        "cam_left_wrist/0020.png",
+        "cam_left_wrist/0170.png",
+        "cam_left_wrist/0180.png",
+        "cam_left_wrist/0190.png",
+        "cam_left_wrist/0200.png",
+        "cam_left_wrist/0210.png",
+        "cam_left_wrist/0220.png",
+        "cam_left_wrist/0230.png"
+      ],
+      "camera_coverage": {
+        "cam_left_wrist": 10
+      },
+      "points": 370,
+      "mean_reprojection_error_px": 0.7997527382461732,
+      "mean_track_length": 3.7837837837837838
+    },
+    {
+      "id": 3,
+      "registered_images": [
+        "cam_left_wrist/0080.png",
+        "cam_left_wrist/0090.png",
+        "cam_left_wrist/0100.png",
+        "cam_left_wrist/0110.png",
+        "cam_left_wrist/0120.png"
+      ],
+      "camera_coverage": {
+        "cam_left_wrist": 5
+      },
+      "points": 181,
+      "mean_reprojection_error_px": 0.7711908417566747,
+      "mean_track_length": 4.077348066298343
+    },
+    {
+      "id": 4,
+      "registered_images": [
+        "cam_left_wrist/0130.png",
+        "cam_left_wrist/0140.png",
+        "cam_left_wrist/0150.png"
+      ],
+      "camera_coverage": {
+        "cam_left_wrist": 3
+      },
+      "points": 105,
+      "mean_reprojection_error_px": 0.6474918565004185,
+      "mean_track_length": 2.5714285714285716
+    }
+  ]
+}

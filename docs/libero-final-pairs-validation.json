@@ -1,0 +1,234 @@
+[
+  {
+    "key": "libero-object-36006",
+    "gallery_pair": 2,
+    "setting": {
+      "suite": "libero_object",
+      "task_id": 2,
+      "seed": 36006,
+      "init_state_id": 6,
+      "delay_steps": 12,
+      "exec_horizon": 12,
+      "exec_mode": "option_b",
+      "bootstrap_mode": "first_chunk_from_zero",
+      "delay_profile": "fixed"
+    },
+    "checkpoint_sha256": "2fcc977731e0aa9cbc8752351dc0f4d5b3e28b71cd705eab0b059f7b49bf8347",
+    "sources": {
+      "nudge": {
+        "trace": "results/demo_larp_frozen_energy_20260908/eval/trained/libero_object/energy/traces/libero_object/d12/larp/traj/traj_2_seed36006.h5",
+        "trace_sha256": "c827aac46076885f6e604f94053eda834a0679451c282b37f45da316907366a1",
+        "replay": {
+          "frames": 115,
+          "max_eef_error_m": 1.4792101531853578e-08,
+          "mean_eef_error_m": 6.640825765085289e-09,
+          "max_gripper_error_m": 1.833913521043229e-09,
+          "recorded_success": true,
+          "replayed_success": true,
+          "mujoco": "3.6.0",
+          "robosuite": "1.4.1",
+          "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+          "threshold_m": 0.001,
+          "passed": true,
+          "action_replay_passed": true,
+          "pose_source": "validated action replay",
+          "method": "nudge"
+        }
+      },
+      "naive": {
+        "trace": "results/demo_larp_sparse_spectral_20260830/eval/confirm/libero_object/naive_async/traces/libero_object/d12/naive_async/traj/traj_2_seed36006.h5",
+        "trace_sha256": "261560bb9ab1342c2d81ec1a785c55396826f55ec515a00a244be115e170f969",
+        "replay": {
+          "frames": 280,
+          "max_eef_error_m": 1.5998461053455217e-08,
+          "mean_eef_error_m": 5.489261696999284e-09,
+          "max_gripper_error_m": 1.8545923755053373e-09,
+          "recorded_success": false,
+          "replayed_success": false,
+          "mujoco": "3.6.0",
+          "robosuite": "1.4.1",
+          "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+          "threshold_m": 0.001,
+          "passed": true,
+          "action_replay_passed": true,
+          "pose_source": "validated action replay",
+          "method": "naive"
+        }
+      }
+    }
+  },
+  {
+    "key": "libero-object-39002",
+    "gallery_pair": 4,
+    "setting": {
+      "suite": "libero_object",
+      "task_id": 5,
+      "seed": 39002,
+      "init_state_id": 2,
+      "delay_steps": 12,
+      "exec_horizon": 12,
+      "exec_mode": "option_b",
+      "bootstrap_mode": "first_chunk_from_zero",
+      "delay_profile": "fixed"
+    },
+    "checkpoint_sha256": "2fcc977731e0aa9cbc8752351dc0f4d5b3e28b71cd705eab0b059f7b49bf8347",
+    "sources": {
+      "nudge": {
+        "trace": "results/demo_larp_frozen_energy_20260908/eval/trained/libero_object/energy/traces/libero_object/d12/larp/traj/traj_5_seed39002.h5",
+        "trace_sha256": "53e272081333947b425a0be5e9c37d32021166ac28070e86649ed733ee29a1f9",
+        "replay": {
+          "frames": 126,
+          "max_eef_error_m": 1.5630702258880437e-08,
+          "mean_eef_error_m": 5.429861564081495e-09,
+          "max_gripper_error_m": 1.8601699069975552e-09,
+          "recorded_success": true,
+          "replayed_success": true,
+          "mujoco": "3.6.0",
+          "robosuite": "1.4.1",
+          "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+          "threshold_m": 0.001,
+          "passed": true,
+          "action_replay_passed": true,
+          "pose_source": "validated action replay",
+          "method": "nudge"
+        }
+      },
+      "naive": {
+        "trace": "results/demo_larp_sparse_spectral_20260830/eval/confirm/libero_object/naive_async/traces/libero_object/d12/naive_async/traj/traj_5_seed39002.h5",
+        "trace_sha256": "667526d92b64a85303e8f9812ee97f973b2dad50123499428584a92502a24a33",
+        "replay": {
+          "frames": 280,
+          "max_eef_error_m": 1.1178828739782127e-05,
+          "mean_eef_error_m": 7.667200583976581e-06,
+          "max_gripper_error_m": 0.00010667747389561145,
+          "recorded_success": false,
+          "replayed_success": false,
+          "mujoco": "3.6.0",
+          "robosuite": "1.4.1",
+          "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+          "threshold_m": 0.001,
+          "passed": true,
+          "action_replay_passed": true,
+          "pose_source": "validated action replay",
+          "method": "naive"
+        }
+      }
+    }
+  },
+  {
+    "key": "libero-object-39007",
+    "gallery_pair": 5,
+    "setting": {
+      "suite": "libero_object",
+      "task_id": 5,
+      "seed": 39007,
+      "init_state_id": 7,
+      "delay_steps": 12,
+      "exec_horizon": 12,
+      "exec_mode": "option_b",
+      "bootstrap_mode": "first_chunk_from_zero",
+      "delay_profile": "fixed"
+    },
+    "checkpoint_sha256": "2fcc977731e0aa9cbc8752351dc0f4d5b3e28b71cd705eab0b059f7b49bf8347",
+    "sources": {
+      "nudge": {
+        "trace": "results/demo_larp_frozen_energy_20260908/eval/trained/libero_object/energy/traces/libero_object/d12/larp/traj/traj_5_seed39007.h5",
+        "trace_sha256": "109ef1a7bc219cd7819264b4619b970954fe76456d27e0d041fca4ffaf565f08",
+        "replay": {
+          "frames": 127,
+          "max_eef_error_m": 1.4328998752673727e-08,
+          "mean_eef_error_m": 5.085665980327046e-09,
+          "max_gripper_error_m": 1.852928664669573e-09,
+          "recorded_success": true,
+          "replayed_success": true,
+          "mujoco": "3.6.0",
+          "robosuite": "1.4.1",
+          "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+          "threshold_m": 0.001,
+          "passed": true,
+          "action_replay_passed": true,
+          "pose_source": "validated action replay",
+          "method": "nudge"
+        }
+      },
+      "naive": {
+        "trace": "results/demo_larp_sparse_spectral_20260830/eval/confirm/libero_object/naive_async/traces/libero_object/d12/naive_async/traj/traj_5_seed39007.h5",
+        "trace_sha256": "86a997c0ef1778e7b786cd0774f758e2583760bd9c81496e2de01a534dfa1ca0",
+        "replay": {
+          "frames": 280,
+          "max_eef_error_m": 1.4973918759638648e-08,
+          "mean_eef_error_m": 3.180327864794594e-09,
+          "max_gripper_error_m": 1.8579303096011301e-09,
+          "recorded_success": false,
+          "replayed_success": false,
+          "mujoco": "3.6.0",
+          "robosuite": "1.4.1",
+          "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+          "threshold_m": 0.001,
+          "passed": true,
+          "action_replay_passed": true,
+          "pose_source": "validated action replay",
+          "method": "naive"
+        }
+      }
+    }
+  },
+  {
+    "key": "libero-object-43001",
+    "gallery_pair": 6,
+    "setting": {
+      "suite": "libero_object",
+      "task_id": 9,
+      "seed": 43001,
+      "init_state_id": 1,
+      "delay_steps": 12,
+      "exec_horizon": 12,
+      "exec_mode": "option_b",
+      "bootstrap_mode": "first_chunk_from_zero",
+      "delay_profile": "fixed"
+    },
+    "checkpoint_sha256": "2fcc977731e0aa9cbc8752351dc0f4d5b3e28b71cd705eab0b059f7b49bf8347",
+    "sources": {
+      "nudge": {
+        "trace": "results/demo_larp_frozen_energy_20260908/eval/trained/libero_object/energy/traces/libero_object/d12/larp/traj/traj_9_seed43001.h5",
+        "trace_sha256": "3191a0b065a6a2841e1692f1d70f2b7ee3336237ad5034200c3e3b9d5bf596f4",
+        "replay": {
+          "frames": 115,
+          "max_eef_error_m": 1.5866567478881558e-08,
+          "mean_eef_error_m": 6.225194452629045e-09,
+          "max_gripper_error_m": 1.8262547793468364e-09,
+          "recorded_success": true,
+          "replayed_success": true,
+          "mujoco": "3.6.0",
+          "robosuite": "1.4.1",
+          "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+          "threshold_m": 0.001,
+          "passed": true,
+          "action_replay_passed": true,
+          "pose_source": "validated action replay",
+          "method": "nudge"
+        }
+      },
+      "naive": {
+        "trace": "results/demo_larp_sparse_spectral_20260830/eval/confirm/libero_object/naive_async/traces/libero_object/d12/naive_async/traj/traj_9_seed43001.h5",
+        "trace_sha256": "7ed11b63f57151ddc601456f3fc33a671fd86902e94f84497d6081523555271f",
+        "replay": {
+          "frames": 280,
+          "max_eef_error_m": 1.5036022747641026e-08,
+          "mean_eef_error_m": 4.857549759530047e-09,
+          "max_gripper_error_m": 1.860006940135328e-09,
+          "recorded_success": false,
+          "replayed_success": false,
+          "mujoco": "3.6.0",
+          "robosuite": "1.4.1",
+          "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+          "threshold_m": 0.001,
+          "passed": true,
+          "action_replay_passed": true,
+          "pose_source": "validated action replay",
+          "method": "naive"
+        }
+      }
+    }
+  }
+]

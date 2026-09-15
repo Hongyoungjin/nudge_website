@@ -1,0 +1,158 @@
+{
+  "cameras": {
+    "cam_high": {
+      "decoded_frames": 235,
+      "fps": 30.0,
+      "width": 640.0,
+      "height": 480.0
+    },
+    "cam_low": {
+      "decoded_frames": 235,
+      "fps": 30.0,
+      "width": 640.0,
+      "height": 480.0
+    },
+    "cam_left_wrist": {
+      "decoded_frames": 235,
+      "fps": 30.0,
+      "width": 640.0,
+      "height": 480.0
+    },
+    "cam_right_wrist": {
+      "decoded_frames": 235,
+      "fps": 30.0,
+      "width": 640.0,
+      "height": 480.0
+    }
+  },
+  "pairs": [
+    {
+      "a": "cam_high",
+      "b": "cam_low",
+      "frame": 0,
+      "ratio_matches": 34,
+      "fundamental_inliers": 12
+    },
+    {
+      "a": "cam_high",
+      "b": "cam_low",
+      "frame": 70,
+      "ratio_matches": 24,
+      "fundamental_inliers": 9
+    },
+    {
+      "a": "cam_high",
+      "b": "cam_low",
+      "frame": 140,
+      "ratio_matches": 21,
+      "fundamental_inliers": 11
+    },
+    {
+      "a": "cam_high",
+      "b": "cam_left_wrist",
+      "frame": 0,
+      "ratio_matches": 24,
+      "fundamental_inliers": 11
+    },
+    {
+      "a": "cam_high",
+      "b": "cam_left_wrist",
+      "frame": 70,
+      "ratio_matches": 14,
+      "fundamental_inliers": 8
+    },
+    {
+      "a": "cam_high",
+      "b": "cam_left_wrist",
+      "frame": 140,
+      "ratio_matches": 17,
+      "fundamental_inliers": 0
+    },
+    {
+      "a": "cam_high",
+      "b": "cam_right_wrist",
+      "frame": 0,
+      "ratio_matches": 15,
+      "fundamental_inliers": 9
+    },
+    {
+      "a": "cam_high",
+      "b": "cam_right_wrist",
+      "frame": 70,
+      "ratio_matches": 5,
+      "fundamental_inliers": 0
+    },
+    {
+      "a": "cam_high",
+      "b": "cam_right_wrist",
+      "frame": 140,
+      "ratio_matches": 9,
+      "fundamental_inliers": 8
+    },
+    {
+      "a": "cam_low",
+      "b": "cam_left_wrist",
+      "frame": 0,
+      "ratio_matches": 6,
+      "fundamental_inliers": 0
+    },
+    {
+      "a": "cam_low",
+      "b": "cam_left_wrist",
+      "frame": 70,
+      "ratio_matches": 7,
+      "fundamental_inliers": 0
+    },
+    {
+      "a": "cam_low",
+      "b": "cam_left_wrist",
+      "frame": 140,
+      "ratio_matches": 4,
+      "fundamental_inliers": 0
+    },
+    {
+      "a": "cam_low",
+      "b": "cam_right_wrist",
+      "frame": 0,
+      "ratio_matches": 13,
+      "fundamental_inliers": 8
+    },
+    {
+      "a": "cam_low",
+      "b": "cam_right_wrist",
+      "frame": 70,
+      "ratio_matches": 2,
+      "fundamental_inliers": 0
+    },
+    {
+      "a": "cam_low",
+      "b": "cam_right_wrist",
+      "frame": 140,
+      "ratio_matches": 18,
+      "fundamental_inliers": 10
+    },
+    {
+      "a": "cam_left_wrist",
+      "b": "cam_right_wrist",
+      "frame": 0,
+      "ratio_matches": 29,
+      "fundamental_inliers": 11
+    },
+    {
+      "a": "cam_left_wrist",
+      "b": "cam_right_wrist",
+      "frame": 70,
+      "ratio_matches": 1,
+      "fundamental_inliers": 0
+    },
+    {
+      "a": "cam_left_wrist",
+      "b": "cam_right_wrist",
+      "frame": 140,
+      "ratio_matches": 7,
+      "fundamental_inliers": 0
+    }
+  ],
+  "calibration_available": false,
+  "conclusion": "Image matches alone do not establish metric camera poses or a valid dynamic reconstruction. Supply intrinsics, distortion, fixed-camera extrinsics, and wrist hand-eye transforms; depth or a static multi-view scan would strengthen the background reconstruction."
+}

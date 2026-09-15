@@ -1,0 +1,191 @@
+{
+  "classification": "illustrative frames from completed physical evaluation",
+  "selection": "Three matched-pose, matched-repetition pairs with Naive pickup failure and NUDGE success. Selected after evaluation to illustrate grasp failures, not to estimate their frequency. Outcomes verified against the completed evaluation export aloha_results.csv.",
+  "camera": "cam_low",
+  "crop_xyxy": [
+    0,
+    120,
+    370,
+    370
+  ],
+  "alignment": "Frames selected by closure and lift stage; not synchronized wall-clock times.",
+  "pairs": [
+    {
+      "id": "a",
+      "pose": {
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": -30,
+        "repetition": 1
+      },
+      "rows": [
+        {
+          "method": "naive",
+          "label": "Naive",
+          "trial": "outputs/real_world/evaluations/banana_cross_v2/20260914-042345-vs6_rff0/run-dadovkia",
+          "video": "outputs/real_world/evaluations/banana_cross_v2/20260914-042345-vs6_rff0/run-dadovkia/videos/cam_low.mp4",
+          "video_sha256": "601f428cabdfc80642122a1945b379575ceae3bc48a2c3ba4bc5682dbbb5570a",
+          "outcome": "failure",
+          "pickup_success": false,
+          "frames": [
+            {
+              "stage": "Closure",
+              "video_frame_index": 125,
+              "file": "aloha_rollout_naive_closure.png",
+              "sha256": "f5e0151a8def6773a07c3f1f6aac636706491d132a8bd71a21ad6fed2abfa252"
+            },
+            {
+              "stage": "Lift",
+              "video_frame_index": 154,
+              "file": "aloha_rollout_naive_lift.png",
+              "sha256": "008f5b897e28c1109b1d34575181596ef1732eca1e8fd7b470db0c72e2743f19"
+            }
+          ]
+        },
+        {
+          "method": "nudge",
+          "label": "NUDGE",
+          "trial": "outputs/real_world/evaluations/banana_cross_v2/20260914-042345-vs6_rff0/run-2k5i6f8z",
+          "video": "outputs/real_world/evaluations/banana_cross_v2/20260914-042345-vs6_rff0/run-2k5i6f8z/videos/cam_low.mp4",
+          "video_sha256": "ce131f5254e5a9cafe545f73fd7d22f5ce8d12973869d17c6a1753b7c6c093ce",
+          "outcome": "success",
+          "pickup_success": true,
+          "frames": [
+            {
+              "stage": "Closure",
+              "video_frame_index": 125,
+              "file": "aloha_rollout_nudge_closure.png",
+              "sha256": "941a0278dff160f3bf891d24fe2dea128005a93749a7857bfded9a7aed0980e4"
+            },
+            {
+              "stage": "Lift",
+              "video_frame_index": 147,
+              "file": "aloha_rollout_nudge_lift.png",
+              "sha256": "ab531d304126d7593fa0dc63a93629a8c8f6062ce0db5b5d19b4768d9f57ee89"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "pose": {
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": -30,
+        "repetition": 1
+      },
+      "rows": [
+        {
+          "method": "naive",
+          "label": "Naive",
+          "trial": "outputs/real_world/evaluations/banana_cross_v2/20260914-041304-t_mrr1zv/run-chy33ta6",
+          "video": "outputs/real_world/evaluations/banana_cross_v2/20260914-041304-t_mrr1zv/run-chy33ta6/videos/cam_low.mp4",
+          "video_sha256": "b94448f1e5299917b7d71d1f74a100a880e9aba990069e828b2b82ebaf230349",
+          "outcome": "failure",
+          "pickup_success": false,
+          "frames": [
+            {
+              "stage": "Closure",
+              "video_frame_index": 120,
+              "file": "aloha_rollout_b_naive_closure.png",
+              "sha256": "99bb90b88dd0cec5d6eef7bb3d939988f69fa3f9b9240501171df5d0ec8cc63a"
+            },
+            {
+              "stage": "Lift",
+              "video_frame_index": 155,
+              "file": "aloha_rollout_b_naive_lift.png",
+              "sha256": "cc18ffa579baa503e82232de1d8a40436a55119ec7daeaa1003b5e60ebf2444c"
+            }
+          ]
+        },
+        {
+          "method": "nudge",
+          "label": "NUDGE",
+          "trial": "outputs/real_world/evaluations/banana_cross_v2/20260914-040530-ycu92ecb/run-lujmz039",
+          "video": "outputs/real_world/evaluations/banana_cross_v2/20260914-040530-ycu92ecb/run-lujmz039/videos/cam_low.mp4",
+          "video_sha256": "0c374fa093122222828e897cc124b2f52c387e0fd841aa0042f0cc216afbc64d",
+          "outcome": "success",
+          "pickup_success": true,
+          "frames": [
+            {
+              "stage": "Closure",
+              "video_frame_index": 120,
+              "file": "aloha_rollout_b_nudge_closure.png",
+              "sha256": "375b14511543cb947d6c91a0e8c62824d3e39481e9bae7efdedd183221a0901b"
+            },
+            {
+              "stage": "Lift",
+              "video_frame_index": 130,
+              "file": "aloha_rollout_b_nudge_lift.png",
+              "sha256": "61edff2e774aa21b151103733f421aa127b0df2b99782999267d1768e3837485"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "pose": {
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": 30,
+        "repetition": 1
+      },
+      "rows": [
+        {
+          "method": "naive",
+          "label": "Naive",
+          "trial": "outputs/real_world/evaluations/banana_cross_v2/20260914-042345-vs6_rff0/run-t4a8abe9",
+          "video": "outputs/real_world/evaluations/banana_cross_v2/20260914-042345-vs6_rff0/run-t4a8abe9/videos/cam_low.mp4",
+          "video_sha256": "fdf5dcc480c24e61c676560ba4bc2eed6c93824ebad291ac5b632327b28a0774",
+          "outcome": "failure",
+          "pickup_success": false,
+          "frames": [
+            {
+              "stage": "Closure",
+              "video_frame_index": 120,
+              "file": "aloha_rollout_c_naive_closure.png",
+              "sha256": "6da222abf01044640652736d46bc8478e5b2566f96d05c497e0f1b01698136f1"
+            },
+            {
+              "stage": "Lift",
+              "video_frame_index": 155,
+              "file": "aloha_rollout_c_naive_lift.png",
+              "sha256": "14985a6e69dba1f2907f4877b3f4a0be7719486ebcea10f1e6239c8bae305be5"
+            }
+          ]
+        },
+        {
+          "method": "nudge",
+          "label": "NUDGE",
+          "trial": "outputs/real_world/evaluations/banana_cross_v2/20260914-042345-vs6_rff0/run-sqonmim0",
+          "video": "outputs/real_world/evaluations/banana_cross_v2/20260914-042345-vs6_rff0/run-sqonmim0/videos/cam_low.mp4",
+          "video_sha256": "70fd2d64ff8dbd798565aee34827557054188718ade735a70a589cd762296633",
+          "outcome": "success",
+          "pickup_success": true,
+          "frames": [
+            {
+              "stage": "Closure",
+              "video_frame_index": 125,
+              "file": "aloha_rollout_c_nudge_closure.png",
+              "sha256": "b4323d2b0190b5e9c4c4b681abf1adfbd855a690dce03af9035552710eb0fce7"
+            },
+            {
+              "stage": "Lift",
+              "video_frame_index": 155,
+              "file": "aloha_rollout_c_nudge_lift.png",
+              "sha256": "b749bcfa38e1f116b28c28050dba7c7c0959c0b2a87c43409feb111abc2ea628"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

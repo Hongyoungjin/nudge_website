@@ -1,0 +1,43 @@
+{
+  "classification": "historical demonstration-supervised LARP path pilot",
+  "selection": "naive failure / correction success; both traces complete",
+  "setting": {
+    "suite": "libero_spatial",
+    "task_id": 5,
+    "seed": 29000,
+    "init_state_id": 0,
+    "delay_steps": 8,
+    "exec_horizon": 10,
+    "exec_mode": "option_b",
+    "bootstrap_mode": "first_chunk_from_zero",
+    "delay_profile": "fixed"
+  },
+  "passed": true,
+  "initial_rgb16_mean_error": 0.00018382352941176462,
+  "sources": {
+    "nudge": {
+      "trace": "results/agreement_magnitude_overnight_20260826/traces/libero_spatial/d8/larp/task5_seed29000.h5",
+      "video": "results/agreement_magnitude_overnight_20260826/videos/libero_spatial/d8/larp/task5_seed29000_success.mp4",
+      "trace_sha256": "f478953d5c53a4d256c4c5b549ce3990af1e57354422cad2348971e66856039e",
+      "video_sha256": "2567537225d7265e241c1675fafb6ee3ceff11b91391bbe4b5060f57db8d8b69",
+      "frames": 92,
+      "outcome": "success",
+      "max_joint_error_rad": 1.1915294573228152e-07,
+      "max_rgb16_mean_error": 0.0050602652937907335,
+      "telemetry_status": "complete: all datasets decoded and robot poses validated",
+      "pose_source": "validated action replay"
+    },
+    "naive": {
+      "trace": "results/agreement_magnitude_overnight_20260826/traces/libero_spatial/d8/naive_async/task5_seed29000.h5",
+      "video": "results/agreement_magnitude_overnight_20260826/videos/libero_spatial/d8/naive_async/task5_seed29000_fail.mp4",
+      "trace_sha256": "71242f9c769a4cc09611708980b22f2ff913f22f6121e45386e7a963d3058bcf",
+      "video_sha256": "e12c3b46f15a2cfdc6a287b795403a78e0b2c3460e5e224c651cd1088c6c1bfa",
+      "frames": 280,
+      "outcome": "fail",
+      "max_joint_error_rad": 0.0,
+      "max_rgb16_mean_error": 0.0051368590879932756,
+      "telemetry_status": "complete: all datasets decoded and robot poses validated",
+      "pose_source": "recorded joints; approximate replayed objects"
+    }
+  }
+}

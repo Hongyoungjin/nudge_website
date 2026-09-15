@@ -1,0 +1,95 @@
+{
+  "note": "Internal source inventory; do not publish this manifest or data provenance as anonymous page content. Copies are byte-identical; videos are selected qualitative examples, not representative success estimates.",
+  "files": [
+    {
+      "path": "assets/figures/fig1_nudge.png",
+      "source": "paper/figure_sources/fig1_nudge.png",
+      "bytes": 57792,
+      "sha256": "4af3e850033c7907082dd30a23770b40b6b86febbccff18fe5507ce26883929d"
+    },
+    {
+      "path": "assets/figures/fig_method_overview.png",
+      "source": "paper/figure_sources/fig_method_overview.png",
+      "bytes": 169994,
+      "sha256": "91756d5905692cc8429fd9b741480832045a54ad5cfb343704a0eaaecc11351c"
+    },
+    {
+      "path": "assets/figures/fig_drift_filtering.png",
+      "source": "paper/figure_sources/fig_drift_filtering.png",
+      "bytes": 37149,
+      "sha256": "71970e13ec8b64cbdc0852ad3afd0a1bf087133b3307d765fe6b8aa44255ef47"
+    },
+    {
+      "path": "assets/figures/larp_icra_summary.png",
+      "source": "paper/figure_sources/larp_icra_summary.png",
+      "bytes": 61076,
+      "sha256": "f82123555432db4646ee6f203513ba082d7f603c18da316a3d473eb9e6478baf"
+    },
+    {
+      "path": "assets/figures/rtc_larp_confirmation.png",
+      "source": "paper/figure_sources/rtc_larp_confirmation.png",
+      "bytes": 36431,
+      "sha256": "ab02dcf305156b879b952dd4059330ce4a5574ee7171cca9e3b1ba6ebe28a874"
+    },
+    {
+      "path": "assets/figures/spatial_supervision_energy_ablation.png",
+      "source": "paper/figure_sources/spatial_supervision_energy_ablation.png",
+      "bytes": 33552,
+      "sha256": "9fd44f83901b544835cf90862bda5109c3f8eb51c3ad50c4cf34dee441528a53"
+    },
+    {
+      "path": "assets/figures/aloha_tasks.png",
+      "source": "paper/figure_sources/aloha_tasks.png",
+      "bytes": 221658,
+      "sha256": "0b5e3a2d577f33e9dea0cfd235ac3bc4bb71a4d4da8f40679a3d0468b322171d"
+    },
+    {
+      "path": "assets/figures/aloha_rollouts.png",
+      "source": "paper/figure_sources/aloha_rollouts.png",
+      "bytes": 346540,
+      "sha256": "2d2ed8a7f6a053f1d1f488d41e7170e77fab5bc236f948336aeb2d030684043d"
+    },
+    {
+      "path": "assets/figures/aloha_intervention.png",
+      "source": "paper/figure_sources/aloha_intervention.png",
+      "bytes": 55922,
+      "sha256": "596abf65066c36e56a0e3351b72556767de08283b7f0f3801dbb136a38f0555a"
+    },
+    {
+      "path": "data/larp_larp_plus.json",
+      "source": "paper/figure_sources/larp_larp_plus.json",
+      "bytes": 497996,
+      "sha256": "24a57527cd4edffdea987391a777f58ecec83314ac03726b2fc38dd051371564"
+    },
+    {
+      "path": "data/aloha_results.csv",
+      "source": "paper/figure_sources/aloha_results.csv",
+      "bytes": 28986,
+      "sha256": "3eb4a204cdbd54e2abba37d7aa376d2d1efaf4ee8ea022ea8b4d8ba8a6bf99c9"
+    },
+    {
+      "path": "data/aloha_results_provenance.json",
+      "source": "paper/figure_sources/aloha_results_provenance.json",
+      "bytes": 125052,
+      "sha256": "1943df41426a98c81b0d021e12dfe652d7c94d9fc5dc3949b9419ebf96a53666"
+    },
+    {
+      "path": "data/aloha_rollout_frames.json",
+      "source": "paper/figure_sources/aloha_rollout_frames.json",
+      "bytes": 7136,
+      "sha256": "5f3253542307c8b1d06cdc30bffac779f6531e23b12f572d085f2e4a62fc693f"
+    },
+    {
+      "path": "assets/videos/aloha_banana_naive_xpos_r3_rep1.mp4",
+      "source": "outputs/real_world/evaluations/banana_cross_v2/20260914-042345-vs6_rff0/run-dadovkia/videos/cam_low.mp4",
+      "bytes": 2113682,
+      "sha256": "601f428cabdfc80642122a1945b379575ceae3bc48a2c3ba4bc5682dbbb5570a"
+    },
+    {
+      "path": "assets/videos/aloha_banana_nudge_xpos_r3_rep1.mp4",
+      "source": "outputs/real_world/evaluations/banana_cross_v2/20260914-042345-vs6_rff0/run-2k5i6f8z/videos/cam_low.mp4",
+      "bytes": 2277500,
+      "sha256": "ce131f5254e5a9cafe545f73fd7d22f5ce8d12973869d17c6a1753b7c6c093ce"
+    }
+  ]
+}

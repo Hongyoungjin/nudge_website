@@ -1,0 +1,55 @@
+"""Small independent checks for exported public data and site references."""
+import json
+import math
+import re
+import struct
+from pathlib import Path
+
+root=Path(__file__).resolve().parents[1]/'public'
+for path in (root/'data').glob('*.json'):
+    d=json.loads(path.read_text())
+    if 'frames' not in d:continue
+    assert d['frames']
+    if not d.get('model'):
+        assert not d['steps'] and not d['chunks']
+        assert d['cameraSource']=='recorded' and d['success'] is False
+        assert all('pose' not in f and 'joints' not in f for f in d['frames'])
+        assert d['duration']==d['frames'][-1]['t']
+        for video in d['videos'].values():assert (root/video).is_file()
+        continue
+    assert d['steps']
+    model=json.loads((root/'models'/d['model']/'model.json').read_text())
+    assert d['duration']==d['frames'][-1]['t']
+    assert all(a['t']<b['t'] for a,b in zip(d['frames'],d['frames'][1:]))
+    assert all(a['t']<=b['t'] for a,b in zip(d['steps'],d['steps'][1:]))
+    for f in d['frames']:
+        assert len(f['pose'])==12*len(model['geoms'])
+        assert all(math.isfinite(v) for v in f['pose'])
+    for s in d['steps']:
+        assert s['correction']>=0 and math.isfinite(s['correction'])
+        c=next(c for c in d['chunks'] if c['source']==s['source'])
+        assert 0<=s['actionIndex']<len(c['actions'])
+    for video in d['videos'].values():assert (root/video).is_file()
+    if d.get('comparison'):
+        other=json.loads((root/'data'/f"{d['comparison']}.json").read_text())
+        assert other['comparison']==path.stem
+        assert d['setting']==other['setting']
+        if other.get('model') and d.get('poseSource','validated action replay')==other.get('poseSource','validated action replay'):assert d['frames'][0]['pose']==other['frames'][0]['pose']
+        if path.stem=='libero-pilot-nudge':assert d['success'] is True and other['success'] is False
+        assert d['label']!=other['label']
+    if d['name']=='naive':assert all(s['correction']==0 for s in d['steps'])
+for path in (root/'models').glob('*/model.json'):
+    d=json.loads(path.read_text());buffer=(path.parent/'geometry.bin').read_bytes()
+    for m in d['meshes']:
+        assert m['indexOffset']+m['indexCount']*4<=len(buffer)
+        indices=struct.unpack_from('<'+'I'*m['indexCount'],buffer,m['indexOffset'])
+        assert max(indices)<m['vertexCount']//3
+for page in root.glob('*.html'):
+    for link in re.findall(r'(?:src|href)="([^"]+)"',page.read_text()):
+        if link.startswith(('#','https:','http:')):continue
+        assert (root/link.split('#')[0]).exists(),f'Broken link in {page.name}: {link}'
+results=json.loads((root/'data/results.json').read_text())
+for row in results['trained']:
+    assert math.isclose(row['success_rate'],row['successes']/row['episodes'])
+assert not re.search(r'/home/|run-2k5|run-dado|Hongyoungjin', '\n'.join(p.read_text() for p in (root/'data').glob('*.json')))
+print('PASS: public recordings, geometry buffers, action references, results, local links, and anonymized data.')

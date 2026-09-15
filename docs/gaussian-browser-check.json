@@ -1,0 +1,19 @@
+{
+  "base": "http://127.0.0.1:4174/nudge_website/gaussian.html",
+  "passed": 11,
+  "checks": [
+    "3D scene loads only on request",
+    "Canvas keeps a stable 4:3 viewport",
+    "Gaussian scene renders nonempty image detail",
+    "All seven supported viewpoints are available",
+    "Keyboard orbit changes the rendered scene",
+    "Recorded-view selection changes the rendered scene",
+    "No mobile horizontal overflow",
+    "No page errors: ",
+    "No missing assets: ",
+    "No-JavaScript comparison image works",
+    "WebGL failure preserves static comparison"
+  ],
+  "errors": [],
+  "missing": []
+}

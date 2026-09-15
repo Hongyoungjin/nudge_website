@@ -1,0 +1,1 @@
+{"frames":92,"max_eef_error_m":5.956983118861612e-08,"mean_eef_error_m":2.519763871178425e-08,"max_gripper_error_m":1.8350407790523882e-09,"recorded_success":true,"replayed_success":true,"mujoco":"3.6.0","robosuite":"1.4.1","libero_commit":"8f1084e3132a39270c3a13ebe37270a43ece2a01","threshold_m":0.001,"passed":true,"method":"nudge"}

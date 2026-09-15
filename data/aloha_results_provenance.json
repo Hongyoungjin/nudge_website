@@ -1,0 +1,2445 @@
+{
+  "classification": "completed fixed-grid physical evaluation",
+  "source": "/home/hong/ws/LARP/outputs/real_world/evaluations/banana_cross_v2",
+  "valid_trials": 120,
+  "discarded": [
+    {
+      "method": "rtc",
+      "trial": "20260914-040530-ycu92ecb/run-oy9yya5d",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "naive_async",
+      "trial": "20260914-040530-ycu92ecb/run-yahyys4o",
+      "reason": "operator requested discard to correct mistaken failure label"
+    },
+    {
+      "method": "naive_async",
+      "trial": "20260914-041304-t_mrr1zv/run-63fpi35s",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "naive_async",
+      "trial": "20260914-041304-t_mrr1zv/run-cuajs08a",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "nudge",
+      "trial": "20260914-041304-t_mrr1zv/run-p3redpcf",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "rtc",
+      "trial": "20260914-042345-vs6_rff0/run-1_7htbcw",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "a2c2",
+      "trial": "20260914-042345-vs6_rff0/run-1ur4sk6c",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "nudge",
+      "trial": "20260914-042345-vs6_rff0/run-1y0c8mv6",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "rtc",
+      "trial": "20260914-042345-vs6_rff0/run-2epqm329",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "naive_async",
+      "trial": "20260914-042345-vs6_rff0/run-2o9nq867",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "rtc",
+      "trial": "20260914-042345-vs6_rff0/run-69rel6sz",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "nudge",
+      "trial": "20260914-042345-vs6_rff0/run-840n_6cy",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "rtc",
+      "trial": "20260914-042345-vs6_rff0/run-87awuezs",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "nudge",
+      "trial": "20260914-042345-vs6_rff0/run-8lav4430",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "nudge",
+      "trial": "20260914-042345-vs6_rff0/run-en9iwp79",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "nudge",
+      "trial": "20260914-042345-vs6_rff0/run-eyk48j31",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "rtc",
+      "trial": "20260914-042345-vs6_rff0/run-golkbn_n",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "rtc",
+      "trial": "20260914-042345-vs6_rff0/run-hmu5zxvc",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "nudge",
+      "trial": "20260914-042345-vs6_rff0/run-l5ha787a",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "rtc",
+      "trial": "20260914-042345-vs6_rff0/run-lakm__ry",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "naive_async",
+      "trial": "20260914-042345-vs6_rff0/run-t_v_9kef",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "naive_async",
+      "trial": "20260914-042345-vs6_rff0/run-wcwwu8si",
+      "reason": "operator discarded robot/setup malfunction"
+    },
+    {
+      "method": "naive_async",
+      "trial": "20260914-042345-vs6_rff0/run-y6z8q9j6",
+      "reason": "operator discarded robot/setup malfunction"
+    }
+  ],
+  "checkpoint": "hf:yhong96/aloha2_smolvla_banana_v2@558170cf34a8a5c83e5ce68944846186a82a4b80;actions=delta_joint_v1;dtype=float32",
+  "contract": {
+    "settings": {
+      "aloha_root": "~/interbotix_ws/src/aloha",
+      "safety_config": "configs/aloha_task_safety.json",
+      "model_id": "yhong96/aloha2_smolvla_banana_v2",
+      "task": "pick up the banana with the left arm and insert it in the box",
+      "backend": "smolvla",
+      "dtype": "float32",
+      "policy_device": "cuda",
+      "ros_env": "aloha",
+      "policy_env": "larp-aloha-policy",
+      "ssh_host": "",
+      "remote_policy_port": 8766,
+      "steps": 20000,
+      "exec_horizon": 25,
+      "query_lead_steps": 25,
+      "delay_norm": 20.0,
+      "larp_checkpoint": null,
+      "larp_device": "cuda",
+      "move_seconds": 1.0,
+      "gripper_seconds": 0.5,
+      "settle_seconds": 5.0
+    },
+    "heads": {
+      "nudge": {
+        "source": "yhong96/aloha2_smolvla_banana_v2_nudge",
+        "checkpoint": "/media/hong/home/hf/hub/models--yhong96--aloha2_smolvla_banana_v2_nudge/snapshots/2160db6efe5d897cf5d8c510473b25296f2c1740/best.pt",
+        "identity": "hf:yhong96/aloha2_smolvla_banana_v2_nudge@2160db6efe5d897cf5d8c510473b25296f2c1740/best.pt;sha256:236d4ba12f666d41810ac09d0d258b359fe23a05bf1ed8309052b8317e856a90",
+        "sha256": "236d4ba12f666d41810ac09d0d258b359fe23a05bf1ed8309052b8317e856a90"
+      },
+      "a2c2": {
+        "source": "yhong96/aloha2_smolvla_banana_v2_a2c2",
+        "checkpoint": "/media/hong/home/hf/hub/models--yhong96--aloha2_smolvla_banana_v2_a2c2/snapshots/77acae6effb0563d9b1e07fe7b3f14a460ee4bbe/best.pt",
+        "identity": "hf:yhong96/aloha2_smolvla_banana_v2_a2c2@77acae6effb0563d9b1e07fe7b3f14a460ee4bbe/best.pt;sha256:a12572d0a3411e69da0fbe407db55e778b96be294f19bea49d25ab0b068c032b",
+        "sha256": "a12572d0a3411e69da0fbe407db55e778b96be294f19bea49d25ab0b068c032b"
+      }
+    },
+    "trials": [
+      {
+        "index": 0,
+        "position_id": "xneg",
+        "rotation_id": "r1",
+        "pose_id": "xneg-r1",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "naive_async"
+      },
+      {
+        "index": 1,
+        "position_id": "xneg",
+        "rotation_id": "r1",
+        "pose_id": "xneg-r1",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "rtc"
+      },
+      {
+        "index": 2,
+        "position_id": "xneg",
+        "rotation_id": "r1",
+        "pose_id": "xneg-r1",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "a2c2"
+      },
+      {
+        "index": 3,
+        "position_id": "xneg",
+        "rotation_id": "r1",
+        "pose_id": "xneg-r1",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "nudge"
+      },
+      {
+        "index": 4,
+        "position_id": "xneg",
+        "rotation_id": "r2",
+        "pose_id": "xneg-r2",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "rtc"
+      },
+      {
+        "index": 5,
+        "position_id": "xneg",
+        "rotation_id": "r2",
+        "pose_id": "xneg-r2",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "a2c2"
+      },
+      {
+        "index": 6,
+        "position_id": "xneg",
+        "rotation_id": "r2",
+        "pose_id": "xneg-r2",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "nudge"
+      },
+      {
+        "index": 7,
+        "position_id": "xneg",
+        "rotation_id": "r2",
+        "pose_id": "xneg-r2",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "naive_async"
+      },
+      {
+        "index": 8,
+        "position_id": "xneg",
+        "rotation_id": "r3",
+        "pose_id": "xneg-r3",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "a2c2"
+      },
+      {
+        "index": 9,
+        "position_id": "xneg",
+        "rotation_id": "r3",
+        "pose_id": "xneg-r3",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "nudge"
+      },
+      {
+        "index": 10,
+        "position_id": "xneg",
+        "rotation_id": "r3",
+        "pose_id": "xneg-r3",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "naive_async"
+      },
+      {
+        "index": 11,
+        "position_id": "xneg",
+        "rotation_id": "r3",
+        "pose_id": "xneg-r3",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "rtc"
+      },
+      {
+        "index": 12,
+        "position_id": "center",
+        "rotation_id": "r1",
+        "pose_id": "center-r1",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "nudge"
+      },
+      {
+        "index": 13,
+        "position_id": "center",
+        "rotation_id": "r1",
+        "pose_id": "center-r1",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "naive_async"
+      },
+      {
+        "index": 14,
+        "position_id": "center",
+        "rotation_id": "r1",
+        "pose_id": "center-r1",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "rtc"
+      },
+      {
+        "index": 15,
+        "position_id": "center",
+        "rotation_id": "r1",
+        "pose_id": "center-r1",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "a2c2"
+      },
+      {
+        "index": 16,
+        "position_id": "center",
+        "rotation_id": "r2",
+        "pose_id": "center-r2",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "naive_async"
+      },
+      {
+        "index": 17,
+        "position_id": "center",
+        "rotation_id": "r2",
+        "pose_id": "center-r2",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "rtc"
+      },
+      {
+        "index": 18,
+        "position_id": "center",
+        "rotation_id": "r2",
+        "pose_id": "center-r2",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "a2c2"
+      },
+      {
+        "index": 19,
+        "position_id": "center",
+        "rotation_id": "r2",
+        "pose_id": "center-r2",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "nudge"
+      },
+      {
+        "index": 20,
+        "position_id": "center",
+        "rotation_id": "r3",
+        "pose_id": "center-r3",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "rtc"
+      },
+      {
+        "index": 21,
+        "position_id": "center",
+        "rotation_id": "r3",
+        "pose_id": "center-r3",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "a2c2"
+      },
+      {
+        "index": 22,
+        "position_id": "center",
+        "rotation_id": "r3",
+        "pose_id": "center-r3",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "nudge"
+      },
+      {
+        "index": 23,
+        "position_id": "center",
+        "rotation_id": "r3",
+        "pose_id": "center-r3",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "naive_async"
+      },
+      {
+        "index": 24,
+        "position_id": "xpos",
+        "rotation_id": "r1",
+        "pose_id": "xpos-r1",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "a2c2"
+      },
+      {
+        "index": 25,
+        "position_id": "xpos",
+        "rotation_id": "r1",
+        "pose_id": "xpos-r1",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "nudge"
+      },
+      {
+        "index": 26,
+        "position_id": "xpos",
+        "rotation_id": "r1",
+        "pose_id": "xpos-r1",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "naive_async"
+      },
+      {
+        "index": 27,
+        "position_id": "xpos",
+        "rotation_id": "r1",
+        "pose_id": "xpos-r1",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "rtc"
+      },
+      {
+        "index": 28,
+        "position_id": "xpos",
+        "rotation_id": "r2",
+        "pose_id": "xpos-r2",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "nudge"
+      },
+      {
+        "index": 29,
+        "position_id": "xpos",
+        "rotation_id": "r2",
+        "pose_id": "xpos-r2",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "naive_async"
+      },
+      {
+        "index": 30,
+        "position_id": "xpos",
+        "rotation_id": "r2",
+        "pose_id": "xpos-r2",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "rtc"
+      },
+      {
+        "index": 31,
+        "position_id": "xpos",
+        "rotation_id": "r2",
+        "pose_id": "xpos-r2",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "a2c2"
+      },
+      {
+        "index": 32,
+        "position_id": "xpos",
+        "rotation_id": "r3",
+        "pose_id": "xpos-r3",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "naive_async"
+      },
+      {
+        "index": 33,
+        "position_id": "xpos",
+        "rotation_id": "r3",
+        "pose_id": "xpos-r3",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "rtc"
+      },
+      {
+        "index": 34,
+        "position_id": "xpos",
+        "rotation_id": "r3",
+        "pose_id": "xpos-r3",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "a2c2"
+      },
+      {
+        "index": 35,
+        "position_id": "xpos",
+        "rotation_id": "r3",
+        "pose_id": "xpos-r3",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "nudge"
+      },
+      {
+        "index": 36,
+        "position_id": "yneg",
+        "rotation_id": "r1",
+        "pose_id": "yneg-r1",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "rtc"
+      },
+      {
+        "index": 37,
+        "position_id": "yneg",
+        "rotation_id": "r1",
+        "pose_id": "yneg-r1",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "a2c2"
+      },
+      {
+        "index": 38,
+        "position_id": "yneg",
+        "rotation_id": "r1",
+        "pose_id": "yneg-r1",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "nudge"
+      },
+      {
+        "index": 39,
+        "position_id": "yneg",
+        "rotation_id": "r1",
+        "pose_id": "yneg-r1",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "naive_async"
+      },
+      {
+        "index": 40,
+        "position_id": "yneg",
+        "rotation_id": "r2",
+        "pose_id": "yneg-r2",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "a2c2"
+      },
+      {
+        "index": 41,
+        "position_id": "yneg",
+        "rotation_id": "r2",
+        "pose_id": "yneg-r2",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "nudge"
+      },
+      {
+        "index": 42,
+        "position_id": "yneg",
+        "rotation_id": "r2",
+        "pose_id": "yneg-r2",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "naive_async"
+      },
+      {
+        "index": 43,
+        "position_id": "yneg",
+        "rotation_id": "r2",
+        "pose_id": "yneg-r2",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "rtc"
+      },
+      {
+        "index": 44,
+        "position_id": "yneg",
+        "rotation_id": "r3",
+        "pose_id": "yneg-r3",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "nudge"
+      },
+      {
+        "index": 45,
+        "position_id": "yneg",
+        "rotation_id": "r3",
+        "pose_id": "yneg-r3",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "naive_async"
+      },
+      {
+        "index": 46,
+        "position_id": "yneg",
+        "rotation_id": "r3",
+        "pose_id": "yneg-r3",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "rtc"
+      },
+      {
+        "index": 47,
+        "position_id": "yneg",
+        "rotation_id": "r3",
+        "pose_id": "yneg-r3",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "a2c2"
+      },
+      {
+        "index": 48,
+        "position_id": "ypos",
+        "rotation_id": "r1",
+        "pose_id": "ypos-r1",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "naive_async"
+      },
+      {
+        "index": 49,
+        "position_id": "ypos",
+        "rotation_id": "r1",
+        "pose_id": "ypos-r1",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "rtc"
+      },
+      {
+        "index": 50,
+        "position_id": "ypos",
+        "rotation_id": "r1",
+        "pose_id": "ypos-r1",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "a2c2"
+      },
+      {
+        "index": 51,
+        "position_id": "ypos",
+        "rotation_id": "r1",
+        "pose_id": "ypos-r1",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "nudge"
+      },
+      {
+        "index": 52,
+        "position_id": "ypos",
+        "rotation_id": "r2",
+        "pose_id": "ypos-r2",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "rtc"
+      },
+      {
+        "index": 53,
+        "position_id": "ypos",
+        "rotation_id": "r2",
+        "pose_id": "ypos-r2",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "a2c2"
+      },
+      {
+        "index": 54,
+        "position_id": "ypos",
+        "rotation_id": "r2",
+        "pose_id": "ypos-r2",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "nudge"
+      },
+      {
+        "index": 55,
+        "position_id": "ypos",
+        "rotation_id": "r2",
+        "pose_id": "ypos-r2",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "naive_async"
+      },
+      {
+        "index": 56,
+        "position_id": "ypos",
+        "rotation_id": "r3",
+        "pose_id": "ypos-r3",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "a2c2"
+      },
+      {
+        "index": 57,
+        "position_id": "ypos",
+        "rotation_id": "r3",
+        "pose_id": "ypos-r3",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "nudge"
+      },
+      {
+        "index": 58,
+        "position_id": "ypos",
+        "rotation_id": "r3",
+        "pose_id": "ypos-r3",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "naive_async"
+      },
+      {
+        "index": 59,
+        "position_id": "ypos",
+        "rotation_id": "r3",
+        "pose_id": "ypos-r3",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 1,
+        "method": "rtc"
+      },
+      {
+        "index": 60,
+        "position_id": "xneg",
+        "rotation_id": "r1",
+        "pose_id": "xneg-r1",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "rtc"
+      },
+      {
+        "index": 61,
+        "position_id": "xneg",
+        "rotation_id": "r1",
+        "pose_id": "xneg-r1",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "a2c2"
+      },
+      {
+        "index": 62,
+        "position_id": "xneg",
+        "rotation_id": "r1",
+        "pose_id": "xneg-r1",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "nudge"
+      },
+      {
+        "index": 63,
+        "position_id": "xneg",
+        "rotation_id": "r1",
+        "pose_id": "xneg-r1",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "naive_async"
+      },
+      {
+        "index": 64,
+        "position_id": "xneg",
+        "rotation_id": "r2",
+        "pose_id": "xneg-r2",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "a2c2"
+      },
+      {
+        "index": 65,
+        "position_id": "xneg",
+        "rotation_id": "r2",
+        "pose_id": "xneg-r2",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "nudge"
+      },
+      {
+        "index": 66,
+        "position_id": "xneg",
+        "rotation_id": "r2",
+        "pose_id": "xneg-r2",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "naive_async"
+      },
+      {
+        "index": 67,
+        "position_id": "xneg",
+        "rotation_id": "r2",
+        "pose_id": "xneg-r2",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "rtc"
+      },
+      {
+        "index": 68,
+        "position_id": "xneg",
+        "rotation_id": "r3",
+        "pose_id": "xneg-r3",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "nudge"
+      },
+      {
+        "index": 69,
+        "position_id": "xneg",
+        "rotation_id": "r3",
+        "pose_id": "xneg-r3",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "naive_async"
+      },
+      {
+        "index": 70,
+        "position_id": "xneg",
+        "rotation_id": "r3",
+        "pose_id": "xneg-r3",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "rtc"
+      },
+      {
+        "index": 71,
+        "position_id": "xneg",
+        "rotation_id": "r3",
+        "pose_id": "xneg-r3",
+        "position_xy_cm": [
+          -9,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "a2c2"
+      },
+      {
+        "index": 72,
+        "position_id": "center",
+        "rotation_id": "r1",
+        "pose_id": "center-r1",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "naive_async"
+      },
+      {
+        "index": 73,
+        "position_id": "center",
+        "rotation_id": "r1",
+        "pose_id": "center-r1",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "rtc"
+      },
+      {
+        "index": 74,
+        "position_id": "center",
+        "rotation_id": "r1",
+        "pose_id": "center-r1",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "a2c2"
+      },
+      {
+        "index": 75,
+        "position_id": "center",
+        "rotation_id": "r1",
+        "pose_id": "center-r1",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "nudge"
+      },
+      {
+        "index": 76,
+        "position_id": "center",
+        "rotation_id": "r2",
+        "pose_id": "center-r2",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "rtc"
+      },
+      {
+        "index": 77,
+        "position_id": "center",
+        "rotation_id": "r2",
+        "pose_id": "center-r2",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "a2c2"
+      },
+      {
+        "index": 78,
+        "position_id": "center",
+        "rotation_id": "r2",
+        "pose_id": "center-r2",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "nudge"
+      },
+      {
+        "index": 79,
+        "position_id": "center",
+        "rotation_id": "r2",
+        "pose_id": "center-r2",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "naive_async"
+      },
+      {
+        "index": 80,
+        "position_id": "center",
+        "rotation_id": "r3",
+        "pose_id": "center-r3",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "a2c2"
+      },
+      {
+        "index": 81,
+        "position_id": "center",
+        "rotation_id": "r3",
+        "pose_id": "center-r3",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "nudge"
+      },
+      {
+        "index": 82,
+        "position_id": "center",
+        "rotation_id": "r3",
+        "pose_id": "center-r3",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "naive_async"
+      },
+      {
+        "index": 83,
+        "position_id": "center",
+        "rotation_id": "r3",
+        "pose_id": "center-r3",
+        "position_xy_cm": [
+          0,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "rtc"
+      },
+      {
+        "index": 84,
+        "position_id": "xpos",
+        "rotation_id": "r1",
+        "pose_id": "xpos-r1",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "nudge"
+      },
+      {
+        "index": 85,
+        "position_id": "xpos",
+        "rotation_id": "r1",
+        "pose_id": "xpos-r1",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "naive_async"
+      },
+      {
+        "index": 86,
+        "position_id": "xpos",
+        "rotation_id": "r1",
+        "pose_id": "xpos-r1",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "rtc"
+      },
+      {
+        "index": 87,
+        "position_id": "xpos",
+        "rotation_id": "r1",
+        "pose_id": "xpos-r1",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "a2c2"
+      },
+      {
+        "index": 88,
+        "position_id": "xpos",
+        "rotation_id": "r2",
+        "pose_id": "xpos-r2",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "naive_async"
+      },
+      {
+        "index": 89,
+        "position_id": "xpos",
+        "rotation_id": "r2",
+        "pose_id": "xpos-r2",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "rtc"
+      },
+      {
+        "index": 90,
+        "position_id": "xpos",
+        "rotation_id": "r2",
+        "pose_id": "xpos-r2",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "a2c2"
+      },
+      {
+        "index": 91,
+        "position_id": "xpos",
+        "rotation_id": "r2",
+        "pose_id": "xpos-r2",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "nudge"
+      },
+      {
+        "index": 92,
+        "position_id": "xpos",
+        "rotation_id": "r3",
+        "pose_id": "xpos-r3",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "rtc"
+      },
+      {
+        "index": 93,
+        "position_id": "xpos",
+        "rotation_id": "r3",
+        "pose_id": "xpos-r3",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "a2c2"
+      },
+      {
+        "index": 94,
+        "position_id": "xpos",
+        "rotation_id": "r3",
+        "pose_id": "xpos-r3",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "nudge"
+      },
+      {
+        "index": 95,
+        "position_id": "xpos",
+        "rotation_id": "r3",
+        "pose_id": "xpos-r3",
+        "position_xy_cm": [
+          9,
+          0
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "naive_async"
+      },
+      {
+        "index": 96,
+        "position_id": "yneg",
+        "rotation_id": "r1",
+        "pose_id": "yneg-r1",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "a2c2"
+      },
+      {
+        "index": 97,
+        "position_id": "yneg",
+        "rotation_id": "r1",
+        "pose_id": "yneg-r1",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "nudge"
+      },
+      {
+        "index": 98,
+        "position_id": "yneg",
+        "rotation_id": "r1",
+        "pose_id": "yneg-r1",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "naive_async"
+      },
+      {
+        "index": 99,
+        "position_id": "yneg",
+        "rotation_id": "r1",
+        "pose_id": "yneg-r1",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "rtc"
+      },
+      {
+        "index": 100,
+        "position_id": "yneg",
+        "rotation_id": "r2",
+        "pose_id": "yneg-r2",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "nudge"
+      },
+      {
+        "index": 101,
+        "position_id": "yneg",
+        "rotation_id": "r2",
+        "pose_id": "yneg-r2",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "naive_async"
+      },
+      {
+        "index": 102,
+        "position_id": "yneg",
+        "rotation_id": "r2",
+        "pose_id": "yneg-r2",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "rtc"
+      },
+      {
+        "index": 103,
+        "position_id": "yneg",
+        "rotation_id": "r2",
+        "pose_id": "yneg-r2",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "a2c2"
+      },
+      {
+        "index": 104,
+        "position_id": "yneg",
+        "rotation_id": "r3",
+        "pose_id": "yneg-r3",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "naive_async"
+      },
+      {
+        "index": 105,
+        "position_id": "yneg",
+        "rotation_id": "r3",
+        "pose_id": "yneg-r3",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "rtc"
+      },
+      {
+        "index": 106,
+        "position_id": "yneg",
+        "rotation_id": "r3",
+        "pose_id": "yneg-r3",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "a2c2"
+      },
+      {
+        "index": 107,
+        "position_id": "yneg",
+        "rotation_id": "r3",
+        "pose_id": "yneg-r3",
+        "position_xy_cm": [
+          0,
+          -8
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "nudge"
+      },
+      {
+        "index": 108,
+        "position_id": "ypos",
+        "rotation_id": "r1",
+        "pose_id": "ypos-r1",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "rtc"
+      },
+      {
+        "index": 109,
+        "position_id": "ypos",
+        "rotation_id": "r1",
+        "pose_id": "ypos-r1",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "a2c2"
+      },
+      {
+        "index": 110,
+        "position_id": "ypos",
+        "rotation_id": "r1",
+        "pose_id": "ypos-r1",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "nudge"
+      },
+      {
+        "index": 111,
+        "position_id": "ypos",
+        "rotation_id": "r1",
+        "pose_id": "ypos-r1",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": 30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "naive_async"
+      },
+      {
+        "index": 112,
+        "position_id": "ypos",
+        "rotation_id": "r2",
+        "pose_id": "ypos-r2",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "a2c2"
+      },
+      {
+        "index": 113,
+        "position_id": "ypos",
+        "rotation_id": "r2",
+        "pose_id": "ypos-r2",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "nudge"
+      },
+      {
+        "index": 114,
+        "position_id": "ypos",
+        "rotation_id": "r2",
+        "pose_id": "ypos-r2",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "naive_async"
+      },
+      {
+        "index": 115,
+        "position_id": "ypos",
+        "rotation_id": "r2",
+        "pose_id": "ypos-r2",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": 0,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "rtc"
+      },
+      {
+        "index": 116,
+        "position_id": "ypos",
+        "rotation_id": "r3",
+        "pose_id": "ypos-r3",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "nudge"
+      },
+      {
+        "index": 117,
+        "position_id": "ypos",
+        "rotation_id": "r3",
+        "pose_id": "ypos-r3",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "naive_async"
+      },
+      {
+        "index": 118,
+        "position_id": "ypos",
+        "rotation_id": "r3",
+        "pose_id": "ypos-r3",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "rtc"
+      },
+      {
+        "index": 119,
+        "position_id": "ypos",
+        "rotation_id": "r3",
+        "pose_id": "ypos-r3",
+        "position_xy_cm": [
+          0,
+          8
+        ],
+        "yaw_deg": -30,
+        "pose_reference": "Table-plane offsets from the marked center; yaw relative to the marked zero orientation",
+        "repetition": 2,
+        "method": "a2c2"
+      }
+    ],
+    "task_id": "yhong96/aloha2_banana_insertion",
+    "duration_s": 10.0,
+    "policy_delay_ms": 0,
+    "rtc_inference_delay": 25,
+    "rtc_max_guidance_weight": 10.0,
+    "policy_location": "local",
+    "label_schema": "pickup_insertion_v1",
+    "safety": {
+      "approved_for_motion": true,
+      "arm_max_speed_deg_s": 100.0,
+      "gripper_max_speed_per_s": null,
+      "arm_motor_profile_ms": 100,
+      "arm_motor_acceleration_ms": 50,
+      "provenance": {
+        "source": "operator_selected_speed_caps",
+        "units": "arm_max_speed_deg_s: degrees/second; gripper_max_speed_per_s: normalized units/second; null = uncapped",
+        "demonstration_position_and_gap_limits": false
+      }
+    }
+  },
+  "source_sha256": {
+    "20260914-040530-ycu92ecb/run-221w4b1k/trial.json": "08b9f9943bdabf4e5c0c1b0ff376775f1e40ba893d86242d406c6f39791c481f",
+    "20260914-040530-ycu92ecb/run-221w4b1k/outcome.json": "517b884105a77ed88f7a8cbe88306c3300c5224518907ed19b1e3a0f70dc9e85",
+    "20260914-040530-ycu92ecb/run-221w4b1k/metrics.json": "fa07c7180b99adcb308832edd2937315283826208f5c3dceeeb1626cbda0fcfd",
+    "20260914-040530-ycu92ecb/run-221w4b1k/steps.jsonl": "242e08e1372b9d544eae1ee813829196c31de723aa244e4134472bf17331587c",
+    "20260914-040530-ycu92ecb/run-94joaf_m/trial.json": "acb1f72a1367fbed0f3b1dd0eed85836b931e60ad5b428853dd61c9b978a9c67",
+    "20260914-040530-ycu92ecb/run-94joaf_m/outcome.json": "bf018aa53445ab372210d7b24f9b973f6b054bf443ebdf489e3c1d0b0f8d6808",
+    "20260914-040530-ycu92ecb/run-94joaf_m/metrics.json": "0f3685ce54a5892580948b8321eed52e6170418494f8d588b7bf2324073dcea9",
+    "20260914-040530-ycu92ecb/run-94joaf_m/steps.jsonl": "4084b9c4f810695c0b2a1489bf4a1ddf27c8e802829bf825a6ac2b56c5882b15",
+    "20260914-040530-ycu92ecb/run-ec_buryh/trial.json": "ff8e4e4e1341d96c9109e1a5bb09f83ab9f6de3f9dcec4f29e0f0a2355590c8d",
+    "20260914-040530-ycu92ecb/run-ec_buryh/outcome.json": "73c1e9669353a046be118af97f53badee1bee3d7a3f3459aaf8d71bc917588d5",
+    "20260914-040530-ycu92ecb/run-ec_buryh/metrics.json": "fb9ebe298c03d7166b4bd9e0e4992890018131008f4e58455fb2d1656487b7c0",
+    "20260914-040530-ycu92ecb/run-ec_buryh/steps.jsonl": "8a9c999937661ea75b5885788e84ca82dae8df414a5ef38b36dc4a3807b86068",
+    "20260914-040530-ycu92ecb/run-ft7i69w8/trial.json": "b000027be3b0085c917fc160807e20a06ad942101b437ce10ab49570e8906de6",
+    "20260914-040530-ycu92ecb/run-ft7i69w8/outcome.json": "278d2804608bf9d5e558a51f44876c553d5a8902ded1a053ae8af6387a6099a1",
+    "20260914-040530-ycu92ecb/run-ft7i69w8/metrics.json": "12d8110dd1114e3d6f2404956782764193c6585ac036a72353593dcc16664fbb",
+    "20260914-040530-ycu92ecb/run-ft7i69w8/steps.jsonl": "be03ca5cbb480e4e5e4269736747fe39ba62914858a82fa4e2707eb270a05e54",
+    "20260914-040530-ycu92ecb/run-j4ukl3d5/trial.json": "3b32540b2769fb9a5319a87d802b182a7c1a987243dc91bdeaeea3b1906d6854",
+    "20260914-040530-ycu92ecb/run-j4ukl3d5/outcome.json": "85443c57aab96052fb68d3b6d3d87d4a588d3954d1f2d130bb17bdd7bd290366",
+    "20260914-040530-ycu92ecb/run-j4ukl3d5/metrics.json": "b4cf55350f2c6afc76e195ec105cee439bdce666b588d1158a199fc7f6d4c992",
+    "20260914-040530-ycu92ecb/run-j4ukl3d5/steps.jsonl": "c519837b5ebe5ce38accf868a6002dc832773a4c28d0ed344572297a68dc297e",
+    "20260914-040530-ycu92ecb/run-lujmz039/trial.json": "965d82f5654c6b241b753e361057e04f365f02a72dc5dab8350db8d6af752845",
+    "20260914-040530-ycu92ecb/run-lujmz039/outcome.json": "f6d0cb66ce619892aad656a9fe017761107bbb8c2845df55923732ec6a9dfa41",
+    "20260914-040530-ycu92ecb/run-lujmz039/metrics.json": "c46ce675e3b0cdf6fc2bc6948c56df8daaabb5ba42fe73476d67e2f1bf507251",
+    "20260914-040530-ycu92ecb/run-lujmz039/steps.jsonl": "cca92e36184d6596986f345ab9b018efa10f3fff30a43a82d94cfd7dbc7af9f8",
+    "20260914-040530-ycu92ecb/run-oy9yya5d/trial.json": "24b4c4f967e79291f578b9998c683676e78554f1c630b9d7e56bb4f058a4fe12",
+    "20260914-040530-ycu92ecb/run-oy9yya5d/outcome.json": "f58eac44ebc0047a9b94ebd4af64c4d221830454efffe76e9f8a01e709aa625f",
+    "20260914-040530-ycu92ecb/run-oy9yya5d/metrics.json": "e28e38c52c917adf763f40599449a2cb088d028a1a2f3841a56cd444628713d5",
+    "20260914-040530-ycu92ecb/run-oy9yya5d/steps.jsonl": "58c53f58d26db5bd2d0d9bac46d622275298d46836f38b2d5a6cc36acc5afe0c",
+    "20260914-040530-ycu92ecb/run-vzle9mbh/trial.json": "a21ba92c5e4f88e66b961ec97cf51ccddd50b7206febd5baa1930f40f95a68d2",
+    "20260914-040530-ycu92ecb/run-vzle9mbh/outcome.json": "81670abf18b5d491459bac21ad73f39e0c37f101e854148d8342e2f94c50fc12",
+    "20260914-040530-ycu92ecb/run-vzle9mbh/metrics.json": "bab6650a4afa23f34fb6db07218b68a2511b9e3fad1ff09369f7630b58741c9f",
+    "20260914-040530-ycu92ecb/run-vzle9mbh/steps.jsonl": "7b5d59c8eb5aa2690e287fe4b7f169a3a613604bb598660e36ca896b1e85349c",
+    "20260914-040530-ycu92ecb/run-wji_sh52/trial.json": "e82bbeda5bf3bac1f5f86c252327352e91e4c9cd56d7824f7c458f1037c26f70",
+    "20260914-040530-ycu92ecb/run-wji_sh52/outcome.json": "1a329c3c8738ad617dfcdf17013f308933c896e4965a5fb96ced35d4ed3fd1ea",
+    "20260914-040530-ycu92ecb/run-wji_sh52/metrics.json": "ab53b3c9750998770c6c1dc380f4e4bb5cb85e29ca841be0576b3b45bc5a4eab",
+    "20260914-040530-ycu92ecb/run-wji_sh52/steps.jsonl": "4df31f8204f5b01be99c51ff9f3f285ad91c4ce2a1c0efcfbce5eb79a14174d2",
+    "20260914-040530-ycu92ecb/run-yahyys4o/trial.json": "50c618e91403423c43b49b9ffa1e3c9696c22261eb3873b14515049fb995d374",
+    "20260914-040530-ycu92ecb/run-yahyys4o/outcome.json": "5c24f60c99ef8a7ec5f414a3c98f63b38484c9a178818f14c4a9a6687410acac",
+    "20260914-040530-ycu92ecb/run-yahyys4o/metrics.json": "c089358962777be5a9259e0b103d41ab69ad664686fe3dd8caa230be491fb54f",
+    "20260914-040530-ycu92ecb/run-yahyys4o/steps.jsonl": "b6f8aaf863d5699df93694cae690992761f2e0580c9696cf636e7b8bcb91b97f",
+    "20260914-040530-ycu92ecb/run-ysjcp5x4/trial.json": "605b79483b7dbc8e599318da661178d6d04d19157051683ef897715b9b0347de",
+    "20260914-040530-ycu92ecb/run-ysjcp5x4/outcome.json": "437a581840405e5133a5b49c09d5dc7ac8c0bb897aed002aafa7dfa5d6e19a4d",
+    "20260914-040530-ycu92ecb/run-ysjcp5x4/metrics.json": "9a0e773ff2da236ff7e11ac3484dce7cc2e2ff8e4c4c56096f23f7d006075b88",
+    "20260914-040530-ycu92ecb/run-ysjcp5x4/steps.jsonl": "af6419728bc3a51cd06501745f7490fd9f451c44fa228dfe52007feeaa7e069a",
+    "20260914-040530-ycu92ecb/run-zhcd40qf/trial.json": "a9db299cba346d8a93468f16a457e3991640f2d1d9d5bcecb7da662157dbc2df",
+    "20260914-040530-ycu92ecb/run-zhcd40qf/outcome.json": "691873cf2cd422dbb8fe4bd302688fda7090483917bba350ffe4dcae51dbd214",
+    "20260914-040530-ycu92ecb/run-zhcd40qf/metrics.json": "fbbdc1ffec62674b8d471cbe380f9df5c4232a66e0f940b646bec25499794169",
+    "20260914-040530-ycu92ecb/run-zhcd40qf/steps.jsonl": "fae398a22acf2037b83e9b868cb40a5123219f969d422ff61c86ce632976f3a9",
+    "20260914-041304-t_mrr1zv/run-1m1gnorv/trial.json": "2278fcd3bbf14e16c9a11b8e34e4fc3621a6770161e945f6677637e272205c0c",
+    "20260914-041304-t_mrr1zv/run-1m1gnorv/outcome.json": "0db40058499b032c697741bc5c7753eacece72ecde49562dfbcf52a74d71f8a8",
+    "20260914-041304-t_mrr1zv/run-1m1gnorv/metrics.json": "19fe514a27f5b18e5dbe9826d14374a116de7aa903311925df5955b3bd715d5b",
+    "20260914-041304-t_mrr1zv/run-1m1gnorv/steps.jsonl": "83e38b01861a196b961917d1a0b5c66f16a6669f7fe4398d02b7344ed1c6e46b",
+    "20260914-041304-t_mrr1zv/run-3vc_foks/trial.json": "d35bdc1d07346d1b4a78ebf26af6e6908158cfc636b8039c0a3c62348850bc6e",
+    "20260914-041304-t_mrr1zv/run-3vc_foks/outcome.json": "2319b7a081bdd8253a9ccc14538e9e61b6237004ade98d9f1420a7b172f095ba",
+    "20260914-041304-t_mrr1zv/run-3vc_foks/metrics.json": "92db76ad7c7793b2680f796f65271b4bc1e914fbe4b2485cce3f28b13ab3e1ce",
+    "20260914-041304-t_mrr1zv/run-3vc_foks/steps.jsonl": "fd72e48a0e2e7f5ab57d8ece9b1cd1e4ef0a79b24cd7dcb07dc0200d2ff58d46",
+    "20260914-041304-t_mrr1zv/run-55tbgh52/trial.json": "4e0e61588cd1d0a68cc760e9ad63e7217dee37920022c0869fe9929419a7c41d",
+    "20260914-041304-t_mrr1zv/run-55tbgh52/outcome.json": "5f0e1ee82c2c32e255fd3b63df1e35cb4b079b653bad97f1ba4814de2c813e29",
+    "20260914-041304-t_mrr1zv/run-55tbgh52/metrics.json": "b091b57301f4037171bb100588eb3dd0306f6fe3abdb1c0f3851f4e6e53fa7ff",
+    "20260914-041304-t_mrr1zv/run-55tbgh52/steps.jsonl": "acbe0ebf690e5b00a0b50c2b96b091364bc2ae468fc815721ab1b545547e3544",
+    "20260914-041304-t_mrr1zv/run-59hf9tij/trial.json": "62a73a8741656a2dfb60e65b05ba487c613354c4a5a900ddcb7af86b5d564be3",
+    "20260914-041304-t_mrr1zv/run-59hf9tij/outcome.json": "c1edfabd538371f3c57210cc35c8ae601fbe5f53c126a5b1bd2167d2e882364f",
+    "20260914-041304-t_mrr1zv/run-59hf9tij/metrics.json": "18f0ab9dcda0baa0533fc006d965203fb9479721982d153bbb6b2e8b7f83e90e",
+    "20260914-041304-t_mrr1zv/run-59hf9tij/steps.jsonl": "f08909414d9a53e499382eb9333b256f3e46770107d8a1431e56874e4b9aa90c",
+    "20260914-041304-t_mrr1zv/run-63fpi35s/trial.json": "bafc8a1a38bc6741a08702b7f52dac7b313839a545a4217d6ddb6c3dade3f9f2",
+    "20260914-041304-t_mrr1zv/run-63fpi35s/outcome.json": "e812b5aa4be2e271e58565b3d2c41002cd8ef8eda7924a8c5f1f29b48407f4d3",
+    "20260914-041304-t_mrr1zv/run-63fpi35s/metrics.json": "05187b7393380bd39857030a7b6ff4e61c44aa6a8878b91f8955c149073f40d2",
+    "20260914-041304-t_mrr1zv/run-63fpi35s/steps.jsonl": "eecb2f5256e8fc41204cfbccf2d4b6f921a8cab62bcd613912f87060b9c06230",
+    "20260914-041304-t_mrr1zv/run-a3bdv9vk/trial.json": "b1884500944890fe35e181d580eb3d46699248475f2604a2e1511822db5f8f9d",
+    "20260914-041304-t_mrr1zv/run-a3bdv9vk/outcome.json": "f00c3e1f56f7a1c10fa274241cbcbdd895db1ba5107fac983b46d86c944d45ce",
+    "20260914-041304-t_mrr1zv/run-a3bdv9vk/metrics.json": "e31bdc1df45422caf6bc94784019735d36d7e1c50964b85ea4e3b472712d0cf1",
+    "20260914-041304-t_mrr1zv/run-a3bdv9vk/steps.jsonl": "fff1d2df4cd2cbf8dc9251774901363663c23a302da7a5d7da8005bd113c7d3a",
+    "20260914-041304-t_mrr1zv/run-a4mm6ncw/trial.json": "ff033d9dfdea5e5b56ffc806a775f82f47c833604da9bb10d757d14289e463ab",
+    "20260914-041304-t_mrr1zv/run-a4mm6ncw/outcome.json": "b45c26100e35538a37ac017071255be48cef82fa4cba568fd9a327a68e61176d",
+    "20260914-041304-t_mrr1zv/run-a4mm6ncw/metrics.json": "7e5233040afe4525935163af88102cb8739414c8e622d1d7a77ccb99140d1e37",
+    "20260914-041304-t_mrr1zv/run-a4mm6ncw/steps.jsonl": "babe7709c14fa7ecd3238a06abebd1a2532b36a7ca6eede2aa4c16f9a7643e8b",
+    "20260914-041304-t_mrr1zv/run-a63w8w4q/trial.json": "c61632184f9b15a03725fdf458afe0bdbf02f1578af92746dbe93fc199b7cd22",
+    "20260914-041304-t_mrr1zv/run-a63w8w4q/outcome.json": "dca109683431d0e1e89440ae8ba5b79b27bb2810728f560b692507bfce1f19b0",
+    "20260914-041304-t_mrr1zv/run-a63w8w4q/metrics.json": "42a7d980d6303cc67a4270fe77a5c0efe4047f459527d3f9bbc09930a18a9900",
+    "20260914-041304-t_mrr1zv/run-a63w8w4q/steps.jsonl": "c4f5640200e1e41df76112d9be59880e3cbebe3c2ea7d0638f80d823aec2ea0a",
+    "20260914-041304-t_mrr1zv/run-cf8ti7hm/trial.json": "b26dc6f4b397ef863cf1dbbb1f48826037e79eb095ce41eb6a38299566a6c2e1",
+    "20260914-041304-t_mrr1zv/run-cf8ti7hm/outcome.json": "f9e581921c24a5f678f0280c5d0a757899c24f1a790e5aed2129e763f3bf88e9",
+    "20260914-041304-t_mrr1zv/run-cf8ti7hm/metrics.json": "2555598b58b8fb6a2d15a5e29012502a11ba511fbea41b14779029db566f586b",
+    "20260914-041304-t_mrr1zv/run-cf8ti7hm/steps.jsonl": "f72eee86f5129956b5ef8a0295a6c93e704c42699475bd26765b4b0f4f1e5345",
+    "20260914-041304-t_mrr1zv/run-chy33ta6/trial.json": "fa1c31de0112e8c1f2e71390e1fd13d2779358bd1f9a0a3cb7c0f4840a4bd7ae",
+    "20260914-041304-t_mrr1zv/run-chy33ta6/outcome.json": "7776707f9dc15feeafda90eb37c9e3998d58a20c09e39551a5c433d0ae5e0197",
+    "20260914-041304-t_mrr1zv/run-chy33ta6/metrics.json": "57945174b19cacf413aae261f31885bfe9306116f9c904dc8da3f27c4f7b5520",
+    "20260914-041304-t_mrr1zv/run-chy33ta6/steps.jsonl": "7cdb85f9d9c64c5d5ef6d2bc851efeb19ee15f7259adcfcccaeb721522a64d4d",
+    "20260914-041304-t_mrr1zv/run-cuajs08a/trial.json": "32dfd6b74206778e016c8ecbd0d66edba6d303c5334ad636914c9a795d5b93ba",
+    "20260914-041304-t_mrr1zv/run-cuajs08a/outcome.json": "33956b2aceb61039b0f16e42cf87fa91bd83b92f25ddaca65483a519dcdab611",
+    "20260914-041304-t_mrr1zv/run-cuajs08a/metrics.json": "16070a0450a0d5e1613998a20178049ecb60f2d16b25dd38616acc2cb2e80c1c",
+    "20260914-041304-t_mrr1zv/run-cuajs08a/steps.jsonl": "5d326a7796aeb68d8ea2a9e719b0040c2e878b901b8fa7997a6254100e52204c",
+    "20260914-041304-t_mrr1zv/run-e96j73sw/trial.json": "9873e94ae746dd101dbfd73911149679aa65c80813299adfb47f62ffbf062a13",
+    "20260914-041304-t_mrr1zv/run-e96j73sw/outcome.json": "0083a9f401fe7a66426977527192128015c1fe6b245afdc984d3c516a2a99f80",
+    "20260914-041304-t_mrr1zv/run-e96j73sw/metrics.json": "1357f81b2f3c17b30b1db6b20e57528312f671e4188b738412592bc7fab96e26",
+    "20260914-041304-t_mrr1zv/run-e96j73sw/steps.jsonl": "88bb8bf03f60c2c593ad87801428ebd5dd53f27f01ec0c8b6c1f4145659ce4e6",
+    "20260914-041304-t_mrr1zv/run-gov_bifs/trial.json": "1cd76c8a2ace799dd151835848da7622cc9d764c3e5b545450c131070888dc8e",
+    "20260914-041304-t_mrr1zv/run-gov_bifs/outcome.json": "7cd57067e0230a4ea36ccc977d82ffeae32621f41db789107583443a52836801",
+    "20260914-041304-t_mrr1zv/run-gov_bifs/metrics.json": "d2dac04e06f458fd83cbe8152c0bed15684ea31f56db1479a688cccd90af0c64",
+    "20260914-041304-t_mrr1zv/run-gov_bifs/steps.jsonl": "d2ca0ba6362ce6f0b7a126444a3f187a8018b9cc74f2f688a82415f9bbc72120",
+    "20260914-041304-t_mrr1zv/run-k16e1tbt/trial.json": "cd71d54d08ac95c2ef07200f2d6a100c09f210fdf0d45b2bc74629b221d3d10e",
+    "20260914-041304-t_mrr1zv/run-k16e1tbt/outcome.json": "b1fd10da456d421ce10d7c65bb59c6124d5808ead69ca617b2325fffcc90607d",
+    "20260914-041304-t_mrr1zv/run-k16e1tbt/metrics.json": "828c54ebfe2b00806dd53703303f4ec55b0ea685dd63282259f6022faceea54f",
+    "20260914-041304-t_mrr1zv/run-k16e1tbt/steps.jsonl": "161dc2507736d218795c533bdf3687a93087b38b5ff5f0cbf56e394e787b38fb",
+    "20260914-041304-t_mrr1zv/run-mmjnchuh/trial.json": "cc4c23e9d489fefe73285a03041e2250b9df2842a8ae7f13c19a392394ec7837",
+    "20260914-041304-t_mrr1zv/run-mmjnchuh/outcome.json": "ee5943e845c4c2dc5d76053c98d7b43cf6fcee080a0b4efc8a8301f425a3bf46",
+    "20260914-041304-t_mrr1zv/run-mmjnchuh/metrics.json": "2bd716b8ce9b6df163f2b625ca0024b8f87aa1760974c5a84770418d74fa990c",
+    "20260914-041304-t_mrr1zv/run-mmjnchuh/steps.jsonl": "474e1c3ddeee92aa34366f8fad16ae412267cd9e29ff8a0faaabd037abb8ecac",
+    "20260914-041304-t_mrr1zv/run-nhyzo79u/trial.json": "ffc2f6324221d9fa68f6e923fd0f4d4ab8df737ad99fe80dd2c77336e11d9ad9",
+    "20260914-041304-t_mrr1zv/run-nhyzo79u/outcome.json": "ccb6539edab2ce4f946c0f8a52caac6ca48f868299ce8fe680dc8efb74c518da",
+    "20260914-041304-t_mrr1zv/run-nhyzo79u/metrics.json": "9d119f2218a6fa2d9aae5f57c5af0433e8ed3af69ef79559797c1fb77d81f537",
+    "20260914-041304-t_mrr1zv/run-nhyzo79u/steps.jsonl": "435206362e1fa0a46414a20b29aed8748fa8cb75c488f7c02794f174148423c0",
+    "20260914-041304-t_mrr1zv/run-o149y4uu/trial.json": "e1434ac288aab814a6b4ad73e1cb53dae0c294f3ea1ff1c1e5eb4482de420a11",
+    "20260914-041304-t_mrr1zv/run-o149y4uu/outcome.json": "13901d181f46a71567c620c92d8d01fa96f68c2bab9eee8414ed2f49fe230b47",
+    "20260914-041304-t_mrr1zv/run-o149y4uu/metrics.json": "b4236e277c26356813103c6c505d391c41ec6a2c0d5576ec7cd24e04d048793b",
+    "20260914-041304-t_mrr1zv/run-o149y4uu/steps.jsonl": "6be526b2aa86922970e799647719c1e7cf34ea865a0349108f3ce718f6e02de0",
+    "20260914-041304-t_mrr1zv/run-p3redpcf/trial.json": "24a4907920140a5fa1ceb6c095f4adbe95f1874bab59616197682cbbaa93d30b",
+    "20260914-041304-t_mrr1zv/run-p3redpcf/outcome.json": "a7a161e193802c5ab12f4510915ac4d52cc87cc019679a60364ae3c00fe64318",
+    "20260914-041304-t_mrr1zv/run-p3redpcf/metrics.json": "b52c35527fd7025f38a3dbca058abf26e2455b54f5a0336d136e776994270319",
+    "20260914-041304-t_mrr1zv/run-p3redpcf/steps.jsonl": "c0471963a4c8c50412c4ef6b6368b20084428e9236b2dac0b1f6ee24594ad92c",
+    "20260914-041304-t_mrr1zv/run-sa0ks02_/trial.json": "f83f5fe299c7b9e362aa18e2651111885f7bcf365f451f42f29656df22e72152",
+    "20260914-041304-t_mrr1zv/run-sa0ks02_/outcome.json": "9d9ea2762c3ee342af11fd7bdcd0a0f593a3ff598272e1a674a3023e3414abaf",
+    "20260914-041304-t_mrr1zv/run-sa0ks02_/metrics.json": "59f4a1ef567937139f845eedddad762e3d4cb59fa691c5da74c74c97e1cf9796",
+    "20260914-041304-t_mrr1zv/run-sa0ks02_/steps.jsonl": "08fd620aa7e3313616af7af565aff7a141e14089ada5e623a4b68a8e2d63344c",
+    "20260914-041304-t_mrr1zv/run-sxzowk1c/trial.json": "796d20094dcda169011d1b14192fc57528d9ae62a4297b612dc93d145831284d",
+    "20260914-041304-t_mrr1zv/run-sxzowk1c/outcome.json": "003099d9b1c40af9a1059931bd1b581714b81498350cce25fc4e191c409f883d",
+    "20260914-041304-t_mrr1zv/run-sxzowk1c/metrics.json": "2c9840d501e252c9eb35d82f94a0e6d0d930d150cb29dd753557c81d9d9793e8",
+    "20260914-041304-t_mrr1zv/run-sxzowk1c/steps.jsonl": "6811f294dcbbd01268d2d4fc7523aa8f73030c5e5c62ca5ea39bd37f499c40aa",
+    "20260914-041304-t_mrr1zv/run-tak6ab0_/trial.json": "d8f2a1d05989197be99593f53eaa0ea4736bde23e3aa1ae86a29b2c787f09c50",
+    "20260914-041304-t_mrr1zv/run-tak6ab0_/outcome.json": "75ca0ef4a64f9404dc2d8c3c51c56b4cccff354474bbb908ef6ab5da879dedc6",
+    "20260914-041304-t_mrr1zv/run-tak6ab0_/metrics.json": "5c4d45b16a131e5f82a361ea4d62a33085369263dde4a4b64ae30d24acffcb62",
+    "20260914-041304-t_mrr1zv/run-tak6ab0_/steps.jsonl": "cb7f7e5d168bc51e14221a37e00a14e45b9d56154f402ce996c4649307984adb",
+    "20260914-041304-t_mrr1zv/run-ynkhn3xt/trial.json": "adcb44983606195ab1508da5e9589063845522e5b80834a264742508cdce9ff6",
+    "20260914-041304-t_mrr1zv/run-ynkhn3xt/outcome.json": "19031bf23b53050aa2f77784731e0d58bfaf7e3f678175784ca4e998913f3827",
+    "20260914-041304-t_mrr1zv/run-ynkhn3xt/metrics.json": "c7c90e62ce7d0919af52b3d8bcd647ac727facef30db2d49899ad7f1ddc7e3c4",
+    "20260914-041304-t_mrr1zv/run-ynkhn3xt/steps.jsonl": "064911dc51b2fa76db9381e2f19ff9f8e2684744ec8b1784848532f4da7da088",
+    "20260914-041304-t_mrr1zv/run-zgmnz_4c/trial.json": "9a2c1654cfc40fdaebffcfbaa050effba4bc57a47baea956c3460d51de83e522",
+    "20260914-041304-t_mrr1zv/run-zgmnz_4c/outcome.json": "8c5290b8c5eb40589e16cba31b230ddbbdc4ffd63ed2f645c6c99408de70ab56",
+    "20260914-041304-t_mrr1zv/run-zgmnz_4c/metrics.json": "9471dbc315ce2bbd353b6b883bfb3607beef738a41022fd808ca5af5f269a168",
+    "20260914-041304-t_mrr1zv/run-zgmnz_4c/steps.jsonl": "32c6cb440b8d7af23b3505c2d1ae981f7275ea554b94dd46f82d2c5d2fb017a0",
+    "20260914-042345-vs6_rff0/run-03gud1p_/trial.json": "d3bb1c8a52f4fbe4acce873ec3d94760bf3fe129ac1a7fd8c058906fba98366e",
+    "20260914-042345-vs6_rff0/run-03gud1p_/outcome.json": "8b6ff90d2f47355bebecfe6f5b32b2c740333ad4ed736aab4277f8dfa7e8051a",
+    "20260914-042345-vs6_rff0/run-03gud1p_/metrics.json": "1044f6488883424b2ed1ca7846501dcfd75341450ac5053ea2f9836cbb84891b",
+    "20260914-042345-vs6_rff0/run-03gud1p_/steps.jsonl": "bf49d5c41f0e205b637ddc9f224f60c177d36c2443bcd14ac212124797db5866",
+    "20260914-042345-vs6_rff0/run-0cehsn65/trial.json": "80ee52d3fe2cf8232f96b430478ff21acd0bce6f025a99f7bdef118299168cb0",
+    "20260914-042345-vs6_rff0/run-0cehsn65/outcome.json": "bd4249a7334a2fdc81a06fa615d57d5fc854ddd8d2dd09c79f9f248df15f00c9",
+    "20260914-042345-vs6_rff0/run-0cehsn65/metrics.json": "51a4afd3f18a8b741be4be904b8ec7c2e1ceac4c09cd71c9fd450c8dfe4e1902",
+    "20260914-042345-vs6_rff0/run-0cehsn65/steps.jsonl": "3f0f46573b8d0ffe29cb64477ed23fb2d56052da3e5a5157d7d4e6cffff64907",
+    "20260914-042345-vs6_rff0/run-1_7htbcw/trial.json": "2bfacbf69fea78b273a61b127785d9d2aae18cd1c8390f10ad811de93188ad98",
+    "20260914-042345-vs6_rff0/run-1_7htbcw/outcome.json": "457e62ab864744b2f786cf30d986f222bd1c01256fe7339459b2e2c86521f128",
+    "20260914-042345-vs6_rff0/run-1_7htbcw/metrics.json": "b0f7f81a8cad4ec3bab0d135f31ffad1decf10f2b643e69b457903335078c3d6",
+    "20260914-042345-vs6_rff0/run-1_7htbcw/steps.jsonl": "51f7dfd5b5eb2af30f8f4c5a70248c87cbb47159aef724c03ee0461a834afd48",
+    "20260914-042345-vs6_rff0/run-1ur4sk6c/trial.json": "f323aa1ab8d12157e372b9dcba164ccad1964350c1a84dab55720ce293b4cfde",
+    "20260914-042345-vs6_rff0/run-1ur4sk6c/outcome.json": "f3340cdc09df38b6e86e62e371fce90f1fd59fa3708af951b1a38db40adc8848",
+    "20260914-042345-vs6_rff0/run-1ur4sk6c/metrics.json": "d76a6c5f889f39141af725e06c3806e58df41925582ec84c14c680badd9b698f",
+    "20260914-042345-vs6_rff0/run-1ur4sk6c/steps.jsonl": "e4931a86bc313e37ef13bd49f7612158d4e1472b01f2bad28a19798184dae7ec",
+    "20260914-042345-vs6_rff0/run-1y0c8mv6/trial.json": "81ef7adf4f3d0e8f250dee5e619736596396ac83ecc15f5bda4127d119cceb70",
+    "20260914-042345-vs6_rff0/run-1y0c8mv6/outcome.json": "bed52c3f2798d34a1c2973f197cd81c56bbd3a0402cd78759f884a4dcbb61052",
+    "20260914-042345-vs6_rff0/run-1y0c8mv6/metrics.json": "e5f13b5b328d5c2556c660153ae5d0acdf87696831a90ac407b42e814fe5e50c",
+    "20260914-042345-vs6_rff0/run-1y0c8mv6/steps.jsonl": "205f7e1fa7fada7de5e1cce61618e31ceeb4b194e9dcf9a8f981651e071c3b5d",
+    "20260914-042345-vs6_rff0/run-21eamll1/trial.json": "fd1cea7b1d51d7f4113a04ce8144e1e554e2f63e4de0a042987e75b864ec147d",
+    "20260914-042345-vs6_rff0/run-21eamll1/outcome.json": "b4ee4a5a59ea9ba8d45704fd1bdc3365fe4077173143dfbfaf45cb7362f79cca",
+    "20260914-042345-vs6_rff0/run-21eamll1/metrics.json": "a184ffdae6c59f139d2c8239baea78107a9722668fe242d9fcfdb11515d437b6",
+    "20260914-042345-vs6_rff0/run-21eamll1/steps.jsonl": "6eb6759e27e11e30f57f5a77c86001dd6a9a645d102b51e25124bf09573293f0",
+    "20260914-042345-vs6_rff0/run-282aagp2/trial.json": "bbef7af9efccad1ee46860dc49b6124e9fdfc75cbfa3e8fb4495bec3e0f0a78d",
+    "20260914-042345-vs6_rff0/run-282aagp2/outcome.json": "3c5fb949892c32d6f3f54c9fb53a0b65c198ecf36264bb507ab0a4a7d3284a73",
+    "20260914-042345-vs6_rff0/run-282aagp2/metrics.json": "2b52d2ca65cdb83dcdbf767ab5b0b8e5e9170c399d4ece09a818360e11a857f5",
+    "20260914-042345-vs6_rff0/run-282aagp2/steps.jsonl": "1ddee0cde50b634af6a2c4b255a368a5679c7d59c2a4395d7a0585225f45060e",
+    "20260914-042345-vs6_rff0/run-2epqm329/trial.json": "ed0af15369a6dc076aedaac274d9c9bb7f2b1ae45ab3010344ad15a710251b3b",
+    "20260914-042345-vs6_rff0/run-2epqm329/outcome.json": "f064152f2d92fec048814a433ea3955296de12093777a2007088155426cddec4",
+    "20260914-042345-vs6_rff0/run-2epqm329/metrics.json": "2f717d565349396350bd8c3c72cc5cc0503746e6b586aee42e1ca5a02089909d",
+    "20260914-042345-vs6_rff0/run-2epqm329/steps.jsonl": "302ff70691616f44cd374289d9973c3c8c45b9100717a459c01fd60dba7842ba",
+    "20260914-042345-vs6_rff0/run-2g9w93pk/trial.json": "58ae78478fa777c6979b6d66332c9c921c5ae719742fd24eb65528e17780b45f",
+    "20260914-042345-vs6_rff0/run-2g9w93pk/outcome.json": "957611d84db27d3a838f2cec48a20065c89c821b801dd4d6bdefb6c91273a62a",
+    "20260914-042345-vs6_rff0/run-2g9w93pk/metrics.json": "8b3cbe401dec00382fb022d643629cd4b0a62d514dad8a9334ecd6b492ec8bdf",
+    "20260914-042345-vs6_rff0/run-2g9w93pk/steps.jsonl": "d0d1b48d39248e0d19413217a05be97462af455159daa4bd6b2d26e5404e24e1",
+    "20260914-042345-vs6_rff0/run-2k5i6f8z/trial.json": "7ca0956c569d53b01db04178e70951c01aa482833d344df4967e80686258f295",
+    "20260914-042345-vs6_rff0/run-2k5i6f8z/outcome.json": "10e2da9050462ce5500e4f2dbc3f58bdfc0723af0172be22bb9bf4d441cbd185",
+    "20260914-042345-vs6_rff0/run-2k5i6f8z/metrics.json": "75ea951f41abf7806d5bde1d19dcbdebd6086164789bad653ff312167566e0fc",
+    "20260914-042345-vs6_rff0/run-2k5i6f8z/steps.jsonl": "d488a2e1c5bb4faee5b758c7c833830f680319492bdbc33fbbfbc873707c489b",
+    "20260914-042345-vs6_rff0/run-2kwnfgij/trial.json": "4534c7c2bdfac599b21750054254e3337716e8e92b7bebad38777de7b2ce3766",
+    "20260914-042345-vs6_rff0/run-2kwnfgij/outcome.json": "5f1c36137d2ad25d4972d6bc9753f1e6eab8192fe2137d8747a773dfcd207bca",
+    "20260914-042345-vs6_rff0/run-2kwnfgij/metrics.json": "f09c687c3e546713c8afed94c580ef5837863a9da517cb771ee8f6ca74722b5b",
+    "20260914-042345-vs6_rff0/run-2kwnfgij/steps.jsonl": "e029f9aaa5fc27eda3e1ab658cf6172fce1add13cef6a9867c7aca7296f3d64a",
+    "20260914-042345-vs6_rff0/run-2o9nq867/trial.json": "e3ff53e6c4e0f3283578757894a5a70eb69d920da14f54cc2fb7112357b41be3",
+    "20260914-042345-vs6_rff0/run-2o9nq867/outcome.json": "1a8641d894015e278cd9770809864a07cc0311ec9f0c4f9b40a609ea4bee8fb2",
+    "20260914-042345-vs6_rff0/run-2o9nq867/metrics.json": "c0df6e300c27528caf9d9687e72ed4ac9209f12a45148daed4c56041885296a9",
+    "20260914-042345-vs6_rff0/run-2o9nq867/steps.jsonl": "c89253fa6488bd49534a00a8aa7a4486cab1466aa69c7523be26a4a51ec69b65",
+    "20260914-042345-vs6_rff0/run-2oe942mk/trial.json": "d9137e6cfb28944052fb72745857f7f613e7318c3c1ff2eac087f145dd5c7bba",
+    "20260914-042345-vs6_rff0/run-2oe942mk/outcome.json": "aef280a363cdd6c5be0d56d548e742f5ec75a8a26a69eb07a2dbfd3e9b9d6ef2",
+    "20260914-042345-vs6_rff0/run-2oe942mk/metrics.json": "5efebebf0c2e6b5c37a7d83d727b825c603e3d11c605a82b2156f458bd7380f2",
+    "20260914-042345-vs6_rff0/run-2oe942mk/steps.jsonl": "bb6d54fcb1c2c72b6c4c54c575ef67c553d56270a9596a17e290700f85418fbd",
+    "20260914-042345-vs6_rff0/run-3irmaztc/trial.json": "e176e76b9a88eebffd33d3cef521692e22e119da1dfd0eda324fc2c6391993b1",
+    "20260914-042345-vs6_rff0/run-3irmaztc/outcome.json": "c6bab08a14f4c29fa173920c0824278569f354f722a7934231d876bf9f57f5f0",
+    "20260914-042345-vs6_rff0/run-3irmaztc/metrics.json": "b20f91a24db2ab184a5ba8272bcb7bc37bb7066d6ec9b8e610d613914151580d",
+    "20260914-042345-vs6_rff0/run-3irmaztc/steps.jsonl": "a8980b2f48e57c539360f32a5a05fa5d698312782eb25b53f1810f4525cb382f",
+    "20260914-042345-vs6_rff0/run-4abekn7a/trial.json": "9cdee9e44ef37b787336ef19f7b7a957a601946331f95f7a42a37db7e402eb68",
+    "20260914-042345-vs6_rff0/run-4abekn7a/outcome.json": "6bbf0c3919c4f1cae25cba0665b0bf333b76109cb4c6df7341ae6378ed69522e",
+    "20260914-042345-vs6_rff0/run-4abekn7a/metrics.json": "d8b58ac6d7d12753532b7dc388dcf3421a4389d68d35b3a47fe491ef78af4113",
+    "20260914-042345-vs6_rff0/run-4abekn7a/steps.jsonl": "ff28eabc0d6cc4e1e25841343c015c40070aba9c6e87ecd8099c05fe284ad667",
+    "20260914-042345-vs6_rff0/run-55x5awau/trial.json": "7f7ae487be3a3db72a900c86af3395973e9ae77a25c0f72e1fa8678ebb9a5dcd",
+    "20260914-042345-vs6_rff0/run-55x5awau/outcome.json": "7712410e2b18d3a66e01bc482deea0fcec9e4ba8488d09abc48618f1583cf0cc",
+    "20260914-042345-vs6_rff0/run-55x5awau/metrics.json": "567c831f879031628a3bdde2642776ed177844393a68c7a97682b10dd541d78b",
+    "20260914-042345-vs6_rff0/run-55x5awau/steps.jsonl": "73538ad3fff6fe7af31ef92707306679ed7e63d0afb247078b050812020647ca",
+    "20260914-042345-vs6_rff0/run-5ke1l7_d/trial.json": "e459ccf10e2c369dd83dee50dc37e69668b3b89db0b7d418c8e16093cc27b7a9",
+    "20260914-042345-vs6_rff0/run-5ke1l7_d/outcome.json": "1083e3835d1b1cc4a3d48c61f614403327a0b6321ba82d30ae58ccd66efdbec6",
+    "20260914-042345-vs6_rff0/run-5ke1l7_d/metrics.json": "c872911b4e0914a21f8f5030279c937974162abe06f568ac9f3657b651996b8f",
+    "20260914-042345-vs6_rff0/run-5ke1l7_d/steps.jsonl": "601e2329200aa78420beb5ecf9f1d8d4e5019638180caceaa623ef0bfb30f744",
+    "20260914-042345-vs6_rff0/run-5pe3j7vl/trial.json": "a3f7925a83680c2ef6d93af504d2d6e9a16a2c7507c8e8f781cb45a11b48bfae",
+    "20260914-042345-vs6_rff0/run-5pe3j7vl/outcome.json": "c539e89403ffb95923175eb0963fb81fed1cb0127c6e8b3e0534f352a9a8fa46",
+    "20260914-042345-vs6_rff0/run-5pe3j7vl/metrics.json": "865225b2e159caa1affac657dfc1145c869a957b067f8ad8e383bd5e047e686a",
+    "20260914-042345-vs6_rff0/run-5pe3j7vl/steps.jsonl": "9c47336d337b4c34fc853ea372f086d520a1c8a36d07cba5fe5e17af115c7df9",
+    "20260914-042345-vs6_rff0/run-5wy_omls/trial.json": "9752cb45b07228c685fff096a239a66e24b8f5f4aa86fcbb45b9364cbfa356d0",
+    "20260914-042345-vs6_rff0/run-5wy_omls/outcome.json": "93feea14182e1d3a224bd9fc3dc3ab22ede51099e01a6663ff1c4981bffa79e4",
+    "20260914-042345-vs6_rff0/run-5wy_omls/metrics.json": "a5718a4db22854f4e3ae29f0c479bbeaa82ffeefd3f2c90a45dae0b2354cdeca",
+    "20260914-042345-vs6_rff0/run-5wy_omls/steps.jsonl": "fd276c812ecc70ef242719833be43ae02b5929d24ba1c734ac9daa168248aef6",
+    "20260914-042345-vs6_rff0/run-63l0itrd/trial.json": "301d97f5fce7e0176bbfa8ca98e01d7af2f17e6873da847777efa3da68e98f05",
+    "20260914-042345-vs6_rff0/run-63l0itrd/outcome.json": "b1754b22e827b7ad1f37672f3e64832737f7275f2a0151295f0471db6b35a1d9",
+    "20260914-042345-vs6_rff0/run-63l0itrd/metrics.json": "cf7c8fff2ca56873419d1796e5fee58a0d9311724a93bf85bbf42e3d8095ce0c",
+    "20260914-042345-vs6_rff0/run-63l0itrd/steps.jsonl": "04a10c4114632539428fb82d72f99ca1dbb11a7c5fe3be2d5e3def2ee751fde4",
+    "20260914-042345-vs6_rff0/run-69rel6sz/trial.json": "7205655546fa5d03a3ea037f447b47015b2adb963266d56cb148fa1bfd4d6e29",
+    "20260914-042345-vs6_rff0/run-69rel6sz/outcome.json": "fd90a67fb4cfa6fbe58cc256c83df0c3d7c4ddc6dfd5cf4e4cc1e5179e107c18",
+    "20260914-042345-vs6_rff0/run-69rel6sz/metrics.json": "66f14562f77fe226c16c410e1f8778875a135e69466c2863485d2c46bc9d735e",
+    "20260914-042345-vs6_rff0/run-69rel6sz/steps.jsonl": "396b62dce3a14bcd9da06e75afb22dfaa12aee61d6d19ac4f4a1c7a7a34927eb",
+    "20260914-042345-vs6_rff0/run-6zqtpdpj/trial.json": "843b0348c18539eaf558186553eeeb05491149ab226db7e5e19b3bf3553959b5",
+    "20260914-042345-vs6_rff0/run-6zqtpdpj/outcome.json": "7c7cc5f096e42ae4ede86e39d4ae108ca40df03a546f2c3d5ca634b8a916c69c",
+    "20260914-042345-vs6_rff0/run-6zqtpdpj/metrics.json": "cd84358eb2ef49e55f01811a081421d8d82a2743048ec60867b91148e5a8a3d2",
+    "20260914-042345-vs6_rff0/run-6zqtpdpj/steps.jsonl": "22593381af8a9e164dcdb59af203f64d97f7cce60b46e1a938b9c234f3f5eae4",
+    "20260914-042345-vs6_rff0/run-70dw3mcb/trial.json": "88b8a57c1f8e09d94e23ab7c91019a2b45351b2ed78cc80f99b84b4a6082be3f",
+    "20260914-042345-vs6_rff0/run-70dw3mcb/outcome.json": "115bd5096befc70bf85ea2fd9ead236d0fab8c578b5075b629ee4157d45dc638",
+    "20260914-042345-vs6_rff0/run-70dw3mcb/metrics.json": "e6b7ede9454feb68d9fedda77678350462df59a1a8353f94010db3b2c5c000a1",
+    "20260914-042345-vs6_rff0/run-70dw3mcb/steps.jsonl": "51fefd04ccc2f3a5b5a7f376d2e684b6e4e8ea6bd1e0ffd5b2c71b9c8838ae27",
+    "20260914-042345-vs6_rff0/run-7epwoy7l/trial.json": "2ccbb8d84d766e11c312ed738a3dd42f14db290a93609e444405aaba25ab561b",
+    "20260914-042345-vs6_rff0/run-7epwoy7l/outcome.json": "d6ce9a44e62c2f10310615ee29090b54fd4c4a3d7b3504e739c9aef92ae14732",
+    "20260914-042345-vs6_rff0/run-7epwoy7l/metrics.json": "a1076b2829db7cb48c62acd488fdb2fcb4bb72b5e1802a96585e9668a888f352",
+    "20260914-042345-vs6_rff0/run-7epwoy7l/steps.jsonl": "2799e60dc91ba58d1e29aaa719ee3bef0b1c35290d0cf65e609c556a17074893",
+    "20260914-042345-vs6_rff0/run-840n_6cy/trial.json": "ae67ff39d9398f63fb92450b2f8cd948a7aeb8d72649395e241ec0fafc141868",
+    "20260914-042345-vs6_rff0/run-840n_6cy/outcome.json": "d856ae7f39943f10b321acd487b02aed9ba15b76d07c8990783aea9d29c8a732",
+    "20260914-042345-vs6_rff0/run-840n_6cy/metrics.json": "ca511a528d1c0affff973725e02e1c032f1dce282506aa4115487f2500d372c7",
+    "20260914-042345-vs6_rff0/run-840n_6cy/steps.jsonl": "7f0cd260845b29180c48815dbaf5ed9b2bb27fd802f33aff3a0ad176a04ac8d2",
+    "20260914-042345-vs6_rff0/run-87awuezs/trial.json": "619914b59c98b3a0296ef4db4d3f41b653244064ebaf4ccc21e1c69a60a88b20",
+    "20260914-042345-vs6_rff0/run-87awuezs/outcome.json": "5b2ca0c38c702f9619ec2b327473a487f7523e7d0ae422981acdad641ba678a4",
+    "20260914-042345-vs6_rff0/run-87awuezs/metrics.json": "b1930a437647c0d2c847a2ccf1bf401a6212b3dd16460ad0c77dd306895c5d25",
+    "20260914-042345-vs6_rff0/run-87awuezs/steps.jsonl": "cfd25eb8c04a2f66a3e37c8ca05cb291b60972453e835b1403aa9f74c7254528",
+    "20260914-042345-vs6_rff0/run-8lav4430/trial.json": "c96c4f010beba3cfbfafc22a892ac9f16e9409b396f8ac747b1b1b634fb57a35",
+    "20260914-042345-vs6_rff0/run-8lav4430/outcome.json": "7b34adce88ac7ecf2709778165014b56508cad3b5e93d6f251f5a349aa33a2ab",
+    "20260914-042345-vs6_rff0/run-8lav4430/metrics.json": "b9ee190a2b2f4143bbb4c23e32ef6064f3232331a682598318fd1d35197c3ce1",
+    "20260914-042345-vs6_rff0/run-8lav4430/steps.jsonl": "3cef45bc08bcf24c6ff4e88979ac1c8f51dcb7e7efec5e5a346458b4d76a51cd",
+    "20260914-042345-vs6_rff0/run-8xxj63o_/trial.json": "4ced3283cf875dac8d59424d8f04e8a8a364d473eff337039873212abf3583e4",
+    "20260914-042345-vs6_rff0/run-8xxj63o_/outcome.json": "1c09d4b985786ef1d4a3cf4887f7e17c416ec42fabe994792cf66dc09c3f0740",
+    "20260914-042345-vs6_rff0/run-8xxj63o_/metrics.json": "a2cb58cdd161c6700ce4eee273334ccdaaf9160648bf23a66079098f2699261a",
+    "20260914-042345-vs6_rff0/run-8xxj63o_/steps.jsonl": "1909edfd287f76342d46ff5910e1690162041d9e6799999d0acf1e5ad9fd8e97",
+    "20260914-042345-vs6_rff0/run-9jtynnaf/trial.json": "865ab95304eed87a44fca35dba9e936e77a5af2f2c617a17eb4060facb597120",
+    "20260914-042345-vs6_rff0/run-9jtynnaf/outcome.json": "7964aacd8c67b4285dc2fd07468f1b3ffa17d4933ec9ba8e86eaebd64f756a1f",
+    "20260914-042345-vs6_rff0/run-9jtynnaf/metrics.json": "82cbd71b6a27a8b6bb2d1d079d0c7d30c9ce15792d40e96b4b7fdf395630592b",
+    "20260914-042345-vs6_rff0/run-9jtynnaf/steps.jsonl": "193bfe9065f456c9a321967eb140602cf0a7ba6652c8c5f95c05163ef48838ea",
+    "20260914-042345-vs6_rff0/run-a42y39h2/trial.json": "625d954897b761320e8caf5c102470b2d6ec27a18b95128b6ea4e30c1fed2189",
+    "20260914-042345-vs6_rff0/run-a42y39h2/outcome.json": "fd41e0c692f4c40e2fbfb922fafbf5665af77efc656dfaea3ea98b51b39b1a33",
+    "20260914-042345-vs6_rff0/run-a42y39h2/metrics.json": "860977b13224224c647a47d9b26c92ecc17e12dad7c4194577786f666de312ef",
+    "20260914-042345-vs6_rff0/run-a42y39h2/steps.jsonl": "6c80d95b78c23f0c40d5110e4150be2b6766faa5bfe547e38e0a346b671d02f5",
+    "20260914-042345-vs6_rff0/run-c4tp4k97/trial.json": "195cd3cf8d21d7dd05b5ed230178a829d68308cb60d9a068cb2868d8b63fa767",
+    "20260914-042345-vs6_rff0/run-c4tp4k97/outcome.json": "f9be70f2f6dc2922fdb455008887fb7c187134a64647c113786d4b88566a89d8",
+    "20260914-042345-vs6_rff0/run-c4tp4k97/metrics.json": "28f8e70016691c238fc43004a130c1f58b54602746475b6ab6c55cd6b1de7727",
+    "20260914-042345-vs6_rff0/run-c4tp4k97/steps.jsonl": "79e5ea0c764dfc30707f35a5243044580b96f7767c2002a3fcdb627e81b621ba",
+    "20260914-042345-vs6_rff0/run-ca3tzn1y/trial.json": "0493636a2e45f78ca904d59d5d6ca2352611d2dc37c7ab2c1c4c7122f6941d7e",
+    "20260914-042345-vs6_rff0/run-ca3tzn1y/outcome.json": "6c8a016d75a671a49e2853bea1bdd4dd8add863897d153923c3299583a687da9",
+    "20260914-042345-vs6_rff0/run-ca3tzn1y/metrics.json": "565c32e272593d7fb21e6685c8b2e2a45a45b62cee807ad1d0e5a35a8fd4dff9",
+    "20260914-042345-vs6_rff0/run-ca3tzn1y/steps.jsonl": "c1ac48a51523336d366db76ce7bdd5841953483baffffe3ca99023e501ba5263",
+    "20260914-042345-vs6_rff0/run-cj95qeo0/trial.json": "c0619988e54ef1dcccd6cc61cc10f85ad4d0df6d7226df75e273eab94a185fc4",
+    "20260914-042345-vs6_rff0/run-cj95qeo0/outcome.json": "5b9d896a1e8a044bbfc3d0c1eefbb704a27c977f8d6cc1f9688eb8e7be8ac831",
+    "20260914-042345-vs6_rff0/run-cj95qeo0/metrics.json": "c5119b506bb74b936e0317cbd8a0fbac7e64f65dbd99868f6409e4bff6a750e8",
+    "20260914-042345-vs6_rff0/run-cj95qeo0/steps.jsonl": "051037c5632dfe402ba7bfce5c69724a60d9ef383391c03ee198da2544eefa38",
+    "20260914-042345-vs6_rff0/run-cn5ozgrl/trial.json": "4b75552fbd857a3b62c6bc13957e902f39d61b703186535b069941913fb4449e",
+    "20260914-042345-vs6_rff0/run-cn5ozgrl/outcome.json": "b6fbffbf6e896c5c6ed127c8516cd7ae43946ea99b73bb7f2e0b996ba7154512",
+    "20260914-042345-vs6_rff0/run-cn5ozgrl/metrics.json": "b979ef657dc40068a5b8587a32515b0073bbb31856e5be03d9208e3852ecded8",
+    "20260914-042345-vs6_rff0/run-cn5ozgrl/steps.jsonl": "f500c7d71ff4e8039b93ecde286daf65a204db69571dcabda18d494f3dd1f186",
+    "20260914-042345-vs6_rff0/run-d613zcgn/trial.json": "287d5bf344afe78ccbddbfc4c8d0b41c3eb01ebfdb24609e2d13eedd7492a9a8",
+    "20260914-042345-vs6_rff0/run-d613zcgn/outcome.json": "46e0edf6cafcc9cf5513070cc8af24ce9a3883c2e4969ae608fe00bd797141ca",
+    "20260914-042345-vs6_rff0/run-d613zcgn/metrics.json": "6702595de59edf6f52ae411ac1c88bf04324006f575fc9b761bb9ae946346b45",
+    "20260914-042345-vs6_rff0/run-d613zcgn/steps.jsonl": "45750fdde3c7bfe5bd50343758136877ed20e6af78bf90ac28305ca43420d8ae",
+    "20260914-042345-vs6_rff0/run-dadovkia/trial.json": "0833e889af79b9a285312765dda752135124c60cf826259165a1bf7c961a961b",
+    "20260914-042345-vs6_rff0/run-dadovkia/outcome.json": "b212339616e05b664db9b835d1e94250afad0132d8eb5ccfc3966ea007691416",
+    "20260914-042345-vs6_rff0/run-dadovkia/metrics.json": "0291bffeee742b31f197606347a19be8bbf93f80cc9c7344ccbe767891aff6c8",
+    "20260914-042345-vs6_rff0/run-dadovkia/steps.jsonl": "deb1820869472f5d1e79b155f8bd3b15c3439b052dc162604259a7eeed887a27",
+    "20260914-042345-vs6_rff0/run-dgg9bplx/trial.json": "4c4938256768400ce181d83d2d70be3e0966077833a3787b20ded3421704aec6",
+    "20260914-042345-vs6_rff0/run-dgg9bplx/outcome.json": "c7ca0334749cf9f628d8f1ec77a357a33cffe896eb4c0edaf51605bc6b77cfdf",
+    "20260914-042345-vs6_rff0/run-dgg9bplx/metrics.json": "7ab918bb9de9c8f8e0715505bc13fea23a47dc69903e5eec2612ddf3c13fcf07",
+    "20260914-042345-vs6_rff0/run-dgg9bplx/steps.jsonl": "3336e86cabb13d6c5e5fea33297b21ce1a48d134ac171f3170d27eb24b2a8909",
+    "20260914-042345-vs6_rff0/run-drx7t4j0/trial.json": "f56ef32a4952e989040446b1958092c9e6cb23c41eb1e488c88e35d6f46b912f",
+    "20260914-042345-vs6_rff0/run-drx7t4j0/outcome.json": "6f3836985d5eaaca886360e93ac4c6c7abd14a6e31272d744dfaf05476d4413c",
+    "20260914-042345-vs6_rff0/run-drx7t4j0/metrics.json": "bae404f146c3ac011d1e74bb7fe2c072a46a13babd7fbb11b2412608d9e7a592",
+    "20260914-042345-vs6_rff0/run-drx7t4j0/steps.jsonl": "261fec36d82d7e3997973b4a6e6d7967d9c280875eefd8b15132c798878ee469",
+    "20260914-042345-vs6_rff0/run-ebqxt0o8/trial.json": "9b19b1fd2a322e84780304ea056739a01f67dd0571533ff41ba0fd6f977c2892",
+    "20260914-042345-vs6_rff0/run-ebqxt0o8/outcome.json": "1c76a122c263b54401db361330a08eeeb4fb568a0b5dca16e800f37462e41653",
+    "20260914-042345-vs6_rff0/run-ebqxt0o8/metrics.json": "ae2bd17a2731ab0db3ded48a635875babd15dffbd9cfd2ccf9f4b5ebe4398123",
+    "20260914-042345-vs6_rff0/run-ebqxt0o8/steps.jsonl": "74df5778de706131566df061d9f731b2994f000e4706a2d11992e6a3fee3a675",
+    "20260914-042345-vs6_rff0/run-ei94bmet/trial.json": "86fffe5dfe4d505aee4d2c704e37d8deb5c0a19486946443e85f67fc54088d8d",
+    "20260914-042345-vs6_rff0/run-ei94bmet/outcome.json": "481f70e153e3d853721ee18f051d14e50df4eb548acc1067b79d454c22fe2b44",
+    "20260914-042345-vs6_rff0/run-ei94bmet/metrics.json": "8a4dff830c1d5a125793f9cb90ad70a2ce89f4fade33c748247f891ea34a55bd",
+    "20260914-042345-vs6_rff0/run-ei94bmet/steps.jsonl": "d4c77ccfee738af3ac735e2f1ce6d5765c37212d3f0f777d2b57335fe5e69361",
+    "20260914-042345-vs6_rff0/run-en9iwp79/trial.json": "64289f2bf11409e24cf7b3569ad2f08de1fb12764d78d03fe41bea664f04786e",
+    "20260914-042345-vs6_rff0/run-en9iwp79/outcome.json": "0af9f0b57fb2aff7f20a7f0308a5f53120e55979f9a5d2b56a21b4dc235c08b2",
+    "20260914-042345-vs6_rff0/run-en9iwp79/metrics.json": "da1cacd018dc0e2f97389bdc8aea40311b5e9168c3cc1609daa8a5db4b9d12a2",
+    "20260914-042345-vs6_rff0/run-en9iwp79/steps.jsonl": "f24e5c31d42d30be6666b39f6238bdeb5eea19897c28dec287f2e9b1f820c28c",
+    "20260914-042345-vs6_rff0/run-esqtiic_/trial.json": "34ecc7d88a613cbdf3a7d64676f9f55ff6ce1fd1a13a64f1687253cd68695565",
+    "20260914-042345-vs6_rff0/run-esqtiic_/outcome.json": "f46ec3b0321a2637e5d35621f48e27e953791df4d3e04904cd039b61cc51e90a",
+    "20260914-042345-vs6_rff0/run-esqtiic_/metrics.json": "16eb38ca35cc7594d691d42d6fe38786b9f550c61e225f69ea19915a844f0695",
+    "20260914-042345-vs6_rff0/run-esqtiic_/steps.jsonl": "fdbc1cc70a31af5593b150de00d7c26b0d8953c2a8d792cac4d1c94967f9e829",
+    "20260914-042345-vs6_rff0/run-eyk48j31/trial.json": "55f2524c6f489b4437f3059e51ccfe598c79e1e6189261ec87ee299b3b4100df",
+    "20260914-042345-vs6_rff0/run-eyk48j31/outcome.json": "be4657c6339d4d2963174b1fd58986ac1fa294a1c91e678db6afd2ad46a19f4c",
+    "20260914-042345-vs6_rff0/run-eyk48j31/metrics.json": "3c0275ff05e5015cec59476eb4612d29c4d504048a34aed6eaa8ca5ccccf0060",
+    "20260914-042345-vs6_rff0/run-eyk48j31/steps.jsonl": "5a85dce39cbcf4d33408af4ec8ca0b4149faa7d4c6482c8946d091caa5b32b11",
+    "20260914-042345-vs6_rff0/run-golkbn_n/trial.json": "fb9af064babda2362d96d068cd4fdc15ec979e22dc462d8187a1efdff813185f",
+    "20260914-042345-vs6_rff0/run-golkbn_n/outcome.json": "de6cf3fd2a86dda9e7ba1e93b9d3568e90c567173337396ba3779e8c873996b8",
+    "20260914-042345-vs6_rff0/run-golkbn_n/metrics.json": "981ee527947a067698341ab055cae89e4f3f5cff5d198e2ff2b2ce1bcd98035e",
+    "20260914-042345-vs6_rff0/run-golkbn_n/steps.jsonl": "ab06564f3684685efaf9f30f753e7f2a0968ec685b11458ee80faf66722f7c9c",
+    "20260914-042345-vs6_rff0/run-hjcodh3e/trial.json": "be01c1a689fa19e3a9854d2fe03cb210317df6f5a258527749a2293406287a6f",
+    "20260914-042345-vs6_rff0/run-hjcodh3e/outcome.json": "e4ff0d660d9a073e2b3efa9e42baac6c1bcfe709a32f09d6179d19b67c766832",
+    "20260914-042345-vs6_rff0/run-hjcodh3e/metrics.json": "2454fcb3b6e7c5cd99e277b8bf18c87b3846c8058fea14f9e0e9c97bc0f2c265",
+    "20260914-042345-vs6_rff0/run-hjcodh3e/steps.jsonl": "666d9ea62c2aa60d684d2c7e826f9612f58e2e38d5205582e861b3ddc92a0013",
+    "20260914-042345-vs6_rff0/run-hkn966i4/trial.json": "7e99e17bb17064c3a3a8e4a1c353b9e6c4d17ceb54f350e24803fa28afafb8e4",
+    "20260914-042345-vs6_rff0/run-hkn966i4/outcome.json": "4edd4053cbf9404819fa2ac99ac704806a7c1680c7a594bf6436b8f79aa95028",
+    "20260914-042345-vs6_rff0/run-hkn966i4/metrics.json": "a3c72d97d8693714628708940dc337d6741c657635761471fad2acb3467b0787",
+    "20260914-042345-vs6_rff0/run-hkn966i4/steps.jsonl": "6fe967a666bf78621a5d56fcc957053012333db27d35e9a8747874102fb41db0",
+    "20260914-042345-vs6_rff0/run-hmu5zxvc/trial.json": "6fe7fb19b082909cd27d5d93f916a2aef721d40d259c59196419b3b56f55cb03",
+    "20260914-042345-vs6_rff0/run-hmu5zxvc/outcome.json": "dc8ace0c0aaedf8620cbd6ddec25d8ea52689a62b4c400d1a2dece7f517be7c1",
+    "20260914-042345-vs6_rff0/run-hmu5zxvc/metrics.json": "265c5a306b9bd16d02b706694a4540a0ed6bbe46fca0c9544b9e5d5cf0b67790",
+    "20260914-042345-vs6_rff0/run-hmu5zxvc/steps.jsonl": "55a07522fe8a85d7990101bed78b63c4b6cc14fab27bbb61e20551ade1974040",
+    "20260914-042345-vs6_rff0/run-hngyzwn4/trial.json": "5b8d0e638c708c3c82c421bbbf33a96d4fc7a267056b4e49bf82c4c4b1901fb5",
+    "20260914-042345-vs6_rff0/run-hngyzwn4/outcome.json": "2047bf87999ab1f49aa2462d266222d8c8d08a3912207dcf63fd699f041bcd12",
+    "20260914-042345-vs6_rff0/run-hngyzwn4/metrics.json": "7ba4ce893105f772585f265bbfded53457caf26ae414391a9b5d89d454d2d710",
+    "20260914-042345-vs6_rff0/run-hngyzwn4/steps.jsonl": "7eb98330f34690b6a55939ddf5e6a81031a8b335c4edf2125eae6419c82e6f1e",
+    "20260914-042345-vs6_rff0/run-hnyqqmit/trial.json": "df8f8659d9157cad56ce6be34f353c8b72761f3f0f45feb124d4a28a25e4e353",
+    "20260914-042345-vs6_rff0/run-hnyqqmit/outcome.json": "7d6873b4f9d001a87e01a3af52e94ecbe4b3bb5eef674cfea031ac4814e95f2a",
+    "20260914-042345-vs6_rff0/run-hnyqqmit/metrics.json": "48403065eadf40d2f368c25dd1a8ffe3db339121b181fce2f86ee98e20cf18ba",
+    "20260914-042345-vs6_rff0/run-hnyqqmit/steps.jsonl": "772439f4ff96432c37be30113bcb2566e93ec7c381c12f5a45f6efd267c74ac1",
+    "20260914-042345-vs6_rff0/run-i1is0wgh/trial.json": "d3cba7739a52b9988b5ac8cdba7eb0c712cb478b8da0535ddf82f54d8030345a",
+    "20260914-042345-vs6_rff0/run-i1is0wgh/outcome.json": "2686cd0bdbb8c180722aaf686b20aed3b218440dac2de052af2752369a9fbb21",
+    "20260914-042345-vs6_rff0/run-i1is0wgh/metrics.json": "7f7b7b6ed6f57454402f70296db70c83395db54cdf2fdb62ebdb9be4b5584184",
+    "20260914-042345-vs6_rff0/run-i1is0wgh/steps.jsonl": "684298843e5f5c845121049a97a2e26b81933b2f4ab74b838c0508ef67f8864e",
+    "20260914-042345-vs6_rff0/run-ibr8khov/trial.json": "bbb4bbafd13e084bfc3c16676d5736e8b004fe8840aed4ad4151758dba90265f",
+    "20260914-042345-vs6_rff0/run-ibr8khov/outcome.json": "72f0b573e4e23f00e172e42afdab57d0eef339d14b1c82aa67d127f54082a47b",
+    "20260914-042345-vs6_rff0/run-ibr8khov/metrics.json": "cbf42420ce7659aeb63f6fb0384a7180b3dacd5a7b42c9f7bc67dac89681f984",
+    "20260914-042345-vs6_rff0/run-ibr8khov/steps.jsonl": "122eb6fdc13aa7f1e7ccdff894da0264ef2eee907f8b74b9dbc546892310f7fa",
+    "20260914-042345-vs6_rff0/run-iqlo2lg0/trial.json": "ad4399eb03c78084e0faf78b63b2ebeb68018e94b4c9d15d04a5a9775bf41230",
+    "20260914-042345-vs6_rff0/run-iqlo2lg0/outcome.json": "dabbbce27077ffe3934839513c4b56a2da23f94f49847250b850b7acd99dda27",
+    "20260914-042345-vs6_rff0/run-iqlo2lg0/metrics.json": "0008fe7dd0129260afe8a64057d19ee097ec9eead648f9b80cfcf095e740af07",
+    "20260914-042345-vs6_rff0/run-iqlo2lg0/steps.jsonl": "7ff7bc46fce5ec76dc180a81919da41b6b39ad12c0ab1ea4e4035a35bf9d9aa2",
+    "20260914-042345-vs6_rff0/run-iumgh7cy/trial.json": "18e77bc5e457107e2d00498f5e28c8ab26fd6902fbedd5f9fab222aad527fae0",
+    "20260914-042345-vs6_rff0/run-iumgh7cy/outcome.json": "b59d06add64ed0b22bec7deefb07dc68214f0194b73c802e9fac789d17f683ad",
+    "20260914-042345-vs6_rff0/run-iumgh7cy/metrics.json": "b3ba5be14ab8b082e085e9eb9779aca19edbb5f5c53fd72ec31d840a26b45196",
+    "20260914-042345-vs6_rff0/run-iumgh7cy/steps.jsonl": "20028cf4a9fdff7a882bd7976f8598fd25b42f46ea7cf8a2bd919e52c3139201",
+    "20260914-042345-vs6_rff0/run-jtltmumc/trial.json": "162c06e15a7695be4b0c1551a0e80ae033f2c16ac213c4238cc82fa6bd4b9c97",
+    "20260914-042345-vs6_rff0/run-jtltmumc/outcome.json": "42f4a1cec68c63d606d106d8dcc56101e9fcd678e6e3799ee083488036becece",
+    "20260914-042345-vs6_rff0/run-jtltmumc/metrics.json": "cc366fd71d63cfdfa94b4dce9a5ebd2c41faae969fccf4ba79d3fc1169d1293d",
+    "20260914-042345-vs6_rff0/run-jtltmumc/steps.jsonl": "285befbedc01ed4af6d438331f0db759aeb44769eeed689d1edcebd173b92066",
+    "20260914-042345-vs6_rff0/run-k3qauo21/trial.json": "23f5509711c00381b0ffe1a6ceda0ca7a37486b65ed1fd7f7b41ed8ca5e3d6c4",
+    "20260914-042345-vs6_rff0/run-k3qauo21/outcome.json": "8ae4b6e6ed1d6ad50feb8fbdf7940ebdbbe7ff99b51985782afe273d4891ff7b",
+    "20260914-042345-vs6_rff0/run-k3qauo21/metrics.json": "d278f0018c2e8dcc73bf877254a902439fa49b3cb035d75666580951cbc9c716",
+    "20260914-042345-vs6_rff0/run-k3qauo21/steps.jsonl": "eecd155747267df4842d422a458d840091d5488b7bf64341d11bea0ee4a26d9b",
+    "20260914-042345-vs6_rff0/run-kwo97or5/trial.json": "5ab461f7d9db4de5351701f8d83c7f48b9ce2da3a21f4e168880fea90a70e4e7",
+    "20260914-042345-vs6_rff0/run-kwo97or5/outcome.json": "646e7850e771e2d4fed15b87056a9cbca5a2c86af3691ff5643c576c865c9926",
+    "20260914-042345-vs6_rff0/run-kwo97or5/metrics.json": "32086f1d7629bd1f66ad13cc6a774f1a74fdf81bddea459d602fbec33d582f6c",
+    "20260914-042345-vs6_rff0/run-kwo97or5/steps.jsonl": "c0233de1d021cd9b998591efbbd93c5e0d0b94a7db75e53e2c307ec1fe93d653",
+    "20260914-042345-vs6_rff0/run-l4tvure6/trial.json": "2a02c4f61962b744ef207349d8c836fa720fdee28b147d01dce2d687773185ed",
+    "20260914-042345-vs6_rff0/run-l4tvure6/outcome.json": "b0513b8cb641f8e8a0a4819441aa3e6f0a95a3a33c5e2c6333348b002016bb64",
+    "20260914-042345-vs6_rff0/run-l4tvure6/metrics.json": "821ff96af2ef8a30d4bdbad300ed41da7708963194aaf3ac18e27e68c256bb2c",
+    "20260914-042345-vs6_rff0/run-l4tvure6/steps.jsonl": "08e187e4043e99cfd1b0849c1bd2594f703adfd859d3521c3b5097d560557f14",
+    "20260914-042345-vs6_rff0/run-l5ha787a/trial.json": "6db4190d4434162d8208aeef9ac2b464538ef46ee4450218d9757daa042f6dc5",
+    "20260914-042345-vs6_rff0/run-l5ha787a/outcome.json": "b8d1e8731b7355123b8c84fd7e867a0d17e0b54a6c69ea360f1ce0d919247956",
+    "20260914-042345-vs6_rff0/run-l5ha787a/metrics.json": "a8c30902d2a0771516636de805d7fdf22bb18c36a2884fcbd841cc5d8085238c",
+    "20260914-042345-vs6_rff0/run-l5ha787a/steps.jsonl": "e7532372211c08e9f985774251da3f61257532a4e66a5d380b73ce869d821789",
+    "20260914-042345-vs6_rff0/run-l9d3e615/trial.json": "280c08b067c6795e3df2a907ed71248782249ac87e6c3e7647cb6051aa51c2c5",
+    "20260914-042345-vs6_rff0/run-l9d3e615/outcome.json": "e213c91aa2e3625aac725bed5b34045bfd7c07d8969144a374b94919a24c265b",
+    "20260914-042345-vs6_rff0/run-l9d3e615/metrics.json": "8712f82d47f75685db33942f700a690e47f70480d33e9356e730d70b617e3888",
+    "20260914-042345-vs6_rff0/run-l9d3e615/steps.jsonl": "ab975ce8f711f5d4a21567a9a502aa2c1381da1738f5b3b1051cb8e021fd06b2",
+    "20260914-042345-vs6_rff0/run-l_o4yhnm/trial.json": "0b4e40884d6d0a23d364d8e8a84663e1b7d1f5caad2a084c7018ed7410f97af7",
+    "20260914-042345-vs6_rff0/run-l_o4yhnm/outcome.json": "bad2857a888405f95f4408951864811f7dbcde2b02b7c522cf58e92af98b2463",
+    "20260914-042345-vs6_rff0/run-l_o4yhnm/metrics.json": "dbc11c50e4829e681a21b2d154171e95bcd2373b297042e1af345b8ab459f169",
+    "20260914-042345-vs6_rff0/run-l_o4yhnm/steps.jsonl": "92dc8c670648a7cb4a4da8c54010f105585f590fdd03c62a7d54c0b24e710da4",
+    "20260914-042345-vs6_rff0/run-lakm__ry/trial.json": "3fa061df3000a8ad04f3b7e780cb4e0824262bb691b663a86a790251cd71b243",
+    "20260914-042345-vs6_rff0/run-lakm__ry/outcome.json": "8db3967e5007ce9c6662c359572039b6f4af51f387386f772d51b3bddc681a90",
+    "20260914-042345-vs6_rff0/run-lakm__ry/metrics.json": "5e7b7f8a016302e95b8c8617976ff83167c01ae6a0cbe583c64f2913b47261d7",
+    "20260914-042345-vs6_rff0/run-lakm__ry/steps.jsonl": "11c622636279639eae020cca243c372da985618c1253435aa2d6e92ecccce737",
+    "20260914-042345-vs6_rff0/run-lgw9jnxl/trial.json": "15e5504fe82401e2c8b5d343f2305b6438e37af8ff8e3671772d99d1a05e9264",
+    "20260914-042345-vs6_rff0/run-lgw9jnxl/outcome.json": "74c2c3a9d72995b055620cd56d55848b1f629774c380c578c7d85e8d02279e10",
+    "20260914-042345-vs6_rff0/run-lgw9jnxl/metrics.json": "af1ec155ad37964c33010f8abc709c9666bb3344dc0b5568aeb84e89e9d2e0df",
+    "20260914-042345-vs6_rff0/run-lgw9jnxl/steps.jsonl": "dd509eab79955adb104615b490bd76e253775561f6be65c8529c9c2c6c7b7091",
+    "20260914-042345-vs6_rff0/run-m2o622mh/trial.json": "061ec7c629f996be63e856e072110b05a77e2d8fb0636c916196ec6acefd0685",
+    "20260914-042345-vs6_rff0/run-m2o622mh/outcome.json": "5b2aac91b879fcae2a97b37da8648ad8839333e67dcd76dd4b443159c4ba9c52",
+    "20260914-042345-vs6_rff0/run-m2o622mh/metrics.json": "771c1dcb405794a960bfb8103859f137045a5e3459c5ad484b2574d94b1678d4",
+    "20260914-042345-vs6_rff0/run-m2o622mh/steps.jsonl": "613b98c40621d71a7fab38c9f737157b942b3d0500405b5b1e77e2bb4a2037ea",
+    "20260914-042345-vs6_rff0/run-m_5s2vdk/trial.json": "ed5ccfbb8b3180a2951ab3d0e6aecae44227afad3e1a96641f5022442f932250",
+    "20260914-042345-vs6_rff0/run-m_5s2vdk/outcome.json": "8d5c2eda13f31cdb78ae213378f0588b0e4baa732c84b4ba1f1bd99ae540074f",
+    "20260914-042345-vs6_rff0/run-m_5s2vdk/metrics.json": "06f1d994cef7c31384f18b39ff29836a27f56c45f39bcabfc0cacb4ad684c7dd",
+    "20260914-042345-vs6_rff0/run-m_5s2vdk/steps.jsonl": "9d66660c80fa0804d8528c418c8cb0f14665f8ba5e6f07ba757cf31d6e7c8302",
+    "20260914-042345-vs6_rff0/run-msinq5d2/trial.json": "b6f88f7cd97be403a5f9a882c1b424fe2a1fdc7f37c6b5990505d4563ccb1feb",
+    "20260914-042345-vs6_rff0/run-msinq5d2/outcome.json": "56b926ffcfd850f23bb53e729a782a95bd9b8a27bb71c24f0deaca658fa1ca8b",
+    "20260914-042345-vs6_rff0/run-msinq5d2/metrics.json": "53ab8cf8b009f8aec76a27a032909fcdfd0beb1a7403bfd3dcdcc1feade32216",
+    "20260914-042345-vs6_rff0/run-msinq5d2/steps.jsonl": "5ed735388ada6617e366e931965f67a71c8695fd4623ee057c763b92160912a8",
+    "20260914-042345-vs6_rff0/run-na2khsw4/trial.json": "bb25bd9e1ab6d6857994e031455e5928972e6c7fdfbaea04fab17a1780a2174b",
+    "20260914-042345-vs6_rff0/run-na2khsw4/outcome.json": "229208f57c246490bfa1398cd5345807527350080156984b287e1247613eccf3",
+    "20260914-042345-vs6_rff0/run-na2khsw4/metrics.json": "727866fae05573bd2d297c56b25cefabc761cca914eb318f3c45b854a932ff3b",
+    "20260914-042345-vs6_rff0/run-na2khsw4/steps.jsonl": "9499d3e4bf8ec6798cde8d23320c868fe7b6d8f302537cb17e1fc0bc7afba537",
+    "20260914-042345-vs6_rff0/run-nb2ae_60/trial.json": "17240b7aab2d98f4eec49e5cd07355edc03f4f36e39cb1332667f0b2ad403c76",
+    "20260914-042345-vs6_rff0/run-nb2ae_60/outcome.json": "6be0525c9b744fae1cf813a36f84807b460d1027058700d43f4b22e0f87bd3e4",
+    "20260914-042345-vs6_rff0/run-nb2ae_60/metrics.json": "a19dca2e08faec4ff21dd13b3171c7c26dc7775f5d5df70e507c4e4f230001c8",
+    "20260914-042345-vs6_rff0/run-nb2ae_60/steps.jsonl": "9765043504a64b15f97f4baffc3667473ecaa5803a48d1e45e2c910d7c4adc85",
+    "20260914-042345-vs6_rff0/run-nkyejnwg/trial.json": "f88ac0d7f3d3e9a0680aeea831ab9021d74b1f617124e43f6f89a3d1b160a67b",
+    "20260914-042345-vs6_rff0/run-nkyejnwg/outcome.json": "ad3dd935285af7553893cb70e11f5259eeb9e9afa2eedbea33945bfad10da711",
+    "20260914-042345-vs6_rff0/run-nkyejnwg/metrics.json": "dc326eec544a7e075a20f5bd756f82271ac7a7c52493d8e560e24a0f90581804",
+    "20260914-042345-vs6_rff0/run-nkyejnwg/steps.jsonl": "ff60b43fa689616dac2aa812413d2e7ba18e00934c7da79149222b41da83c79e",
+    "20260914-042345-vs6_rff0/run-nvfdw48z/trial.json": "468e6ca3b0d783af0f772807458bbf40bafcc8a97fc14d1a3b245a45c2a21915",
+    "20260914-042345-vs6_rff0/run-nvfdw48z/outcome.json": "96fbb1d9d136640c2cdba8dad83e789b1c13514dad4ceb282c988973a6164d24",
+    "20260914-042345-vs6_rff0/run-nvfdw48z/metrics.json": "93b1360e1c0fd7c6783f765daa552b308c120e9c3318516aa4deed17fb666a21",
+    "20260914-042345-vs6_rff0/run-nvfdw48z/steps.jsonl": "3d71b31a4d2ccb80683cce4324d82ad6619338a2b19d5b017ebd818f13b9be3b",
+    "20260914-042345-vs6_rff0/run-o2ywul2v/trial.json": "cfa7ea4a74d9e01f4f33216d342a4a1a106eb22f6026c08ce4b1b41505fd4893",
+    "20260914-042345-vs6_rff0/run-o2ywul2v/outcome.json": "92484c36fbb598e1d9f0355000892d05147fe9021cc38c343787d7f3217808ba",
+    "20260914-042345-vs6_rff0/run-o2ywul2v/metrics.json": "91b38896c49d64d221f7ba4a0aff6c890f6964421e17e8e4bd5ccf7996c6bb81",
+    "20260914-042345-vs6_rff0/run-o2ywul2v/steps.jsonl": "6e1cf80d50196902e1d968b2b412466e12ba3323bf7b3410bda2d670b79b7f0d",
+    "20260914-042345-vs6_rff0/run-o34lwf3d/trial.json": "6cf410f8c91c529636071f68e8ede17df4f045821cb5f71fb53e9d3890baf869",
+    "20260914-042345-vs6_rff0/run-o34lwf3d/outcome.json": "ff5187038744e734fdfeda2a45e3654a36fb8847d2c4ea82fd802d5e6f140f51",
+    "20260914-042345-vs6_rff0/run-o34lwf3d/metrics.json": "f18e6c7a86b3569092678ee6af17bf88596feb2af725e0f6c9795dc1082da091",
+    "20260914-042345-vs6_rff0/run-o34lwf3d/steps.jsonl": "aa45f2d60100bbbb266012c62da09b84146df82ee29eee0524de4e184e3e312b",
+    "20260914-042345-vs6_rff0/run-oewtnlz0/trial.json": "c78b3c6027fe5d8ea8ef322ffd370037076491f44bd75818bb25ab63e1410ac8",
+    "20260914-042345-vs6_rff0/run-oewtnlz0/outcome.json": "f80f199713d46d363ddb5913e33ece153de5cb308845ec2b2af15e7d0a32c078",
+    "20260914-042345-vs6_rff0/run-oewtnlz0/metrics.json": "e86534479ecd636a3e98f93861dbe40c0e734b238276fce4def2fb45966419b8",
+    "20260914-042345-vs6_rff0/run-oewtnlz0/steps.jsonl": "3186ebc9cb1cb1ecc3114ff98b8ce1f54f39cd2331bc170177ad8e5532b9cd5f",
+    "20260914-042345-vs6_rff0/run-pe29k_tj/trial.json": "93080af90c1259bf4cf7abae75742d6ef860b423ef2cdf8d78c625970d9865f2",
+    "20260914-042345-vs6_rff0/run-pe29k_tj/outcome.json": "e9cb72f5cfaa9de4b0529c3a1bba98bd625a2153d5a9c65e578d2a231641aeb3",
+    "20260914-042345-vs6_rff0/run-pe29k_tj/metrics.json": "1d0ce5748c8932e709df4e49620b6d5fde62b915984cda8b5be44e0cb6cc1bc3",
+    "20260914-042345-vs6_rff0/run-pe29k_tj/steps.jsonl": "40eb55108fe4f3be00d7bae4faa0c2ceb37dc77a33c3aae7f5ca797917351d3f",
+    "20260914-042345-vs6_rff0/run-plv2r1nf/trial.json": "3992985448fb9ffdf69fb496e80b2ad1f2754e3456de1b660872a4c0d13634fe",
+    "20260914-042345-vs6_rff0/run-plv2r1nf/outcome.json": "4f0a9f850cdf65a24eb3dc653c16b7fe1ddcc14d4b1ed5352a7f665f1a9a9281",
+    "20260914-042345-vs6_rff0/run-plv2r1nf/metrics.json": "fde92c78f6ffc249ef51b1b6d2c4429b3f9775d74e854f11297763e3932809b0",
+    "20260914-042345-vs6_rff0/run-plv2r1nf/steps.jsonl": "9f3eb64b0b93b31ebcdadd87951cebf4a28fa7b9f1ff2dbc1ce243dce2460374",
+    "20260914-042345-vs6_rff0/run-q10yyhoe/trial.json": "1f5b4968e735a402fd37a75479e4132efd2a18d5351f28a59368ce8c887bce38",
+    "20260914-042345-vs6_rff0/run-q10yyhoe/outcome.json": "bc7a173b3b625ce0488d3525634179e442436e7468d500e2ad2c32d9402f3e2d",
+    "20260914-042345-vs6_rff0/run-q10yyhoe/metrics.json": "3fa6a23d22078ea9ae6a58212eb1496c05d4991710960d80c17dbcee7c905a03",
+    "20260914-042345-vs6_rff0/run-q10yyhoe/steps.jsonl": "670608276e73989e9d6150c4c34f75c804f47298d64852fda15e4fe9a39faf9f",
+    "20260914-042345-vs6_rff0/run-qigqwf14/trial.json": "3c68e4c213abbc91828492a0b46b03d526dd37f33c75bc8947016ea056e87e9c",
+    "20260914-042345-vs6_rff0/run-qigqwf14/outcome.json": "b24e5accc397bce2291791137803fdb15283f28758e4bcd99665b6cf1d715f5d",
+    "20260914-042345-vs6_rff0/run-qigqwf14/metrics.json": "5a3467749c54abb5b132aa6e07250ad3f858e1d7a7d0e21991aff4fdac330f7b",
+    "20260914-042345-vs6_rff0/run-qigqwf14/steps.jsonl": "b9fd0b5eebd261f9a26de8a8d247e1527fd2ed9ad5a6cefcf4587cc8b9d414e7",
+    "20260914-042345-vs6_rff0/run-qkfatm15/trial.json": "a671562ebaf68d4a359e35342a4b06dcbbff66f3629b004f07281630a7f41d8a",
+    "20260914-042345-vs6_rff0/run-qkfatm15/outcome.json": "1bc3cbed56392cf99e895078f397bd155c8fdfc2737709d466d86a672b3040da",
+    "20260914-042345-vs6_rff0/run-qkfatm15/metrics.json": "b62afe289a3e18d3b6520fe268df7a8a542c58f77123eb6475aa2e1e919fb9a2",
+    "20260914-042345-vs6_rff0/run-qkfatm15/steps.jsonl": "9bf8338542aee74fd7e18ef695ad8921b997ddb5445040e986cc210a549d9fa0",
+    "20260914-042345-vs6_rff0/run-qyozn67f/trial.json": "69e0ef1aae88c27073bedcde9aa2ca4cfc35d1dcd2429e373b53e7d546470a03",
+    "20260914-042345-vs6_rff0/run-qyozn67f/outcome.json": "11bab0a1535cfad2e018fa2e66780b212abcec7122f3f11a98a86bfe433d3c24",
+    "20260914-042345-vs6_rff0/run-qyozn67f/metrics.json": "96e5f3fae724f2b18deb83f632541f601472580d5e89c82239d9e1c54b56c3d3",
+    "20260914-042345-vs6_rff0/run-qyozn67f/steps.jsonl": "974cf86981316b1cf30fd36793c889c99ae15fb0b3dff806f41932807d05e0b0",
+    "20260914-042345-vs6_rff0/run-ras37jw0/trial.json": "77d2932fc900b36445043371801ea0771341774d8b7584ac540acbddabdbbb9c",
+    "20260914-042345-vs6_rff0/run-ras37jw0/outcome.json": "32d15b952b0a1f32b5db4110085caad95b691177958c0dbbe7f85b8787add34f",
+    "20260914-042345-vs6_rff0/run-ras37jw0/metrics.json": "a54ca6b17d51e8752b22f361bfb9ca94cba2631f725b7bb9225dbda15a820a4a",
+    "20260914-042345-vs6_rff0/run-ras37jw0/steps.jsonl": "01174ccd4d7f8e1480bed62cd79ad6c2efb9c9db0b263d3f99735ce67cd99c6d",
+    "20260914-042345-vs6_rff0/run-rnrzbe82/trial.json": "cb87b84e780a6b799f541db1ea55cd0053a5133634ab0f98c6ebabdc7a5574a7",
+    "20260914-042345-vs6_rff0/run-rnrzbe82/outcome.json": "53cf78727af9c2a45cb76264ef95bff9bc5b7fd688bad03835d50f752b6c9db0",
+    "20260914-042345-vs6_rff0/run-rnrzbe82/metrics.json": "0a8ba10fa0453517007229a09e33f22dac0c352212bc916081b6a1648a4e0c16",
+    "20260914-042345-vs6_rff0/run-rnrzbe82/steps.jsonl": "e9613a867e3f73a500d65b814aea849bb87e266a364b6dbbf8aef5e8c3752879",
+    "20260914-042345-vs6_rff0/run-roma51bb/trial.json": "66bdd77b51596f612af72d992e75b709e321d47840d0c5e72ae5dff3be84708b",
+    "20260914-042345-vs6_rff0/run-roma51bb/outcome.json": "77a05b08e9ea7582dac0b847bff05b76441bf818e9807c75186eb12fd79a42bf",
+    "20260914-042345-vs6_rff0/run-roma51bb/metrics.json": "e877ea66d0fcdbbf0532f864815b75e14b49e5e611f3bfb850c2968a97251064",
+    "20260914-042345-vs6_rff0/run-roma51bb/steps.jsonl": "001956854d759186fb10cabd78548bff288e57987506f6f545f6384017d2e834",
+    "20260914-042345-vs6_rff0/run-rwji43uc/trial.json": "99f016a554cf436b3cfd23b7796881bb9d299cdeaae82eb43c591b432c33c663",
+    "20260914-042345-vs6_rff0/run-rwji43uc/outcome.json": "b94e5d411e3a098f94853f180af59f8b5f19b9fa541c9e47b5a17b0b57a8d48c",
+    "20260914-042345-vs6_rff0/run-rwji43uc/metrics.json": "0fca3fe69ec0f6b03c947460df34a208b6150672965acb8a61e299b9cdf794d7",
+    "20260914-042345-vs6_rff0/run-rwji43uc/steps.jsonl": "9fb96499736d9ff032dbe204a47ed072e5d91199e3d9c4732a9d25da488ca312",
+    "20260914-042345-vs6_rff0/run-sa17k1lh/trial.json": "c3949506d3a197f2b27eb6a3290a78b49974735e2125eb0cce1538c06b6e45f9",
+    "20260914-042345-vs6_rff0/run-sa17k1lh/outcome.json": "cce81268ee04ede99823df2dd63b27fc9aba639012d67463a67bf674b2db70db",
+    "20260914-042345-vs6_rff0/run-sa17k1lh/metrics.json": "ede34e589bf3827f9740e950b165ea1c5c3a36f23f118b2dd9f58b3cda3692da",
+    "20260914-042345-vs6_rff0/run-sa17k1lh/steps.jsonl": "41f3c475615fa422bb25a7ae37d51e877d358b062fc85e7e54e6ae207095bb6c",
+    "20260914-042345-vs6_rff0/run-sj96koo6/trial.json": "46d57cb6b98187ee1b13d5f85b655076ff22338395617f1957342738225c081c",
+    "20260914-042345-vs6_rff0/run-sj96koo6/outcome.json": "8c82081bf1faa66e61cfdf69a828840cb02203354780ba9422547cad11a7d072",
+    "20260914-042345-vs6_rff0/run-sj96koo6/metrics.json": "3e5fe52ab948bd2ce7ab1a7768a39e3d0e56ba1357cfb50eee475f298fa8aa61",
+    "20260914-042345-vs6_rff0/run-sj96koo6/steps.jsonl": "c81dad1354ae0f27669ee6f6e7f6274addaf1552eb83f96b5d65313993e74dde",
+    "20260914-042345-vs6_rff0/run-smu5ytx3/trial.json": "d6d98136af4ad245f1afd0f393971c60b3ae198724ec82453323c2894e264802",
+    "20260914-042345-vs6_rff0/run-smu5ytx3/outcome.json": "5f79dd190d44cd82ca4b162ae0ed38e760b36c0b141daade009bfb3843971cf7",
+    "20260914-042345-vs6_rff0/run-smu5ytx3/metrics.json": "0ec2e999c82faa8052ee742d6137382c24d7568f1cde32b85f38972b4002fc5f",
+    "20260914-042345-vs6_rff0/run-smu5ytx3/steps.jsonl": "e08821e461843aac40a8448a4d03146309b46c877ca127d06c5b5a01ed1b21bd",
+    "20260914-042345-vs6_rff0/run-sqonmim0/trial.json": "a32a4f1f0511001b324a3f640c4feb618d874ce7a633ed48d12326a69375f842",
+    "20260914-042345-vs6_rff0/run-sqonmim0/outcome.json": "1fe47ca9acf0a8cf05d64180e155695e96b92034008df63f0f2a2215c8e8c924",
+    "20260914-042345-vs6_rff0/run-sqonmim0/metrics.json": "4aed4ed512342105df61439e52a42c3fc35b2c2bd78a30bcf653839090ae0cb7",
+    "20260914-042345-vs6_rff0/run-sqonmim0/steps.jsonl": "a6de95164bfe21c5ab7f4330e5bf75404d912cb79e5d295982eca7cb8e2e1da5",
+    "20260914-042345-vs6_rff0/run-ss2l2qdh/trial.json": "21e774457ae762b4f080e7dcbb2c79af677ae471c14c01a2ba3a15a1b7b2c46b",
+    "20260914-042345-vs6_rff0/run-ss2l2qdh/outcome.json": "544010df9315ae3aa07c64050bfaaeb66052aebca9b6448d04957c756773dada",
+    "20260914-042345-vs6_rff0/run-ss2l2qdh/metrics.json": "1bd62fcc6f4e5debc177dd455aa3507254fa7510694f2e05f8f40a6ea86bcedc",
+    "20260914-042345-vs6_rff0/run-ss2l2qdh/steps.jsonl": "44239497d703efd68c93f2c481da7f88f8f28410474695e396c0409a88807bd3",
+    "20260914-042345-vs6_rff0/run-sttt3_hb/trial.json": "fbf90f7931b0c6d408c2ea1e66c82d45b14007c08d7d2dbed6422224a5606c07",
+    "20260914-042345-vs6_rff0/run-sttt3_hb/outcome.json": "a89d48c5754cba57329b028fab3e90bd3f7a38251ade57f52aef2649183075a1",
+    "20260914-042345-vs6_rff0/run-sttt3_hb/metrics.json": "d91e5e997f5c04a03d8f2bc3bc2a6739ede47d9396a7312354619bd405b0dd11",
+    "20260914-042345-vs6_rff0/run-sttt3_hb/steps.jsonl": "5e1d6cd513218f92e753a8d3b4d4be2aab3b59aefc4219890d163cb65f97d006",
+    "20260914-042345-vs6_rff0/run-t4a8abe9/trial.json": "1f8877738faa4ddb5e1b8d88bd6e55be328aa45a78e6e062c07b34eebb028b76",
+    "20260914-042345-vs6_rff0/run-t4a8abe9/outcome.json": "fc3522d02f6503972ef0adc8ca0f5c3cea2d6c7eacc416805a6589845b9aa997",
+    "20260914-042345-vs6_rff0/run-t4a8abe9/metrics.json": "7c6dd78a09785945acf8360f87dd888e9fb8d4da7b39f284da3f3fb561e1f077",
+    "20260914-042345-vs6_rff0/run-t4a8abe9/steps.jsonl": "64bede371e5735013bbe01c54e36c5513e629da12c3f0554b03b4b92908fb333",
+    "20260914-042345-vs6_rff0/run-t_v_9kef/trial.json": "b529295b58a4ca7a74cb084c0e0b14ae7928c309e382213c1f97acf9dcd90149",
+    "20260914-042345-vs6_rff0/run-t_v_9kef/outcome.json": "08731b6b9bd8d8861e2b32fc0542dce3b974a7547e3950b43ffade0aa90186af",
+    "20260914-042345-vs6_rff0/run-t_v_9kef/metrics.json": "b16a03ef961a1b27da06cf26fddb785dcc8df01eef016e97044b2b1be8ae3c24",
+    "20260914-042345-vs6_rff0/run-t_v_9kef/steps.jsonl": "424e2582aecbf5435671d62781aa8a1315884c84b2ba857aa41570271d0181ff",
+    "20260914-042345-vs6_rff0/run-ts_koyub/trial.json": "96f1ec978e6f175ed7f9084bb9491bd73818cb8f77c60e1808a3bfe49d0aa5f0",
+    "20260914-042345-vs6_rff0/run-ts_koyub/outcome.json": "660a19cf94c4bad81675722581a01729d7b740fa185b9c71bf982f087f4713f7",
+    "20260914-042345-vs6_rff0/run-ts_koyub/metrics.json": "80a3ce650f0f635ce4950dee438d825636266a3817c55a04b5483175aa470b0b",
+    "20260914-042345-vs6_rff0/run-ts_koyub/steps.jsonl": "9896b597e48171d5f07d19bacabf12b2900e45bd12745b67ef8bb27344df0016",
+    "20260914-042345-vs6_rff0/run-ulasz5a4/trial.json": "702364bec8c658bbe8defcbf51e148b36037a5ca8f0834ea7f0a418dee9b5c39",
+    "20260914-042345-vs6_rff0/run-ulasz5a4/outcome.json": "df9e8d800579363dae9624e968a4933484d1e83d69019cc7f857589734b1d6d6",
+    "20260914-042345-vs6_rff0/run-ulasz5a4/metrics.json": "21c4f13fa811b19ac48fcd52499922a49f550913b3c658bfeb5fa66c12f54876",
+    "20260914-042345-vs6_rff0/run-ulasz5a4/steps.jsonl": "4eae99256412f5af15972bc5c3f4d98f523e5e87fea545c71ddf7ef6d4889399",
+    "20260914-042345-vs6_rff0/run-uqrysqp0/trial.json": "4d8fb6de3706f7a8d52917fabb4af4a5c3ebae932736d49a2a4de95e72d7adb8",
+    "20260914-042345-vs6_rff0/run-uqrysqp0/outcome.json": "ba904ae8d9341b8b76d91d7603ae9432e620bc04d4152d0aa6993469c05d216f",
+    "20260914-042345-vs6_rff0/run-uqrysqp0/metrics.json": "338f18bd7ea756a0e0b12f6694cfc2c7d9e4e84856cf3695208bdf3a12832efa",
+    "20260914-042345-vs6_rff0/run-uqrysqp0/steps.jsonl": "271631f58a515fb9c03c61f298311699a5fe0487e71fbd87a13ea34f396b9436",
+    "20260914-042345-vs6_rff0/run-uw2vn8kx/trial.json": "1d71ee55cd341573fbb8333e88489f617eed0aa2da5ad4cbdaa9b0131a3a4bb1",
+    "20260914-042345-vs6_rff0/run-uw2vn8kx/outcome.json": "56031a6aba1ebe15a5f4a02c13386668c364b567835bb1e2c4fba2940544e735",
+    "20260914-042345-vs6_rff0/run-uw2vn8kx/metrics.json": "bf58b3dff9b26044a2ff808e29b37972188aa3e822fd9cda7aa715c7e96e1c06",
+    "20260914-042345-vs6_rff0/run-uw2vn8kx/steps.jsonl": "fbe9361e3c5dffe2361edca5d4f4f116782332607c466606cb47e8fb3ac9dab4",
+    "20260914-042345-vs6_rff0/run-v5t_qjk1/trial.json": "78a4a681f30ea2875e4f9e930a3ca7695f8fc92731a51cb8b45fcb8f84f3637c",
+    "20260914-042345-vs6_rff0/run-v5t_qjk1/outcome.json": "ff48c2d4788866c193f41845f321c46f86dc549390f0dd20a278c3b2b93f8107",
+    "20260914-042345-vs6_rff0/run-v5t_qjk1/metrics.json": "7a4828d41bbfa2d0c6bda4122cb02d78ee12fc41b8b4831993415b7c3c12de3d",
+    "20260914-042345-vs6_rff0/run-v5t_qjk1/steps.jsonl": "130e2c704367df42973ff53915078d0c4bdf69ba29eea666bd541c7ade5daff0",
+    "20260914-042345-vs6_rff0/run-vht1t_cn/trial.json": "3dc8034a7a6889f9ab11b73dbcf1fd7029c7a51f748a152ce4107d276a7fd38d",
+    "20260914-042345-vs6_rff0/run-vht1t_cn/outcome.json": "bd470bab66d3503d608dbd0469566eaaab571e61d76e5a21474b4235079d4ae8",
+    "20260914-042345-vs6_rff0/run-vht1t_cn/metrics.json": "f482b5b74bd03d1339221accebaa3825592be6656e1e777c9e59d0caf358bd38",
+    "20260914-042345-vs6_rff0/run-vht1t_cn/steps.jsonl": "c741ce07d7eae62ae2c41f2558f636086b563b8590f23839e0f804275495dc2e",
+    "20260914-042345-vs6_rff0/run-vj6ty3oc/trial.json": "28be70ffa4c06d4237a8eebbc4de2b1280ff983b00f0922f3aefb71f14671fdc",
+    "20260914-042345-vs6_rff0/run-vj6ty3oc/outcome.json": "1ef97420d96e364ea095ec07da5a554a68e729a0e3e4395b7a2412a5b73effba",
+    "20260914-042345-vs6_rff0/run-vj6ty3oc/metrics.json": "b9033d112a86e7853505c1ed447373da653331b827c936ee5815cd2fbfaeb9d8",
+    "20260914-042345-vs6_rff0/run-vj6ty3oc/steps.jsonl": "ce90f6ec0343ff0eb1e882c0975b3c5659916808a8a415e730be6bdd985e3b38",
+    "20260914-042345-vs6_rff0/run-vq3lztad/trial.json": "5f98d957c5cf7d3c26442624315d5e5bd1a61640365dd350115ad4b4ff00ff25",
+    "20260914-042345-vs6_rff0/run-vq3lztad/outcome.json": "9eaa103f2c1cd1dde339ac48d2b8cf1518db389d306ddadec14a15b2808eceb8",
+    "20260914-042345-vs6_rff0/run-vq3lztad/metrics.json": "639d60016fdb8f6c8a50a16e2201669f086e2a9954193e44de967c9aa3b95746",
+    "20260914-042345-vs6_rff0/run-vq3lztad/steps.jsonl": "1e108eb05ed23868dd5ebe7fb436d20b8813129bcfa234547b765bb1a3321e90",
+    "20260914-042345-vs6_rff0/run-wcwwu8si/trial.json": "26f95f951b4e72f0a55c0a531964069d9fd08ceaa0627923719929736bba072b",
+    "20260914-042345-vs6_rff0/run-wcwwu8si/outcome.json": "88189889675dabfff0d2d173c8af960caa3d283f7caf8657a8651da5d23c38df",
+    "20260914-042345-vs6_rff0/run-wcwwu8si/metrics.json": "ecbcd9965bc6dccf3df6d1358e9ea3a42250760b3e30d9ed1e6c2a17b1e82642",
+    "20260914-042345-vs6_rff0/run-wcwwu8si/steps.jsonl": "c9246867385d9f049148e5a949d07e6181a529806168a97315865c3c2ee6bb77",
+    "20260914-042345-vs6_rff0/run-wy3n9v2s/trial.json": "24b47976947fb67d6b522bb5e8be8831fab5d3aea475fd18849674fd4c35aec6",
+    "20260914-042345-vs6_rff0/run-wy3n9v2s/outcome.json": "a6138478a9ef3512874a07ca9ec50bd0d98276e8899c81d126ace4959c6c2dc4",
+    "20260914-042345-vs6_rff0/run-wy3n9v2s/metrics.json": "7eb1dc46fe8e5b2464cca225af5454c1caddc202051b199091e882bb79a0c2d1",
+    "20260914-042345-vs6_rff0/run-wy3n9v2s/steps.jsonl": "b596568a17b69ce0aec177acbbe7a009425d3c18f62e5fec3a68d22099bce0a9",
+    "20260914-042345-vs6_rff0/run-x4iwuxpu/trial.json": "9a775b4dd325fcf24569c3f39d55079d5f13cc5899c4af97a43f695c381a7b49",
+    "20260914-042345-vs6_rff0/run-x4iwuxpu/outcome.json": "e5df7da2aef18aec5d360cf0e5d5af6fc19cb4f9ff7b088dce1e708e5f85c729",
+    "20260914-042345-vs6_rff0/run-x4iwuxpu/metrics.json": "58c2edd8eb931a7f292399bff97701a1f54097b034a4efb19cd8e9e942b78a3e",
+    "20260914-042345-vs6_rff0/run-x4iwuxpu/steps.jsonl": "23bcd94ec080e33c0bd5640ae5fbdd30a2bb1b2d911ec9238c149e7bbf7b222a",
+    "20260914-042345-vs6_rff0/run-x8ghvkht/trial.json": "58149c3ab03d70eba423f1653c821ace9c789bd084bbbd30ed3e3ce71cb8aea3",
+    "20260914-042345-vs6_rff0/run-x8ghvkht/outcome.json": "313fa6e9b905a2c1235ee19460d80cbc0a9be581f2e27fbfb442b8ad64620e9e",
+    "20260914-042345-vs6_rff0/run-x8ghvkht/metrics.json": "5736b1ece986def2be355993a90a7f13c31c14eecd25e228e4138c0bba6bef51",
+    "20260914-042345-vs6_rff0/run-x8ghvkht/steps.jsonl": "57ae276fc93d2561fdab94809f270cd6452ebd3f8c55a84c1670d56a8a96937b",
+    "20260914-042345-vs6_rff0/run-xdw0faao/trial.json": "bcb7be51b7968ed20dc0af25bb490075b665982722cc7f190b2cb04d1a711d78",
+    "20260914-042345-vs6_rff0/run-xdw0faao/outcome.json": "c973b509ceb9769366b393eb978c9c658ec9f467907248da2658ea0a478edf6e",
+    "20260914-042345-vs6_rff0/run-xdw0faao/metrics.json": "0e725dd338a77f32d05e785f93cfc382852d10af710d6978e090d67df6699b24",
+    "20260914-042345-vs6_rff0/run-xdw0faao/steps.jsonl": "5263b18b5a653af932a1eb3af7b2cd92bae5649797c63b133f4de228d69cb1ef",
+    "20260914-042345-vs6_rff0/run-xzig_hfk/trial.json": "34684dd64d5ea92653541ad290e90b485e51da81cd1e9013b3c49cbce07c3ef5",
+    "20260914-042345-vs6_rff0/run-xzig_hfk/outcome.json": "50958ca36cbd9965343c44c145b0f817420139fca30cddacaca3f7c0374fa808",
+    "20260914-042345-vs6_rff0/run-xzig_hfk/metrics.json": "ae5204707e45c774e4180d561b5cb2f4b33e9f8da92858d1b11187ecae3f2669",
+    "20260914-042345-vs6_rff0/run-xzig_hfk/steps.jsonl": "730d12a6967793d56d8b14b5b560871cacae2fbb1c30283c1779572b07328b68",
+    "20260914-042345-vs6_rff0/run-y6z8q9j6/trial.json": "050250215315325ae44b64c2bed10f5f131fa2e8d865fd6269342f6194f30cb5",
+    "20260914-042345-vs6_rff0/run-y6z8q9j6/outcome.json": "25f87e7811d4d8c317919a2a64b3c010935deeafc214fe98f4d5c115be227cf6",
+    "20260914-042345-vs6_rff0/run-y6z8q9j6/metrics.json": "59cc2ff6cc7dee2e521811912e8bd23a21d1bbbbfa7961fd91f219a73426e63d",
+    "20260914-042345-vs6_rff0/run-y6z8q9j6/steps.jsonl": "d870d4111393bf6cb0c0fce67f4768127e18c133f0075672bcd8f491062b8fa7",
+    "20260914-042345-vs6_rff0/run-yf2leh08/trial.json": "f1f74f8b641b60f0a24ea1707a48554ea3f05704d38e223a263c29ea69448779",
+    "20260914-042345-vs6_rff0/run-yf2leh08/outcome.json": "e6eecac3132af77d7741bba9e4ca00922bfa33f328af3cf483b865f02bcf7476",
+    "20260914-042345-vs6_rff0/run-yf2leh08/metrics.json": "1abe9a29f6150973fec1cc11aebbd0811e8dc3c78329e4b6aaf94b9fabecc208",
+    "20260914-042345-vs6_rff0/run-yf2leh08/steps.jsonl": "4c20705f6394d8b9f841ab16f52d6646b162a879b6e885612dc680bc6b3e8403",
+    "20260914-042345-vs6_rff0/run-z9e6yovl/trial.json": "cf508270462f41b0529a4e1e1824c60bc2b1288a6a188806d2ccc77574498e59",
+    "20260914-042345-vs6_rff0/run-z9e6yovl/outcome.json": "2289c360f28e710347450d7f3a457597d0a248fcaf080dcebdc97ed8be449061",
+    "20260914-042345-vs6_rff0/run-z9e6yovl/metrics.json": "464cfe3b55501ccc8b8d14ba2dd1982230e34f2865de8a3418bc98435b5eb135",
+    "20260914-042345-vs6_rff0/run-z9e6yovl/steps.jsonl": "8c736936e742517276fb45ab5edb6ae505ded33df3e4fe02e4f9a9ad9aa6d6f2",
+    "20260914-042345-vs6_rff0/run-znhd4506/trial.json": "79329dfb711e10a10bed3112747cd93b2f820793a1edb131ae62ad42ebd79a56",
+    "20260914-042345-vs6_rff0/run-znhd4506/outcome.json": "4985be80abad83c88c8fcf35a7a8c46b36ce126920687b0d592ac9cce62a0001",
+    "20260914-042345-vs6_rff0/run-znhd4506/metrics.json": "8c6acc969e8cae5aaff8adc0f2b916bf7be66756386392e6b569e68921359e11",
+    "20260914-042345-vs6_rff0/run-znhd4506/steps.jsonl": "3d96db1ee5ca32cdf34d6080abc15221c956b6620e0cf0aab482b0b4a336bd01"
+  },
+  "csv_sha256": "3eb4a204cdbd54e2abba37d7aa376d2d1efaf4ee8ea022ea8b4d8ba8a6bf99c9",
+  "definitions": {
+    "arm_correction_deg": "mean absolute corrected-minus-nominal target over 12 arm joints and non-bootstrap steps",
+    "correction_ms": "mean recorded correction wall time over non-bootstrap steps",
+    "generation_ms": "mean policy-service time over received non-bootstrap query replies; excludes transport",
+    "left_jerk_rms": "RMS over six left-arm per-joint RMS values, using filtered measured velocity",
+    "whole_work": "sum absolute estimated motor power integrals over both arms and grippers, k=1 Nm/A; uncalibrated",
+    "aggregation": "equal weight per trial; successful work conditioned on full-task success"
+  }
+}

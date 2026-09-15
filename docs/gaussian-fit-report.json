@@ -1,0 +1,161 @@
+{
+  "device": "NVIDIA GeForce RTX 2080 Ti",
+  "torch": "2.4.1+cu118",
+  "gsplat": "1.4.0",
+  "iterations": 4000,
+  "elapsed_seconds": 14.751634368032683,
+  "initial_points": 354,
+  "final_gaussians": 48755,
+  "training_images": [
+    "cam_left_wrist/0170.png",
+    "cam_left_wrist/0180.png",
+    "cam_left_wrist/0200.png",
+    "cam_left_wrist/0210.png",
+    "cam_left_wrist/0220.png",
+    "cam_left_wrist/0230.png"
+  ],
+  "image_size": [
+    320,
+    240
+  ],
+  "photometric_checks": {
+    "validation": {
+      "image": "cam_left_wrist/0190.png",
+      "psnr_db": 16.84886325532539,
+      "l1": 0.0750993862748146
+    },
+    "training": {
+      "image": "cam_left_wrist/0170.png",
+      "psnr_db": 24.834348173661812,
+      "l1": 0.025974441319704056
+    }
+  },
+  "history": [
+    {
+      "step": 1,
+      "l1": 0.21921512484550476,
+      "gaussians": 354
+    },
+    {
+      "step": 201,
+      "l1": 0.11500953882932663,
+      "gaussians": 354
+    },
+    {
+      "step": 401,
+      "l1": 0.13572484254837036,
+      "gaussians": 718
+    },
+    {
+      "step": 601,
+      "l1": 0.08651679009199142,
+      "gaussians": 1751
+    },
+    {
+      "step": 801,
+      "l1": 0.06463681161403656,
+      "gaussians": 4148
+    },
+    {
+      "step": 1001,
+      "l1": 0.05256623029708862,
+      "gaussians": 8521
+    },
+    {
+      "step": 1201,
+      "l1": 0.07272842526435852,
+      "gaussians": 15126
+    },
+    {
+      "step": 1401,
+      "l1": 0.034242745488882065,
+      "gaussians": 23787
+    },
+    {
+      "step": 1601,
+      "l1": 0.0516190230846405,
+      "gaussians": 33921
+    },
+    {
+      "step": 1801,
+      "l1": 0.0553712397813797,
+      "gaussians": 44001
+    },
+    {
+      "step": 2001,
+      "l1": 0.034796468913555145,
+      "gaussians": 48755
+    },
+    {
+      "step": 2201,
+      "l1": 0.07114759832620621,
+      "gaussians": 48755
+    },
+    {
+      "step": 2401,
+      "l1": 0.06346137821674347,
+      "gaussians": 48755
+    },
+    {
+      "step": 2601,
+      "l1": 0.03316028416156769,
+      "gaussians": 48755
+    },
+    {
+      "step": 2801,
+      "l1": 0.041454773396253586,
+      "gaussians": 48755
+    },
+    {
+      "step": 3001,
+      "l1": 0.053624674677848816,
+      "gaussians": 48755
+    },
+    {
+      "step": 3201,
+      "l1": 0.028287388384342194,
+      "gaussians": 48755
+    },
+    {
+      "step": 3401,
+      "l1": 0.029333150014281273,
+      "gaussians": 48755
+    },
+    {
+      "step": 3601,
+      "l1": 0.025941602885723114,
+      "gaussians": 48755
+    },
+    {
+      "step": 3801,
+      "l1": 0.0543394535779953,
+      "gaussians": 48755
+    },
+    {
+      "step": 4000,
+      "l1": 0.0310490895062685,
+      "gaussians": 48755
+    }
+  ],
+  "validation_scope": "Withheld from Gaussian fitting only; image participated in SfM",
+  "geometry": "Estimated static scene in arbitrary units; moving content is unmasked",
+  "pose_filter": {
+    "minimum_tracks_per_image": 30,
+    "excluded_image_track_counts": {
+      "cam_left_wrist/0010.png": 16,
+      "cam_left_wrist/0000.png": 12,
+      "cam_left_wrist/0020.png": 0
+    },
+    "accepted_images": [
+      "cam_left_wrist/0170.png",
+      "cam_left_wrist/0180.png",
+      "cam_left_wrist/0190.png",
+      "cam_left_wrist/0200.png",
+      "cam_left_wrist/0210.png",
+      "cam_left_wrist/0220.png",
+      "cam_left_wrist/0230.png"
+    ],
+    "retained_points": 354
+  },
+  "peak_gpu_memory_mib": 46.8115234375
+}
