@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
-import {sampleAt,frameAt,stepAt,chunkAt,clampTime} from '../public/timeline.js';
+import {sampleAt,frameAt,stepAt,chunkAt,clampTime} from '../timeline.js';
 
 test('recorded timestamps stay aligned at boundaries, delays, and unequal episode ends',()=>{
-  const episode=JSON.parse(readFileSync(new URL('../public/data/nudge.json',import.meta.url)));
+  const episode=JSON.parse(readFileSync(new URL('../data/nudge.json',import.meta.url)));
   assert.equal(sampleAt([{t:1},{t:2}],0),-1);
   assert.equal(sampleAt([{t:1},{t:2}],1),0);
   assert.equal(sampleAt([{t:1},{t:2}],3),1);

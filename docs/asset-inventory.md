@@ -175,3 +175,12 @@ reports are in `libero-final-pairs-validation.json`. The exporter supports
 copies selected assets. The UI now starts with pair 2, directly below the title,
 and retains ALOHA within the same synchronized explorer. Duplicate hero ALOHA
 videos are removed. Historical pilot descriptions above are superseded.
+
+## Root publication layout
+
+The deployable `public/` contents moved to the repository root without changing
+any site-content bytes. The `.nojekyll` marker was removed so Pages applies the
+configuration exclusions. The four vendor files are now tracked. Internal source tables
+moved from `data/` to `assets/data/`; `data/` now contains only runtime page data.
+Pages excludes the internal files through `_config.yml`. Existing source hashes
+and historical replay reports still apply.

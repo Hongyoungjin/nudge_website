@@ -10,7 +10,7 @@ import mujoco
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC = ROOT / 'public'
+PUBLIC = ROOT
 
 
 def write_json(path, value):

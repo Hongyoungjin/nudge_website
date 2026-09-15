@@ -64,7 +64,7 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=4173)
-    parser.add_argument('--directory', type=Path, default=Path(__file__).resolve().parents[1]/'public')
+    parser.add_argument('--directory', type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
     handler = functools.partial(Handler, directory=str(args.directory.resolve()))
     server = ThreadingHTTPServer(('127.0.0.1', args.port), handler)

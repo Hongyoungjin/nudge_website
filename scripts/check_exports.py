@@ -5,7 +5,7 @@ import re
 import struct
 from pathlib import Path
 
-root=Path(__file__).resolve().parents[1]/'public'
+root=Path(__file__).resolve().parents[1]
 for path in (root/'data').glob('*.json'):
     d=json.loads(path.read_text())
     if 'frames' not in d:continue

@@ -1,0 +1,14 @@
+# Serve the root site unchanged while keeping development/evidence files out of Pages.
+include:
+  - vendor
+exclude:
+  - assets
+  - docs
+  - scripts
+  - preview
+  - dist
+  - node_modules
+  - README.md
+  - CODEX_PROJECT_WEBSITE_GUIDE.md
+  - package.json
+  - package-lock.json

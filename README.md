@@ -15,18 +15,23 @@ npm run dev
 
 Open **http://127.0.0.1:4173**. Setup requires Node and Python 3; the site itself
 is static HTML/CSS/JavaScript. The local server supports byte-range requests for
-video seeking. Deploy `dist/`, which contains only `public/` and the pinned
-Three.js browser files. Relative URLs also work under `/nudge_website/`.
+video seeking. The repository root is the deployable website, including the
+checked-in Three.js bundle. Relative URLs also work under `/nudge_website/`.
+`npm run build` refreshes `vendor/` and creates an optional clean `dist/` export.
 
 ## GitHub Pages
 
-In repository **Settings → Pages → Build and deployment**, set **Source** to
-**GitHub Actions**. The `Deploy project website` workflow builds and tests the
-site on pushes to `master`, then publishes only `dist/` through GitHub's Pages
-artifact deployment. It also supports manual runs from the Actions tab.
+In **Settings → Pages → Build and deployment**, select:
 
-Do not publish the source branch directly: its root contains the README, while
-the actual page and bundled Three.js files are generated in `dist/`.
+- Source: **Deploy from a branch**
+- Branch: **master**
+- Folder: **/ (root)**
+
+The HTML, browser scripts, videos, data and renderer are committed at the root;
+GitHub does not need to run npm. `_config.yml` includes `vendor/` (normally
+excluded by Jekyll) and excludes source assets, internal evidence and development
+files. There is no custom deployment workflow. After changing dependencies,
+run `npm ci` and `npm run build`, then commit the refreshed `vendor/` files.
 
 ## Implemented
 
@@ -113,11 +118,15 @@ and measured-joint mesh replay. Experiment files are retained locally under
 ## Layout
 
 ```text
-public/       deployable page, data, fonts, videos, robot geometry, paper
+index.html    project page at the Pages source root
+app.js, ...   browser scripts and styles
+vendor/       checked-in Three.js browser bundle
+models/, ...  deployable data, videos, fonts, figures and paper
 scripts/      build, local server, checks, and offline exporters
 docs/        design/evidence notes and reconstruction validation
 assets/       frozen source copies and internal provenance manifest
-data/         frozen source result tables and provenance
+data/         anonymous runtime replay and result data
+assets/data/  frozen source result tables and internal provenance
 dist/         ignored static build
 preview/      ignored screenshots and reconstruction intermediates
 .cache/       ignored isolated simulator runtime and dependencies
@@ -144,13 +153,13 @@ already included, so these dependencies are unnecessary for viewing the site.
 ## Git and publication
 
 Independent repository on `master`, origin
-`git@github.com:Hongyoungjin/nudge_website.git`. No commit, push, or deployment
-has been made. Use `git -C website ...` from the research root; do not accidentally
+`git@github.com:Hongyoungjin/nudge_website.git`. The website is published through
+GitHub Pages from `master / (root)`. Use `git -C website ...` from the research root; do not accidentally
 add the nested repository as a gitlink or submodule.
 
 Authors remain anonymous. Internal provenance and source paths are excluded
-from `dist/`. Final anonymous hosting, public code release, and citation metadata
-remain undecided. The manuscript and original experiment files were not edited.
+from the Pages build via `_config.yml`, and from the optional `dist/` export.
+Citation metadata remains undecided. The manuscript and original experiment files were not edited.
 
 Design: [guide](CODEX_PROJECT_WEBSITE_GUIDE.md),
 [research summary/design](docs/design-plan.md), [asset inventory](docs/asset-inventory.md).

@@ -17,7 +17,7 @@ def main():
         assert len(content) == item["bytes"] > 0, f"Size mismatch: {path}"
         assert hashlib.sha256(content).hexdigest() == item["sha256"], path
 
-    with (root / "data/aloha_results.csv").open(newline="") as stream:
+    with (root / "assets/data/aloha_results.csv").open(newline="") as stream:
         rows = list(csv.DictReader(stream))
     methods = {"naive_async": 16, "rtc": 17, "a2c2": 18, "nudge": 21}
     assert len(rows) == len({row["trial"] for row in rows}) == 120
@@ -26,7 +26,7 @@ def main():
     assert len(slots) == 120, "Repeated physical trial slot"
     for method, successes in methods.items():
         assert sum(int(row["success"]) for row in rows if row["method"] == method) == successes
-    provenance = json.loads((root / "data/aloha_results_provenance.json").read_text())
+    provenance = json.loads((root / "assets/data/aloha_results_provenance.json").read_text())
     assert provenance["valid_trials"] == 120
     print(f"PASS: {len(manifest['files'])} asset hashes; 120 unique physical trials; paper success counts.")
 

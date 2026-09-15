@@ -63,13 +63,13 @@ def main():
         evidence.append(dict(key=key, gallery_pair=gallery_pair, setting=episodes[0]['setting'], checkpoint_sha256=CHECKPOINT, sources=sources))
     # Publish only after every selected pair passes provenance and replay checks.
     for folder, key, episodes in prepared:
-        shutil.copytree(folder/'public/models/libero', ROOT/'public/models'/key, dirs_exist_ok=True)
+        shutil.copytree(folder/'public/models/libero', ROOT/'models'/key, dirs_exist_ok=True)
         for episode, name in zip(episodes, ['libero','libero-naive']):
             method = episode['name']
-            (ROOT/f'public/data/{key}-{method}.json').write_text(json.dumps(episode, separators=(',',':')))
+            (ROOT/f'data/{key}-{method}.json').write_text(json.dumps(episode, separators=(',',':')))
             for ext in ['mp4','jpg']:
-                shutil.copy2(folder/f'public/videos/{name}-agentview.{ext}', ROOT/f'public/videos/{key}-{method}.{ext}')
-    videos = ROOT/'public/videos'
+                shutil.copy2(folder/f'public/videos/{name}-agentview.{ext}', ROOT/f'videos/{key}-{method}.{ext}')
+    videos = ROOT/'videos'
     subprocess.run(['ffmpeg','-v','error','-y',
                     '-i',str(videos/'libero-object-36006-nudge.mp4'),
                     '-i',str(videos/'libero-object-36006-naive.mp4'),

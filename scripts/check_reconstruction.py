@@ -6,12 +6,12 @@ import cv2
 import numpy as np
 
 root=Path(__file__).resolve().parents[1]
-episode=json.loads((root/'public/data/nudge.json').read_text())
+episode=json.loads((root/'data/nudge.json').read_text())
 features={};report={'cameras':{},'pairs':[],'calibration_available':False,
     'conclusion':'Image matches alone do not establish metric camera poses or a valid dynamic reconstruction. Supply intrinsics, distortion, fixed-camera extrinsics, and wrist hand-eye transforms; depth or a static multi-view scan would strengthen the background reconstruction.'}
 sift=cv2.SIFT_create(nfeatures=4000)
 for name,path in episode['videos'].items():
-    capture=cv2.VideoCapture(str(root/'public'/path));frames=[];count=0
+    capture=cv2.VideoCapture(str(root/path));frames=[];count=0
     while True:
         ok,frame=capture.read()
         if not ok:break

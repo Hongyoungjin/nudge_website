@@ -39,7 +39,7 @@ def main():
     parser.add_argument('--output-root',type=Path,default=ROOT,help='Export public assets and validation reports into an isolated directory')
     args=parser.parse_args()
     import export_robot
-    PUBLIC=export_robot.PUBLIC=args.output_root/'public'
+    PUBLIC=export_robot.PUBLIC=ROOT if args.output_root.resolve()==ROOT else args.output_root/'public'
     (PUBLIC/'videos').mkdir(parents=True,exist_ok=True)
     with h5py.File(args.trace) as h:
         attrs=dict(h.attrs);rows={k:v[:] for k,v in h.items()}

@@ -4,7 +4,7 @@
 
 Final browser run: **72 checks passed**, with zero page errors and zero HTTP failures. Summary: `browser-check.json`; runnable checklist: `scripts/browser-check.js`. Both methods have validated 3D replay, including after reversing the comparison.
 
-- `npm run build`: explicit `public/` → `dist/`; local pinned Three.js bundle.
+- `npm run build`: refreshes checked-in `vendor/` and copies an explicit allowlist of root site files into optional `dist/`.
 - `npm test`: source hashes, completed 120-trial coverage, public geometry,
   videos, action indices/chunks, timeline boundaries, results, links, anonymous data.
 - Browser checks on the `/nudge_website/` build path: exact frame mapping at
@@ -66,4 +66,16 @@ Physical camera timestamps refer to recorded observation bundles, not measured
 simultaneous sensor exposure. The experimental Gaussian fit is a partial static
 scene with estimated poses, arbitrary scale and visible motion artifacts; it
 does not provide calibrated four-camera reconstruction or measured 3D object
-motion. No site has been pushed or deployed.
+motion. The site is pushed to origin; Pages publishes the repository root.
+
+## Root deployment migration (September 15)
+
+All 95 site-content files, including the generated Three.js bundle, were verified
+byte-identical before and after moving from `public/` into the repository root.
+The old `.nojekyll` marker is removed at the root so Pages honors the exclusion
+rules; the optional clean `dist/` export keeps its own marker.
+Internal source data moved to `assets/data/`, preserving its source hashes.
+`_config.yml` excludes internal/development directories and explicitly includes
+`vendor/`. The custom Actions workflow was removed in favor of branch deployment
+from `master / (root)`. Exporters, asset checks and the local server use the root
+layout; isolated replay intermediates retain their `public/` subdirectories.

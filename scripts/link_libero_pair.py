@@ -18,7 +18,7 @@ for method, group, controller, outcome in [('nudge', 'libero_all_path', 'larp', 
     invocations.append(invocation)
     if method == 'nudge':
         assert invocation['artifact_identity']['sha256'] == 'e73c5e67c52014f7923bfe139911c22f248cbfb12dcc934c747fdf16bc2fa378'
-    episode = json.loads((ROOT / f'public/data/{key}.json').read_text())
+    episode = json.loads((ROOT / f'data/{key}.json').read_text())
     replay_report=json.loads((ROOT / f'docs/{key}-replay-validation.json').read_text())
     assert replay_report['passed']
     if not replay_report.get('action_replay_passed',replay_report['passed']):
@@ -72,7 +72,7 @@ for key, episode in episodes.items():
     episode['comparisonSummary']='Watch the silver ramekin: LARP lifts only the black bowl onto the plate; naive carries the bowl and ramekin together.'
     suffix=' Selected qualitative example: LARP path pilot succeeds, naive fails. Both use the same initial state and 0.4-second delay.'
     if suffix not in episode['note']:episode['note']+=suffix
-    (ROOT / f'public/data/{key}.json').write_text(json.dumps(episode, separators=(',', ':')))
+    (ROOT / f'data/{key}.json').write_text(json.dumps(episode, separators=(',', ':')))
 report = dict(classification='historical demonstration-supervised LARP path pilot', selection='naive failure / correction success; both traces complete', setting=left['setting'], passed=True, initial_rgb16_mean_error=initial_error,sources=evidence)
 (ROOT / 'docs/libero-pair-validation.json').write_text(json.dumps(report, indent=2) + '\n')
 print(json.dumps(report, indent=2))
