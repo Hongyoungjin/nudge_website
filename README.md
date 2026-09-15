@@ -18,6 +18,16 @@ is static HTML/CSS/JavaScript. The local server supports byte-range requests for
 video seeking. Deploy `dist/`, which contains only `public/` and the pinned
 Three.js browser files. Relative URLs also work under `/nudge_website/`.
 
+## GitHub Pages
+
+In repository **Settings → Pages → Build and deployment**, set **Source** to
+**GitHub Actions**. The `Deploy project website` workflow builds and tests the
+site on pushes to `master`, then publishes only `dist/` through GitHub's Pages
+artifact deployment. It also supports manual runs from the Actions tab.
+
+Do not publish the source branch directly: its root contains the README, while
+the actual page and bundled Three.js files are generated in `dist/`.
+
 ## Implemented
 
 - Editorial anonymous page, local paper PDF, fonts, and current paper figures.
