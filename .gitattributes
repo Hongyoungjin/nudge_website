@@ -1,0 +1,3 @@
+# esbuild preserves whitespace inside upstream Three.js shader strings.
+site/app.js -whitespace linguist-generated=true
+site/style.css linguist-generated=true
