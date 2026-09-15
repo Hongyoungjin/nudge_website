@@ -17,7 +17,13 @@ Open **http://127.0.0.1:4173**. Setup requires Node and Python 3; the site itsel
 is static HTML/CSS/JavaScript. The local server supports byte-range requests for
 video seeking. The repository root is the deployable website, including the
 checked-in Three.js bundle. Relative URLs also work under `/nudge_website/`.
-`npm run build` refreshes `vendor/` and creates an optional clean `dist/` export.
+`npm run build` refreshes `vendor/`, generates lossless `.gz` copies of replay
+data and geometry, and creates an optional clean `dist/` export. Commit the
+compressed copies after changing or re-exporting these assets. Both viewers
+share model downloads; older browsers fall back to the original assets.
+
+`paper.pdf` is the anonymous eight-page ICRA version, copied from
+`../paper/venues/icra_2027/main.pdf` (September 14, 2026 build).
 
 ## GitHub Pages
 

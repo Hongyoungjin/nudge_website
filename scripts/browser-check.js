@@ -21,6 +21,8 @@ async (page) => {
   assert((await page.locator('#compare-model-title + span').textContent())==='Linked orbit','Validated pair has linked orbit');
   assert((await page.locator('#primary-camera-title').textContent()).includes('Success')&&(await page.locator('#compare-title').textContent()).includes('Failure'),'Default example pairs correction success with naive failure');
   assert(await page.locator('#compare-robot-stage canvas').isVisible(),'Failed naive recording has a complete 3D replay');
+  const geometryRequests=await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>e.name.includes('/geometry.bin')).map(e=>e.name));
+  assert(geometryRequests.length===1&&geometryRequests[0].endsWith('.gz'),'Both viewers share one compressed geometry download');
   assert(!(await page.locator('#primary-camera-title').textContent()).includes('pilot'),'Final NUDGE replaces the historical pilot');
   assert((await page.locator('#replay-note').textContent()).includes('final NUDGE checkpoint'),'Final checkpoint provenance is visible');
   await page.locator('#timeline').evaluate(e=>{e.value='3';e.dispatchEvent(new Event('input',{bubbles:true}));});
@@ -110,6 +112,14 @@ async (page) => {
   await page.locator('button[data-view="robot"]').click();await seek(4.5);await page.screenshot({path:`${root}/replay-375.png`});
   assert(await page.locator('#robot-stage').isVisible(),'Mobile robot view retains cursor');
   const browser=page.context().browser();
+  const compatibility=await browser.newContext();const compatibilityPage=await compatibility.newPage();
+  await compatibilityPage.goto(base);
+  await compatibilityPage.route('**/*.gz',route=>route.fulfill({status:404,body:''}));
+  const missingGzip=await compatibilityPage.evaluate(async()=>{const {loadAsset}=await import('./load.js');return (await loadAsset('data/libero-object-36006-nudge.json')).success;});
+  assert(missingGzip===true,'Missing compressed asset falls back to original recording');
+  await compatibilityPage.evaluate(()=>{globalThis.DecompressionStream=undefined;});
+  const legacy=await compatibilityPage.evaluate(async()=>{const {loadAsset}=await import('./load.js');return (await loadAsset('data/libero-object-36006-naive.json')).success;});
+  assert(legacy===false,'Browser without decompression loads original recording');await compatibility.close();
   const noJs=await browser.newContext({javaScriptEnabled:false,viewport:{width:375,height:812}});const staticPage=await noJs.newPage();await staticPage.goto(base);assert(await staticPage.locator('video.static-comparison[controls]').count()===1,'No-JavaScript native video fallback');await noJs.close();
   const fallback=await browser.newContext({reducedMotion:'reduce',viewport:{width:1024,height:900}});const fallbackPage=await fallback.newPage();
   await fallbackPage.addInitScript(()=>{const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type.includes('webgl')?null:get.call(this,type,...args);};});

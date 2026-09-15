@@ -1,14 +1,15 @@
 {
   "date": "2026-09-15",
   "base": "http://127.0.0.1:4174/nudge_website/",
-  "passed": 72,
+  "passed": 75,
   "script": "scripts/browser-check.js",
   "scope": [
     "Four final NUDGE pairs and default LIBERO selection",
     "Comparison before idea section; duplicate hero removed",
     "Paired 3D, shared clock, shorter-rollout hold and linked orbit",
     "ALOHA cameras, timeline, action chunks and physical results",
-    "Variable-delay replay, mobile layout, no-JavaScript and WebGL fallbacks"
+    "Variable-delay replay, mobile layout, no-JavaScript and WebGL fallbacks",
+    "Single compressed geometry request; missing-gzip and legacy-browser fallbacks"
   ],
   "errors": [],
   "missing": []

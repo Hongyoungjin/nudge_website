@@ -1,4 +1,5 @@
 import {sampleAt,frameAt,stepAt,chunkAt,clampTime} from './timeline.js';
+import {loadAsset} from './load.js';
 const $=id=>document.getElementById(id);
 const NS='http://www.w3.org/2000/svg';
 function svgNode(tag,attrs={},text=''){const node=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));node.textContent=text;return node;}
@@ -10,6 +11,10 @@ for(const type of ['demo','rollout'])$(type+'-supervision').addEventListener('cl
 
 let episode,comparison,cursor=0,playing=false,last=0,animation=0,robot,robotPromise,comparisonRobot,comparisonRobotPromise,loadToken=0,camera='agentview';
 const cache=new Map();const video=$('rollout-video');
+function loadRecording(key){
+  if(!cache.has(key))cache.set(key,loadAsset(`data/${key}.json`).catch(error=>{cache.delete(key);throw error;}));
+  return cache.get(key);
+}
 const compareVideo=$('compare-video');
 const methodLabel=e=>(e.label??(e.name==='nudge'?'NUDGE':'Naive asynchronous'))+(typeof e.success==='boolean'?` · ${e.success?'Success':'Failure'}`:'');
 const comparing=()=>document.querySelector('.explorer-views').dataset.view==='compare';
@@ -84,13 +89,14 @@ async function loadEpisode(){
   $('rollout-label').hidden=selected!=='libero';
   const key=selected==='libero'?`${$('rollout').value}-${$('method').value}`:isLibero?($('method').value==='naive'?'libero-naive':'libero'):$('method').value;
   try{
-    if(!cache.has(key)){const response=await fetch(`data/${key}.json`);if(!response.ok)throw new Error(isLibero?'LIBERO replay has not passed reconstruction validation yet. The physical recordings are available.':'This rollout could not be loaded.');cache.set(key,await response.json());}
+    const pairedKey=selected==='libero'?`${$('rollout').value}-${$('method').value==='nudge'?'naive':'nudge'}`:isLibero?null:key==='nudge'?'naive':'nudge';
+    const [loaded]=await Promise.all([loadRecording(key),pairedKey?loadRecording(pairedKey):null]);
     if(token!==loadToken)return;
-    episode=cache.get(key);comparison=null;
+    episode=loaded;comparison=null;
     const otherKey=episode.comparison??(isLibero?null:key==='nudge'?'naive':'nudge');
     if(otherKey){
-      if(!cache.has(otherKey)){const r=await fetch(`data/${otherKey}.json`);if(!r.ok)throw new Error('Matched comparison unavailable.');cache.set(otherKey,await r.json());}
-      if(token!==loadToken)return;comparison=cache.get(otherKey);
+      const other=await loadRecording(otherKey);
+      if(token!==loadToken)return;comparison=other;
       if(isLibero&&JSON.stringify(episode.setting)!==JSON.stringify(comparison.setting))throw new Error('Comparison settings do not match.');
       $('compare-title').textContent=`${methodLabel(comparison)} · camera`;
       $('compare-model-title').textContent=`${methodLabel(comparison)} · ${comparison.model?'3D replay':'Video only'}`;
@@ -99,8 +105,9 @@ async function loadEpisode(){
     }
     $('method').options[0].textContent=(episode.name==='nudge'?episode:comparison)?.label??'NUDGE';
     $('method').disabled=isLibero&&!comparison;$('compare-view').disabled=!comparison;
-    if(!comparison&&comparing())document.querySelector('button[data-view="both"]').click();
-    if(comparison)document.querySelector('button[data-view="compare"]').click();
+    const view=comparison?'compare':comparing()?'both':document.querySelector('.explorer-views').dataset.view;
+    for(const button of document.querySelectorAll('button[data-view]'))button.setAttribute('aria-pressed',String(button.dataset.view===view));
+    document.querySelector('.explorer-views').dataset.view=view;
     document.querySelector('.explorer-views').dataset.kind=episode.kind;
     cursor=Math.min(cursor,duration());$('timeline').max=String(Math.ceil(duration()*1000)/1000);
     $('camera').replaceChildren(...Object.keys(episode.videos).map(k=>new Option(({cam_high:'High camera',cam_low:'Low camera',cam_left_wrist:'Left wrist',cam_right_wrist:'Right wrist',agentview:'Agent view'})[k]??k,k)));

@@ -2,7 +2,7 @@
 
 ## Completed
 
-Final browser run: **72 checks passed**, with zero page errors and zero HTTP failures. Summary: `browser-check.json`; runnable checklist: `scripts/browser-check.js`. Both methods have validated 3D replay, including after reversing the comparison.
+Final browser run: **75 checks passed**, with zero page errors and zero HTTP failures. Summary: `browser-check.json`; runnable checklist: `scripts/browser-check.js`. Both methods have validated 3D replay, including after reversing the comparison.
 
 - `npm run build`: refreshes checked-in `vendor/` and copies an explicit allowlist of root site files into optional `dist/`.
 - `npm test`: source hashes, completed 120-trial coverage, public geometry,
@@ -79,3 +79,30 @@ Internal source data moved to `assets/data/`, preserving its source hashes.
 `vendor/`. The custom Actions workflow was removed in favor of branch deployment
 from `master / (root)`. Exporters, asset checks and the local server use the root
 layout; isolated replay intermediates retain their `public/` subdirectories.
+
+## ICRA paper and replay loading (September 15, 2026)
+
+- `paper.pdf` matches the anonymous eight-page `paper/venues/icra_2027/main.pdf`
+  from the research checkout, built September 14, 2026. SHA-256:
+  `3974dcb228a4fbc8f1d12a0385ae1a557a952087abbcb810f4d33d43deea9909`.
+- Build generates deterministic gzip sidecars. `check_exports.py` decompresses
+  every sidecar and compares it byte-for-byte with its source. No geometry,
+  trajectory samples, joint values, outcome labels, or video frames changed.
+- Model downloads and decoded buffers are shared between viewers. Matched
+  trajectory files load in parallel. Automatic comparison selection no longer
+  starts duplicate model initialization.
+- Chromium CDP comparison on the local root site, cache disabled, 20 Mbps
+  download / 40 ms latency, default pair 36006, immediate scroll to explorer:
+
+  | Metric | Before | After |
+  |---|---:|---:|
+  | Total transferred resource bytes | 75,374,202 | 10,505,785 |
+  | Geometry requests | 4 | 1 |
+  | Final geometry response, seconds from navigation | 31.32 | 4.70 |
+  | Both video responses complete, seconds from navigation | 2.42 | 1.27 |
+
+  These are single-run local network-throttling measurements, not guaranteed
+  GitHub Pages timings or measurements of the final rendered frame. Total
+  transfer excludes the main HTML document. Real performance depends on browser,
+  cache, GPU and network. Original uncompressed files remain as compatibility
+  fallbacks; this fallback uses more bandwidth.

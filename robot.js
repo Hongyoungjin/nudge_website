@@ -1,5 +1,9 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {loadAsset} from './load.js';
+
+// Share in-flight downloads and decoded bytes across the two independent viewers.
+const models=new Map();
 
 export async function createRobot(stage, onViewChange=()=>{}) {
   const renderer = new THREE.WebGLRenderer({antialias:true, alpha:false});
@@ -44,9 +48,11 @@ export async function createRobot(stage, onViewChange=()=>{}) {
   async function load(name){
     if(modelName===name){++token;return;}
     const id=++token;
-    const responses=await Promise.all([fetch(`models/${name}/model.json`),fetch(`models/${name}/geometry.bin`)]);
-    if(responses.some(r=>!r.ok))throw new Error('Robot geometry is unavailable.');
-    const [model,buffer]=await Promise.all([responses[0].json(),responses[1].arrayBuffer()]);
+    if(!models.has(name))models.set(name,Promise.all([
+      fetch(`models/${name}/model.json`).then(r=>{if(!r.ok)throw new Error('Robot geometry is unavailable.');return r.json();}),
+      loadAsset(`models/${name}/geometry.bin`,'arrayBuffer')
+    ]).catch(error=>{models.delete(name);throw error;}));
+    const [model,buffer]=await models.get(name);
     if(id!==token)return;
     robot.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});robot.clear();
     const geometries=model.meshes.map(m=>{

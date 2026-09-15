@@ -1,4 +1,5 @@
 """Small independent checks for exported public data and site references."""
+import gzip
 import json
 import math
 import re
@@ -6,6 +7,8 @@ import struct
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
+for source in [*(root/'data').glob('*.json'), *(root/'models').glob('*/geometry.bin')]:
+    assert gzip.decompress(source.with_suffix(source.suffix+'.gz').read_bytes())==source.read_bytes(),f'Stale compressed asset: {source}; run npm run build'
 for path in (root/'data').glob('*.json'):
     d=json.loads(path.read_text())
     if 'frames' not in d:continue
