@@ -25,6 +25,9 @@
   `browser-check.json` and `browser-anonymous-check.json`. Final mobile plot
   overflow checks passed at 1440, 1024, 768 and 375 pixels.
 - Final PDF SHA-256: `007bea02863fffbcbd35c2415f981b63e2b4a7abc10547fb4ede23100a1894f6`.
+- Deployment checks found the anonymous mirror serving new HTML alongside
+  cached old JavaScript and results. Added a submission version to bundle,
+  stylesheet, results and PDF URLs; unchanged replay geometry keeps its cache.
 
 ## Earlier validation history
 

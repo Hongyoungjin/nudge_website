@@ -55,7 +55,7 @@ for path in (root/'models').glob('*/model.json'):
 for page in root.glob('*.html'):
     for link in re.findall(r'(?:src|href)="([^"]+)"',page.read_text()):
         if link.startswith(('#','https:','http:')):continue
-        assert (root/link.split('#')[0]).exists(),f'Broken link in {page.name}: {link}'
+        assert (root/re.split(r'[?#]',link)[0]).exists(),f'Broken link in {page.name}: {link}'
 results=json.loads((root/'data/results.json').read_text())
 for row in results['trained']:
     assert math.isclose(row['success_rate'],row['successes']/row['episodes'])

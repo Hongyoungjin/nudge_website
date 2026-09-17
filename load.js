@@ -1,11 +1,13 @@
 const pendingScripts=new Map();
 globalThis.nudgeAssets??=Object.create(null);
+// Keep updated submission results in sync with the versioned application bundle.
+const assetURL=(url,suffix='')=>`${url}${suffix}${url==='data/results.json'?'?v=20260917':''}`;
 
 // Anonymous GitHub gives the page an opaque origin: classic scripts work,
 // but module imports and fetch require CORS headers that the host omits.
 function loadScriptAsset(url){
   if(!pendingScripts.has(url))pendingScripts.set(url,new Promise((resolve,reject)=>{
-    const script=document.createElement('script');script.src=`${url}.js`;
+    const script=document.createElement('script');script.src=assetURL(url,'.js');
     script.onload=()=>{
       script.remove();const encoded=globalThis.nudgeAssets[url];delete globalThis.nudgeAssets[url];
       if(typeof encoded!=='string'){reject(new Error(`Invalid asset: ${url}`));return;}
@@ -27,11 +29,11 @@ export async function loadAsset(url, type='json') {
   }
   if(typeof DecompressionStream!=='undefined') {
     try {
-      const response=await fetch(`${url}.gz`);
+      const response=await fetch(assetURL(url,'.gz'));
       if(response.ok) return await new Response(response.body.pipeThrough(new DecompressionStream('gzip')))[type]();
     } catch { /* Older browsers and incomplete deployments can use the original. */ }
   }
-  const response=await fetch(url);
+  const response=await fetch(assetURL(url));
   if(!response.ok)throw new Error(`Could not load ${url}`);
   return response[type]();
 }

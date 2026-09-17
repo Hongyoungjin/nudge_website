@@ -131,7 +131,7 @@ async (page) => {
   const browser=page.context().browser();
   const compatibility=await browser.newContext();const compatibilityPage=await compatibility.newPage();
   await compatibilityPage.goto(base);
-  await compatibilityPage.route('**/*.gz',route=>route.fulfill({status:404,body:''}));
+  await compatibilityPage.route(/\.gz(?:\?.*)?$/,route=>route.fulfill({status:404,body:''}));
   const missingGzip=await compatibilityPage.evaluate(async()=>{const {loadAsset}=await import('./load.js');return (await loadAsset('data/libero-object-36006-nudge.json')).success;});
   assert(missingGzip===true,'Missing compressed asset falls back to original recording');
   await compatibilityPage.evaluate(()=>{globalThis.DecompressionStream=undefined;});
