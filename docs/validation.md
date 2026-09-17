@@ -1,5 +1,34 @@
 # Website validation
 
+## September 17 final submission refresh
+
+- The paper's final review (`paper/analysis/20260916_review.md` in the research
+  checkout) confirms the eight-page submission and 300 physical trials.
+- Imported all four physical CSVs after checking the paper provenance SHA-256s.
+  Published fields omit trial/run paths and machine/user identifiers.
+- Independent checks recompute the 10 method/regime success counts, pickup,
+  Wilson intervals, continuous means and SEMs; successful-trial work uses its
+  actual success denominator. No discarded trials or promotion of partial runs.
+- Regenerated 14 SVGs with Matplotlib from numerical tables. Plot manifests
+  bind input and output hashes. No paper plot images appear on the page.
+- Updated the method to five keyboard-operable stages and explained current
+  feedback, d + u alignment, the bounded transform, bootstrap, and separate
+  NUDGE/NUDGE+ supervision. The diagram is explanatory, not an efficacy plot.
+- Visual review: 1440px desktop and 375px mobile title, method and results;
+  no page overflow. Existing synchronized replays and sandbox loading retained.
+- Sanitized personal filesystem roots in two historical provenance copies;
+  original source hashes retained. GitHub account links are the explicit user
+  exception. Third-party licenses and scholarly attributions remain intact.
+- `npm run build`, `npm test`, numerical/provenance checks passed. Browser
+  checks passed: 90 on the normal host and 21 with the anonymous host's opaque
+  sandbox policy (111 total), with no application errors. Results are in
+  `browser-check.json` and `browser-anonymous-check.json`. Final mobile plot
+  overflow checks passed at 1440, 1024, 768 and 375 pixels.
+- Final PDF SHA-256: `007bea02863fffbcbd35c2415f981b63e2b4a7abc10547fb4ede23100a1894f6`.
+
+## Earlier validation history
+
+
 ## Anonymous host compatibility (September 15, 2026)
 
 Observed directly at `https://anonymous.4open.science/w/nudge_website-2765/`:

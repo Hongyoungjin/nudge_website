@@ -45,6 +45,13 @@ async (page) => {
     await p.waitForFunction(()=>Number(document.querySelector('#timeline').value)>1.1);await p.locator('#play').click();
     assert(true,'Variable-delay replay plays in sandbox');
     assert(await p.locator('#results-table tbody tr').count()===4,'Results load without fetch');
+    await p.locator('[data-stage="3"]').click();
+    assert((await p.locator('#pipeline-copy').textContent()).includes('bounded gains'),'Interactive method works inside sandbox');
+    await p.locator('#physical-regime').selectOption('d25');
+    await p.locator('#physical-success-plot').scrollIntoViewIfNeeded();
+    await p.waitForFunction(()=>document.querySelector('#physical-success-plot').complete&&document.querySelector('#physical-success-plot').naturalWidth>0);
+    assert((await p.locator('#physical-caption').textContent()).includes('23/30'),'Updated physical results and SVG plots work inside sandbox');
+    assert(await p.locator('#physical-table tbody tr').count()===5,'Physical summaries load through sandbox-compatible scripts');
     await p.evaluate(()=>document.fonts.ready);
     assert(await p.evaluate(()=>document.fonts.check('16px Lato')&&document.fonts.check('16px Pagella')),'Embedded fonts load without CORS');
     assert(!requests.some(r=>['fetch','xhr'].includes(r.type)),'No blocked fetch or XHR requests');

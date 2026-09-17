@@ -1,6 +1,6 @@
 {
   "classification": "completed fixed-grid physical evaluation",
-  "source": "/home/hong/ws/LARP/outputs/real_world/evaluations/banana_cross_v2",
+  "source": "/research/outputs/real_world/evaluations/banana_cross_v2",
   "valid_trials": 120,
   "discarded": [
     {
@@ -146,13 +146,13 @@
     "heads": {
       "nudge": {
         "source": "yhong96/aloha2_smolvla_banana_v2_nudge",
-        "checkpoint": "/media/hong/home/hf/hub/models--yhong96--aloha2_smolvla_banana_v2_nudge/snapshots/2160db6efe5d897cf5d8c510473b25296f2c1740/best.pt",
+        "checkpoint": "/media/hong/research-user/hub/models--yhong96--aloha2_smolvla_banana_v2_nudge/snapshots/2160db6efe5d897cf5d8c510473b25296f2c1740/best.pt",
         "identity": "hf:yhong96/aloha2_smolvla_banana_v2_nudge@2160db6efe5d897cf5d8c510473b25296f2c1740/best.pt;sha256:236d4ba12f666d41810ac09d0d258b359fe23a05bf1ed8309052b8317e856a90",
         "sha256": "236d4ba12f666d41810ac09d0d258b359fe23a05bf1ed8309052b8317e856a90"
       },
       "a2c2": {
         "source": "yhong96/aloha2_smolvla_banana_v2_a2c2",
-        "checkpoint": "/media/hong/home/hf/hub/models--yhong96--aloha2_smolvla_banana_v2_a2c2/snapshots/77acae6effb0563d9b1e07fe7b3f14a460ee4bbe/best.pt",
+        "checkpoint": "/media/hong/research-user/hub/models--yhong96--aloha2_smolvla_banana_v2_a2c2/snapshots/77acae6effb0563d9b1e07fe7b3f14a460ee4bbe/best.pt",
         "identity": "hf:yhong96/aloha2_smolvla_banana_v2_a2c2@77acae6effb0563d9b1e07fe7b3f14a460ee4bbe/best.pt;sha256:a12572d0a3411e69da0fbe407db55e778b96be294f19bea49d25ab0b068c032b",
         "sha256": "a12572d0a3411e69da0fbe407db55e778b96be294f19bea49d25ab0b068c032b"
       }

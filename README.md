@@ -25,7 +25,7 @@ Both viewers share model downloads. Ordinary hosts use gzip/fetch; sandboxed
 anonymous hosts use classic script assets without needing CORS headers.
 
 `paper.pdf` is the anonymous eight-page ICRA version, copied from
-`../paper/venues/icra_2027/main.pdf` (September 14, 2026 build).
+`../paper/venues/icra_2027/main.pdf` (September 17, 2026 final submission).
 
 ## GitHub Pages
 
@@ -68,7 +68,8 @@ the fonts; ordinary builds use the checked-in WOFF2 files.
 
 ## Implemented
 
-- Editorial anonymous page, local paper PDF, fonts, and current paper figures.
+- Research-focused anonymous page, final ICRA PDF, interactive five-stage method,
+  and 14 SVG plots regenerated from numerical data.
 - Matched physical NUDGE/naive trials: four cameras each, shared robot-time
   playhead, frame stepping, speed control, simultaneous videos and robot
   replays, linked orbit, and ended-video hold.
@@ -81,8 +82,9 @@ the fonts; ordinary builds use the checked-in WOFF2 files.
   immediately after the title; ALOHA remains in the experiment selector.
 - The existing variable-delay Spatial replay remains a separate option.
   Reconstructed camera videos and exported agent-view cameras agree in orientation.
-- Interactive delay results and data table; physical, extreme-delay, and
-  separate supervision/energy ablation evidence.
+- Success/uncertainty under trained delays; both physical latency regimes with
+  five methods; trial-level correction magnitude/cost; unseen delays and RTC
+  composition; variable delays and a separate regularization ablation.
 - Responsive views, keyboard controls, default-enabled orbit, offscreen pause,
   reduced-motion behavior, native-video and WebGL-failure fallbacks.
 
@@ -92,7 +94,8 @@ the fonts; ordinary builds use the checked-in WOFF2 files.
 npm test
 ```
 
-Checks source hashes, 120 unique physical trials, exported geometry/data,
+Checks historical source hashes, all 300 final physical trials, plot provenance,
+means/SEMs and Wilson intervals, exported geometry/data,
 chunk references, result arithmetic, local links, and timeline boundaries.
 `scripts/browser-check.js` is a runnable Playwright-tool function for the built
 site at `http://127.0.0.1:4174/nudge_website/`. Review images are in ignored
@@ -196,3 +199,31 @@ Citation metadata remains undecided. The manuscript and original experiment file
 
 Design: [guide](CODEX_PROJECT_WEBSITE_GUIDE.md),
 [research summary/design](docs/design-plan.md), [asset inventory](docs/asset-inventory.md).
+
+## Final submission data and figures
+
+`data/physical-trials.csv` contains 300 anonymous trial rows (five methods,
+two schedules, 30 trials per cell). `data/results.json` includes completed
+LIBERO success counts, uncertainty, motion metrics and variable latency.
+`data/ablation.csv` is the separate controlled study. Plot scripts never read
+paper raster images. All figure/source digests are in `data/plot-manifest.json`.
+
+To update from a finalized parent paper checkout:
+
+```sh
+python3 scripts/import_submission.py
+# In a Python environment with Matplotlib and NumPy:
+python scripts/render_plots.py
+npm run build
+npm test
+```
+
+The current plot export used Matplotlib 3.1.2. The renderer works from the
+checked-in anonymous tables alone; importing a new paper is optional.
+It generates `figures/results/*.svg` and `data/physical-summary.json`.
+Ordinary `npm run build` does not require Matplotlib or the parent checkout.
+
+The page retains anonymous authors. The only project identity link is the
+GitHub account explicitly allowed for the anonymous wrapper. Personal checkout
+paths in retained provenance have been sanitized; `assets/manifest.json`
+preserves original-source hashes alongside hashes of the sanitized copies.

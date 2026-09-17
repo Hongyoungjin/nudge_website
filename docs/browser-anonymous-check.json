@@ -1,6 +1,7 @@
 {
+  "date": "2026-09-17",
   "base": "http://127.0.0.1:4174/nudge_website/",
-  "passed": 18,
+  "passed": 21,
   "checks": [
     "Page runs with the anonymous host’s opaque origin",
     "36006: correct paired outcomes",
@@ -16,6 +17,9 @@
     "Physical recording and camera switching work",
     "Variable-delay replay plays in sandbox",
     "Results load without fetch",
+    "Interactive method works inside sandbox",
+    "Updated physical results and SVG plots work inside sandbox",
+    "Physical summaries load through sandbox-compatible scripts",
     "Embedded fonts load without CORS",
     "No blocked fetch or XHR requests",
     "Default geometry downloads once",

@@ -58,8 +58,10 @@
     {
       "path": "assets/data/larp_larp_plus.json",
       "source": "paper/figure_sources/larp_larp_plus.json",
-      "bytes": 497996,
-      "sha256": "24a57527cd4edffdea987391a777f58ecec83314ac03726b2fc38dd051371564"
+      "bytes": 476455,
+      "sha256": "f25934b4ff8816d0830ed813811ec9c1ccb33cd6b1b18af877e0030ed214439a",
+      "original_source_sha256": "24a57527cd4edffdea987391a777f58ecec83314ac03726b2fc38dd051371564",
+      "anonymization": "Personal checkout root replaced with /research; numerical evidence unchanged."
     },
     {
       "path": "assets/data/aloha_results.csv",
@@ -70,8 +72,10 @@
     {
       "path": "assets/data/aloha_results_provenance.json",
       "source": "paper/figure_sources/aloha_results_provenance.json",
-      "bytes": 125052,
-      "sha256": "1943df41426a98c81b0d021e12dfe652d7c94d9fc5dc3949b9419ebf96a53666"
+      "bytes": 125055,
+      "sha256": "322a63fa6abdf427f1e3bec2d17e6e8ca052014e0913a34f90f62bc5bf19383c",
+      "original_source_sha256": "1943df41426a98c81b0d021e12dfe652d7c94d9fc5dc3949b9419ebf96a53666",
+      "anonymization": "Personal checkout root replaced with /research; numerical evidence unchanged."
     },
     {
       "path": "assets/data/aloha_rollout_frames.json",

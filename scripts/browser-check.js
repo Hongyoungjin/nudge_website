@@ -1,6 +1,6 @@
 async (page) => {
   const base = 'http://127.0.0.1:4174/nudge_website/';
-  const root = '/home/hong/ws/LARP/website/preview';
+  const root = '/tmp';
   const errors = [], missing = [], checks = [];
   const assert = (value,message) => { if(!value) throw new Error(message);checks.push(message); };
   page.on('pageerror',error=>errors.push(error.message));
@@ -94,6 +94,23 @@ async (page) => {
   for(const suite of ['libero_spatial','libero_object','libero_goal','libero_10','pooled']){await page.locator('#suite').selectOption(suite);assert(await page.locator('#results-table tbody tr').count()===4,`${suite} renders all four methods`);}
   await page.locator('#rollout-supervision').click();assert((await page.locator('#supervision-title').textContent()).includes('delayed-policy'),'Supervision switch updates explanation');
   await page.locator('#demo-supervision').click();
+  assert((await page.locator('h1').textContent()).includes('Efficient Structured Action Correction'),'Research title replaces the branding slogan');
+  for(let i=0;i<5;i++){
+    await page.locator(`[data-stage="${i}"]`).focus();await page.keyboard.press('Enter');
+    assert((await page.locator('#pipeline-kicker').textContent()).startsWith(`0${i+1}`),`Pipeline stage ${i+1} responds to keyboard activation`);
+  }
+  await page.locator('#delay').fill('16');
+  assert((await page.locator('#selected-label').textContent()).includes('16'),'Interactive delay updates the selected action');
+  for(const regime of ['d25','dmin']){
+    await page.locator('#physical-regime').selectOption(regime);
+    await page.locator('#physical-success-plot').scrollIntoViewIfNeeded();
+    await page.waitForFunction(()=>document.querySelector('#physical-success-plot').complete&&document.querySelector('#physical-success-plot').naturalWidth>0);
+    assert(await page.locator('#physical-table tbody tr').count()===5,`${regime}: all five physical methods are shown`);
+    assert((await page.locator('#physical-caption').textContent()).includes(regime==='dmin'?'24/30':'23/30'),`${regime}: final submission counts`);
+    assert((await page.locator('#physical-success-plot').getAttribute('src')).endsWith(`${regime}.svg`),`${regime}: regenerated SVG selected`);
+  }
+  assert((await page.locator('#results-caption').textContent()).includes('Wilson'),'LIBERO chart identifies uncertainty');
+  assert(await page.locator('#results img[src$=".png"]').count()===0,'Quantitative plots do not reuse paper raster images');
   await page.locator('#method').selectOption('naive');
   await page.waitForFunction(()=>document.querySelector('#rollout-video').getAttribute('src')?.includes('naive-cam')&&!document.querySelector('#play').disabled);
   await page.locator('#experiment').selectOption('libero-variable');await page.waitForFunction(()=>document.querySelector('#rollout-video').getAttribute('src')?.includes('libero')&&!document.querySelector('#play').disabled);

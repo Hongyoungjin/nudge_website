@@ -1,5 +1,6 @@
 import {sampleAt,frameAt,stepAt,chunkAt,clampTime} from './timeline.js';
 import {loadAsset} from './load.js';
+import {renderResearchResults} from './research.js';
 const $=id=>document.getElementById(id);
 const NS='http://www.w3.org/2000/svg';
 function svgNode(tag,attrs={},text=''){const node=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));node.textContent=text;return node;}
@@ -150,26 +151,32 @@ $('reset-view').addEventListener('click',()=>robot?.reset());
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();document.querySelectorAll('video').forEach(v=>v.pause());}});
 const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting&&!episode)loadEpisode();else if(!e.isIntersecting)pause();}},{threshold:.02});observer.observe($('explorer'));
 
-const styles={naive_async:['Naive async','#8b928d'],a2c2:['A2C2','#678da8'],larp:['NUDGE','#267d70'],larp_plus:['NUDGE+','#bc8063']};
+const styles={naive_async:['Naive async','#707982'],a2c2:['A2C2','#467598'],larp:['NUDGE','#19776a'],larp_plus:['NUDGE+','#b05d35']};
 let results;
 function drawResults(){
   const suite=$('suite').value,rows=suite==='pooled'?results.trained_pooled:results.trained.filter(r=>r.suite===suite);
-  const yMin=Math.max(0,Math.floor((Math.min(...rows.map(r=>r.success_rate))*100-1)/5)*5);
+  const yMin=Math.max(0,Math.floor(Math.min(...rows.map(r=>r.wilson_low))*100/5)*5);
   const svg=$('results-chart');svg.replaceChildren();const x=d=>65+d/16*850,y=r=>275-(r*100-yMin)/(100-yMin)*225;
   const ticks=[];
   for(let value=yMin;value<100;value+=yMin<70?10:5)ticks.push(value);
   ticks.push(100);
   for(const value of ticks)svg.append(svgNode('line',{x1:65,x2:915,y1:y(value/100),y2:y(value/100),stroke:'#c8d3c5','stroke-width':1}),svgNode('text',{x:50,y:y(value/100)+5,'text-anchor':'end',fill:'#64716c','font-size':13},`${value}%`));
   svg.setAttribute('aria-label',`Success rate across trained inference delays; vertical axis ${yMin}–100%.`);
-  $('results-caption').textContent=`Success axis: ${yMin}–100%, zoomed to the selected suite. Trained delay grid: 0–0.8 s at 20 Hz. 100 episodes per suite and delay, 400 pooled.`;
+  $('results-caption').textContent=`Success axis: ${yMin}–100%, zoomed to the selected suite. Whiskers: 95% Wilson intervals. Trained delay grid: 0–0.8 s at 20 Hz. 100 episodes per suite and delay, 400 pooled.`;
+  $('trained-svg').href=`figures/results/trained-${suite}.svg`;
   for(const d of [0,4,8,12,16])svg.append(svgNode('text',{x:x(d),y:302,'text-anchor':'middle',fill:'#64716c','font-size':13},`${(d/20).toFixed(1)} s`));
   $('results-table').querySelector('tbody').replaceChildren();
   for(const [method,[label,color]] of Object.entries(styles)){
     const data=rows.filter(r=>r.method===method).sort((a,b)=>a.delay-b.delay);if(!data.length)continue;
     svg.append(svgNode('path',{d:data.map((r,i)=>`${i?'L':'M'}${x(r.delay)},${y(r.success_rate)}`).join(' '),fill:'none',stroke:color,'stroke-width':method==='larp'?3.5:2,'stroke-dasharray':method==='larp_plus'?'5 4':'none'}));
-    for(const r of data){const c=svgNode('circle',{cx:x(r.delay),cy:y(r.success_rate),r:4,fill:color});c.append(svgNode('title',{},`${label}, ${r.delay/20} s: ${(r.success_rate*100).toFixed(1)}%, ${r.successes}/${r.episodes}`));svg.append(c);}
-    const tr=document.createElement('tr');for(const text of [label,...data.map(r=>(r.success_rate*100).toFixed(1))]){const cell=document.createElement(tr.children.length?'td':'th');cell.textContent=text;tr.append(cell);}$('results-table').querySelector('tbody').append(tr);
+    for(const r of data){
+      svg.append(svgNode('path',{d:`M${x(r.delay)},${y(r.wilson_low)}V${y(r.wilson_high)}M${x(r.delay)-3},${y(r.wilson_low)}h6M${x(r.delay)-3},${y(r.wilson_high)}h6`,stroke:color,opacity:.4,fill:'none'}));
+      const px=x(r.delay),py=y(r.success_rate);
+      const c=method==='a2c2'?svgNode('rect',{x:px-4,y:py-4,width:8,height:8,fill:color}):method==='naive_async'?svgNode('path',{d:`M${px},${py-5}l5,9h-10Z`,fill:color}):method==='larp_plus'?svgNode('path',{d:`M${px},${py-5}l5,5l-5,5l-5,-5Z`,fill:color}):svgNode('circle',{cx:px,cy:py,r:4,fill:color});
+      c.append(svgNode('title',{},`${label}, ${r.delay/20} s: ${(r.success_rate*100).toFixed(1)}%, ${r.successes}/${r.episodes}; 95% CI ${(r.wilson_low*100).toFixed(1)}–${(r.wilson_high*100).toFixed(1)}%`));svg.append(c);
+    }
+    const tr=document.createElement('tr');for(const text of [label,...data.map(r=>`${(r.success_rate*100).toFixed(1)} [${(r.wilson_low*100).toFixed(1)}, ${(r.wilson_high*100).toFixed(1)}]`)]){const cell=document.createElement(tr.children.length?'td':'th');cell.textContent=text;tr.append(cell);}$('results-table').querySelector('tbody').append(tr);
   }
 }
-loadAsset('data/results.json').then(data=>{results=data;drawResults();}).catch(()=>{$('results-caption').textContent='Interactive chart unavailable. See the complete results in the paper.';});
+loadAsset('data/results.json').then(data=>{results=data;drawResults();renderResearchResults(data);}).catch(()=>{$('results-caption').textContent='Interactive chart unavailable. See the complete results in the paper.';});
 $('suite').addEventListener('change',()=>{if(results)drawResults();});

@@ -5,7 +5,7 @@
   "scripts": {
     "build": "python3 scripts/build.py",
     "dev": "python3 scripts/serve.py",
-    "test": "node --test scripts/timeline.test.mjs && python3 scripts/check_assets.py && python3 scripts/check_exports.py"
+    "test": "node --test scripts/timeline.test.mjs && python3 scripts/check_assets.py && python3 scripts/check_exports.py && python3 scripts/check_submission.py"
   },
   "dependencies": {
     "three": "0.180.0"
