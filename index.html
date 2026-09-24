@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="NUDGE project page. More information coming soon.">
-  <title>NUDGE · Coming soon</title>
+  <meta name="description" content="NUDGE — Structured Action Correction for Vision-Language-Action Robot Policies. ICRA submission; technical materials temporarily unavailable.">
+  <title>NUDGE · Project status</title>
   <style>
     :root { color-scheme: light; color: #263732; background: #f8f8f4; font-family: Verdana, sans-serif; }
     * { box-sizing: border-box; }
@@ -13,10 +13,15 @@
     header { padding-bottom: 24px; border-bottom: 1px solid #d6ddd6; }
     .name { font-weight: 700; letter-spacing: .08em; }
     .label, footer { color: #5e6a63; }
-    main { width: 100%; max-width: 1000px; margin-block: auto; padding-block: 80px; }
+    main { width: 100%; max-width: 880px; margin-block: auto; padding-block: clamp(48px, 7vw, 80px); }
     .eyebrow { margin: 0 0 28px; color: #396d5b; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; }
     h1 { margin: 0 0 28px; font: 400 clamp(48px, 8vw, 108px)/1.05 Georgia, serif; letter-spacing: -.045em; }
-    .description { max-width: 440px; margin: 0; color: #5e6a63; font-size: 15px; line-height: 1.8; }
+    .subtitle { max-width: 780px; margin: 0 0 32px; font: 400 clamp(24px, 3.2vw, 36px)/1.3 Georgia, serif; letter-spacing: -.02em; }
+    .description { max-width: 680px; margin: 0 0 20px; color: #5e6a63; font-size: 15px; line-height: 1.8; }
+    .status { max-width: 680px; margin-top: 36px; padding-top: 28px; border-top: 1px solid #d6ddd6; }
+    .status h2 { margin: 0 0 16px; font-size: 16px; font-weight: 700; }
+    .status ul { margin: 0; padding-left: 20px; color: #5e6a63; font-size: 14px; line-height: 1.8; }
+    .status li + li { margin-top: 8px; }
     footer { padding-top: 24px; border-top: 1px solid #d6ddd6; line-height: 1.7; }
     @media (max-width: 480px) { .label { display: none; } }
   </style>
@@ -24,10 +29,20 @@
 <body>
   <header><span class="name">NUDGE</span><span class="label">Project page</span></header>
   <main>
-    <p class="eyebrow">Coming soon</p>
-    <h1>More to come.</h1>
-    <p class="description">We’ll share more when the project is ready for public release.</p>
+    <p class="eyebrow">ICRA Submission</p>
+    <h1>NUDGE</h1>
+    <h2 class="subtitle">Structured Action Correction for Vision-Language-Action Robot Policies</h2>
+    <p class="description">NUDGE investigates robust execution of Vision-Language-Action (VLA) policies for physical robot manipulation.</p>
+    <p class="description">This project page previously accompanied the manuscript submission. Detailed technical materials are temporarily unavailable while intellectual-property protection is being pursued.</p>
+    <section class="status" aria-labelledby="status-heading">
+      <h2 id="status-heading">Project Status</h2>
+      <ul>
+        <li>Research manuscript submitted to ICRA</li>
+        <li>Robot manipulation experiments completed</li>
+        <li>Technical materials temporarily withheld for IP protection</li>
+      </ul>
+    </section>
   </main>
-  <footer><span>Updates will appear here.</span></footer>
+  <footer><span>Full project materials will be restored when appropriate.</span></footer>
 </body>
 </html>
