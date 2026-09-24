@@ -1,5 +1,18 @@
 # NUDGE project website
 
+## Temporary landing page
+
+`index.html` is currently a standalone holding page, with no research details,
+PDF links, scripts, or external assets. This change has not been published.
+The full page is preserved locally in the ignored file
+`preview/research-index-before-holding-page.html` and in commit `6280876`.
+Restore it with `git show 6280876:index.html > index.html`.
+
+If publishing only the holding page, deploy **only `index.html`** to an empty
+publish directory. The existing root deployment and standard build include
+research files; changing the homepage does not hide their direct URLs or
+remove earlier copies from repository history or mirrors.
+
 Anonymous project page with synchronized camera recordings, measured ALOHA2
 joint replay, validated LIBERO/Franka reconstruction, action chunks, correction
 curves, and current paper results. All runtime assets live inside this directory.
