@@ -8,7 +8,8 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 # Keep lossless sidecars checked in for Pages' root-directory deployment.
-for source in [*(root / 'data').glob('*.json'), *(root / 'models').glob('*/model.json'), *(root / 'models').glob('*/geometry.bin')]:
+for source in [*(root / 'data').glob('*.json'), *(root / 'models').glob('*/model.json'), *(root / 'models').glob('*/geometry.bin'),
+               *(root / 'models').glob('*/look.bin'), *(root / 'models').glob('shared/*.bin'), *(root / 'textures').glob('*.jpg')]:
     compressed = gzip.compress(source.read_bytes(), mtime=0)
     source.with_suffix(source.suffix + '.gz').write_bytes(compressed)
     # Same bytes, delivered as a classic script for hosts without CORS support.
@@ -33,7 +34,7 @@ if dist.exists():
     shutil.rmtree(dist)
 dist.mkdir()
 for name in ('index.html', 'credits.html', 'icon.svg', 'paper.pdf', 'style.css',
-             'app.js', 'robot.js', 'timeline.js', 'load.js', 'research.js', 'site', 'data', 'figures', 'fonts', 'models', 'videos', 'vendor'):
+             'app.js', 'robot.js', 'timeline.js', 'load.js', 'research.js', 'site', 'data', 'figures', 'fonts', 'models', 'textures', 'videos', 'vendor'):
     source = root / name
     if source.is_dir():
         shutil.copytree(source, dist / name)

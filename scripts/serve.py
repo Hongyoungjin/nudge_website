@@ -9,6 +9,10 @@ from pathlib import Path
 
 class Handler(SimpleHTTPRequestHandler):
     def send_head(self):
+        # GitHub Pages (Jekyll) does not publish paths with a segment that starts with an underscore or a dot.
+        if any(part.startswith(('_', '.')) for part in self.path.split('?')[0].split('/') if part):
+            self.send_error(404)
+            return None
         self.byte_range = None
         path = Path(self.translate_path(self.path))
         requested = self.headers.get('Range')

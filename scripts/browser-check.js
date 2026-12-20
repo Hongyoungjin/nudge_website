@@ -21,8 +21,8 @@ async (page) => {
   assert((await page.locator('#compare-model-title + span').textContent())==='Linked orbit','Validated pair has linked orbit');
   assert((await page.locator('#primary-camera-title').textContent()).includes('Success')&&(await page.locator('#compare-title').textContent()).includes('Failure'),'Default example pairs correction success with naive failure');
   assert(await page.locator('#compare-robot-stage canvas').isVisible(),'Failed naive recording has a complete 3D replay');
-  const geometryRequests=await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>e.name.includes('/geometry.bin')).map(e=>e.name));
-  assert(geometryRequests.length===1&&geometryRequests[0].endsWith('.gz'),'Both viewers share one compressed geometry download');
+  const geometryRequests=await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>e.name.includes('/look.bin')).map(e=>e.name));
+  assert(geometryRequests.length===1&&geometryRequests[0].endsWith('.gz'),'Both viewers share one compressed look.bin download (format 2 models, geometry.bin is no longer fetched)');
   assert(!(await page.locator('#primary-camera-title').textContent()).includes('pilot'),'Final NUDGE replaces the historical pilot');
   assert((await page.locator('#replay-note').textContent()).includes('final NUDGE checkpoint'),'Final checkpoint provenance is visible');
   await page.locator('#timeline').evaluate(e=>{e.value='3';e.dispatchEvent(new Event('input',{bubbles:true}));});
@@ -91,7 +91,7 @@ async (page) => {
   assert(!linked[0].equals(await primary.screenshot())&&!linked[1].equals(await other.screenshot()),'Orbit on naive updates both robot views');
 
   await page.locator('#reset-view').click();
-  for(const suite of ['libero_spatial','libero_object','libero_goal','libero_10','pooled']){await page.locator('#suite').selectOption(suite);assert(await page.locator('#results-table tbody tr').count()===4,`${suite} renders all four methods`);}
+  for(const suite of ['libero_spatial','libero_object','libero_goal','libero_10','pooled']){await page.locator('#suite').selectOption(suite);assert(await page.locator('#results-table tbody tr').count()===5,`${suite} renders all five methods`);}
   await page.locator('#rollout-supervision').click();assert((await page.locator('#supervision-title').textContent()).includes('delayed-policy'),'Supervision switch updates explanation');
   await page.locator('#demo-supervision').click();
   assert((await page.locator('h1').textContent()).includes('Efficient Structured Action Correction'),'Research title replaces the branding slogan');

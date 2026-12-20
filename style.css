@@ -50,3 +50,5 @@ h2{font-size:32px;font-weight:700}h3{font-size:23px;font-weight:700}
 
 .chart-scroll{overflow-x:auto}.mobile-plot-note{display:none}
 @media(max-width:650px){.mobile-plot-note{display:block}.chart-scroll #results-chart{min-width:900px}.experiment-block figure{overflow-x:auto}.experiment-block figure img{min-width:600px;max-width:none}.experiment-block .wide-plot img{min-width:900px}.plot-grid{min-width:0}.plot-grid figure{min-width:0}}
+
+.key.ramp:before,.key.dot:before,.key.arrow:before{content:none}.key.ramp{gap:0}.ramp-bar{display:inline-block;width:56px;height:6px;margin:0 6px;border-radius:3px;border:1px solid #e9e6df;background:linear-gradient(90deg,#399478,#444378 75%,#482878)}.key.dot:before{content:"";width:7px;height:7px;border-radius:50%;background:#0b0b0b;border:1.5px solid #e9e6df;box-sizing:content-box}.key.arrow:before{content:"";width:24px;height:10px;background:#c24e00;clip-path:polygon(0 36%,68% 36%,68% 0,100% 50%,68% 100%,68% 64%,0 64%)}

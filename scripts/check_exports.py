@@ -8,7 +8,8 @@ import struct
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
-for source in [*(root/'data').glob('*.json'), *(root/'models').glob('*/model.json'), *(root/'models').glob('*/geometry.bin')]:
+for source in [*(root/'data').glob('*.json'), *(root/'models').glob('*/model.json'), *(root/'models').glob('*/geometry.bin'),
+               *(root/'models').glob('*/look.bin'), *(root/'models').glob('shared/*.bin'), *(root/'textures').glob('*.jpg')]:
     assert gzip.decompress(source.with_suffix(source.suffix+'.gz').read_bytes())==source.read_bytes(),f'Stale compressed asset: {source}; run npm run build'
     script=source.with_suffix(source.suffix+'.js').read_text()
     prefix=f'globalThis.nudgeAssets[{json.dumps(source.relative_to(root).as_posix())}]='
@@ -52,6 +53,26 @@ for path in (root/'models').glob('*/model.json'):
         assert m['indexOffset']+m['indexCount']*4<=len(buffer)
         indices=struct.unpack_from('<'+'I'*m['indexCount'],buffer,m['indexOffset'])
         assert max(indices)<m['vertexCount']//3
+# GitHub Pages (Jekyll) does not publish paths with a segment that starts with an underscore or a dot.
+for folder in ('models','data','textures','videos','assets','figures','fonts'):
+    for path in (root/folder).rglob('*'):
+        relative=path.relative_to(root)
+        assert not any(part.startswith(('_','.')) for part in relative.parts),f'not published by Pages: {relative}'
+for path in (root/'models').glob('*/model.json'):
+    d=json.loads(path.read_text())
+    if d.get('format')!=2:continue
+    # Format 2: packed look meshes, materials and textures must exist and stay inside their files.
+    sizes={}
+    for item in d['lookMeshes']:
+        if not item:continue
+        name=item.get('file') or f"models/{path.parent.name}/{d['look']}"
+        sizes.setdefault(name,(root/name).stat().st_size)
+        end=item['indexOffset']+item['indexBytes']*item['indexCount']
+        assert end<=sizes[name] and item['normalOffset']+2*item['vertexCount']<=sizes[name] and item['vertexOffset']+6*item['vertexCount']<=sizes[name],f'look mesh outside {name}'
+    for material in d['materials']:
+        assert material['map'] is None or (root/material['map']).is_file(),material['map']
+    assert all(0<=g['material']<len(d['materials']) and g['role'] in ('robot','object','room') for g in d['geoms'])
+    assert all(d['lookMeshes'][g['mesh']] for g in d['geoms'] if g['type']==7)
 for page in root.glob('*.html'):
     for link in re.findall(r'(?:src|href)="([^"]+)"',page.read_text()):
         if link.startswith(('#','https:','http:')):continue

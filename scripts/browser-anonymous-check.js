@@ -23,7 +23,7 @@ async (page) => {
     assert(await p.evaluate(()=>origin)==='null','Page runs with the anonymous host’s opaque origin');
     for(const seed of [36006,39002,39007,43001]){
       await p.locator('#rollout').selectOption(`libero-object-${seed}`);await ready();
-      await p.waitForFunction(seed=>performance.getEntriesByType('resource').some(e=>e.name.includes(`models/libero-object-${seed}/geometry.bin.js`)),seed);
+      await p.waitForFunction(seed=>performance.getEntriesByType('resource').some(e=>e.name.includes(`models/libero-object-${seed}/look.bin.js`)),seed);
       assert((await p.locator('#primary-camera-title').textContent()).includes('Success')&&(await p.locator('#compare-title').textContent()).includes('Failure'),`${seed}: correct paired outcomes`);
       await seek(13);await p.waitForFunction(()=>Math.abs(document.querySelector('#compare-video').currentTime-13)<.06);
       assert(await p.locator('#rollout-video').evaluate(v=>v.currentTime<7),`${seed}: shared time and shorter-rollout hold`);
@@ -44,7 +44,7 @@ async (page) => {
     await seek(1);await p.locator('#play').click();
     await p.waitForFunction(()=>Number(document.querySelector('#timeline').value)>1.1);await p.locator('#play').click();
     assert(true,'Variable-delay replay plays in sandbox');
-    assert(await p.locator('#results-table tbody tr').count()===4,'Results load without fetch');
+    assert(await p.locator('#results-table tbody tr').count()===5,'Results load without fetch');
     await p.locator('[data-stage="3"]').click();
     assert((await p.locator('#pipeline-copy').textContent()).includes('bounded gains'),'Interactive method works inside sandbox');
     await p.locator('#physical-regime').selectOption('d25');
@@ -55,7 +55,7 @@ async (page) => {
     await p.evaluate(()=>document.fonts.ready);
     assert(await p.evaluate(()=>document.fonts.check('16px Lato')&&document.fonts.check('16px Pagella')),'Embedded fonts load without CORS');
     assert(!requests.some(r=>['fetch','xhr'].includes(r.type)),'No blocked fetch or XHR requests');
-    assert(requests.filter(r=>r.url.includes('libero-object-36006/geometry.bin.js')).length===1,'Default geometry downloads once');
+    assert(requests.filter(r=>r.url.includes('libero-object-36006/look.bin.js')).length===1,'Default look.bin downloads once');
     assert(errors.length===0,`No application errors: ${errors.join('; ')}`);
     return {base,passed:checks.length,checks,errors};
   }catch(error){

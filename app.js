@@ -1,4 +1,4 @@
-import {sampleAt,frameAt,stepAt,chunkAt,clampTime} from './timeline.js';
+import {sampleAt,frameAt,stepAt,chunkAt,clampTime,correctionScale} from './timeline.js';
 import {loadAsset} from './load.js';
 import {renderResearchResults} from './research.js';
 const $=id=>document.getElementById(id);
@@ -35,6 +35,8 @@ function drawCorrection(){
   const path=episode.steps.map((s,i)=>`${i?'L':'M'}${(s.t/episode.duration*680+10).toFixed(2)},${(105-s.correction/max*85).toFixed(2)}`).join(' ');
   chart.append(svgNode('line',{x1:10,y1:105,x2:690,y2:105,stroke:'#526256'}),svgNode('path',{d:path,fill:'none',stroke:'#74cdb3','stroke-width':1.8}),svgNode('text',{x:10,y:12,fill:'#afc4b4','font-size':10},max.toFixed(3)),svgNode('line',{id:'chart-cursor',x1:10,x2:10,y1:15,y2:110,stroke:'#e7b78f','stroke-width':2}));
 }
+// One time scale for the path colors of both linked views, even when the episodes differ in length.
+function timeSpan(){return Math.max(episode.duration,comparison?.duration??0);}
 function render(){
   if(!episode)return;
   const frame=frameAt(episode,cursor),step=stepAt(episode,cursor),chunk=chunkAt(episode,step),index=Math.max(0,sampleAt(episode.frames,cursor));
@@ -45,7 +47,7 @@ function render(){
   if(comparing()&&comparison){
     const otherFrame=frameAt(comparison,cursor),otherStep=stepAt(comparison,cursor);
     syncVideo(compareVideo,otherFrame.video[camera]);$('compare-status').textContent=cursor>=comparison.duration?'Recording ended · holding last frame':comparison.kind==='libero'&&comparison.cameraSource!=='recorded'?'Reconstructed camera':'Recorded camera';
-    comparisonRobot?.update(comparison,otherFrame,otherStep,chunkAt(comparison,otherStep),Math.max(0,sampleAt(comparison.frames,cursor)));
+    {const k=Math.max(0,sampleAt(comparison.frames,cursor));comparisonRobot?.update(comparison,otherFrame,otherStep,chunkAt(comparison,otherStep),k,timeSpan(),comparison.scene?.frames?.[k]);}
   }
   $('correction-value').textContent=step?`${step.correction.toFixed(3)}${episode.kind==='physical'?'°':''}`:'—';
   $('action-value').textContent=step?`${step.bootstrap?'Bootstrap · ':''}action ${step.actionIndex} / ${(chunk?.actions.length??50)-1}`:'Awaiting first command';
@@ -54,7 +56,7 @@ function render(){
   const body=$('joint-table').querySelector('tbody');body.replaceChildren();
   const names=episode.kind==='physical'?['Waist','Shoulder','Elbow','Forearm roll','Wrist angle','Wrist rotate']:['Joint 1 / Δx','Joint 2 / Δy','Joint 3 / Δz','Joint 4 / Δrx','Joint 5 / Δry','Joint 6 / Δrz','Joint 7 / gripper'];
   names.forEach((name,i)=>{const tr=document.createElement('tr');[name,frame.joints?.[i]?.toFixed(4),step?.nominal[i]?.toFixed(4)??'—',step?.corrected[i]?.toFixed(4)??'—',step?.emitted[i]?.toFixed(4)??'—'].forEach(text=>{const td=document.createElement('td');td.textContent=text;tr.append(td);});body.append(tr);});
-  robot?.update(episode,frame,step,chunk,index);
+  robot?.update(episode,frame,step,chunk,index,timeSpan(),episode.scene?.frames?.[index]);
 }
 function seek(t){cursor=clampTime(t,duration());render();}
 async function ensureRobot(){
@@ -67,12 +69,12 @@ async function ensureRobot(){
   }
   try{
     if(!robotPromise)robotPromise=import('./robot.js').then(m=>m.createRobot($('robot-stage'),view=>comparisonRobot?.setView(view)));
-    robot=await robotPromise;const current=episode;if(current.model)await robot.load(current.model);
+    robot=await robotPromise;const current=episode;if(current.scene&&!current.scene.frames)current.scene=await loadScene(current.scene);if(current.model)await robot.load(current.model,current.scene?.model);
     robot.enable($('orbit-enable').getAttribute('aria-pressed')==='true');
     if(current!==episode)return;
     if(comparing()&&comparison?.model){
       if(!comparisonRobotPromise)comparisonRobotPromise=import('./robot.js').then(m=>m.createRobot($('compare-robot-stage'),view=>robot?.setView(view)));
-      comparisonRobot=await comparisonRobotPromise;await comparisonRobot.load(comparison.model);
+      comparisonRobot=await comparisonRobotPromise;await (comparison.scene&&!comparison.scene.frames&&(comparison.scene=await loadScene(comparison.scene)),comparisonRobot.load(comparison.model,comparison.scene?.model));
       comparisonRobot.enable($('orbit-enable').getAttribute('aria-pressed')==='true');
       if(current.model)comparisonRobot.setView(robot.getView());else robot.setView(comparisonRobot.getView());
     }
@@ -84,6 +86,8 @@ function chooseCamera(){
   video.preload='auto';video.poster=episode.videos[camera].replace('.mp4','.jpg');video.src=episode.videos[camera];video.load();
   if(comparison?.videos[camera]){compareVideo.preload='auto';compareVideo.poster=comparison.videos[camera].replace('.mp4','.jpg');compareVideo.src=comparison.videos[camera];compareVideo.load();}
 }
+// `scene` in an episode file is the path of its pose file {model, frames:[{pose, estimated}]}. It is replaced by the loaded object.
+async function loadScene(path){return loadAsset(path).catch(()=>null);}
 async function loadEpisode(){
   pause();const token=++loadToken;$('load-status').textContent='Loading recorded rollout…';$('play').disabled=true;
   const selected=$('experiment').value,isLibero=selected.startsWith('libero');
@@ -122,7 +126,7 @@ async function loadEpisode(){
     document.querySelector('.signal-grid').hidden=!episode.model;document.querySelector('.joint-details').hidden=!episode.model;
     $('correction-unit').textContent=isLibero?'L2 correction in the policy action coordinates':'Mean absolute correction across 12 arm joints · degrees';
     $('nominal-key').hidden=isLibero;
-    $('history-key').textContent=isLibero?'Replayed history':'Measured history';
+    document.querySelector('.key.dot').hidden=episode.kind!=='libero';$('arrow-key').textContent=`correction, drawn ${correctionScale(episode)}×`;
     $('joint-table').querySelectorAll('th')[1].textContent=isLibero?'Replayed joint (rad)':'Measured joint (rad)';
     $('chunk-note').textContent=isLibero?'50 relative OSC commands; the table shows action components. This is not a predicted future robot trajectory.':'50 nominal joint targets; the 3D path maps them through forward kinematics. Only the selected command is corrected.';
     chooseCamera();drawCorrection();render();$('load-status').textContent='';$('play').disabled=false;

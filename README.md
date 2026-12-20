@@ -21,6 +21,10 @@ checked-in Three.js bundle. Relative URLs also work under `/nudge_website/`.
 `site/`, refreshes `vendor/`, and creates lossless `.gz` and `.js` copies of data
 and geometry. It also creates an optional clean `dist/` export. Run it after
 editing browser code, styles or replay assets; commit the generated files too.
+LIBERO models use format 2 (`models/<scene>/look.bin`, `models/shared/panda.bin`, `textures/*.jpg`): original textures, normals and
+materials from the simulator, lit by an environment map and one sun with soft shadows. `scripts/export_look.py` writes them.
+The LIBERO camera videos are 1024 by 1024 and are rendered again from the replayed states (`scripts/render_libero_hires.py`,
+installed by `scripts/apply_hires_videos.py`). Folders that start with an underscore or a dot are not published by Pages.
 Both viewers share model downloads. Ordinary hosts use gzip/fetch. Sandboxed
 hosts use classic script assets without needing CORS headers.
 
