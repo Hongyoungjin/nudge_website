@@ -1,4 +1,4 @@
-"""Check final-submission counts, plot provenance, physical summaries and anonymity."""
+"""Check final-submission counts, plot provenance, physical summaries and personal identifiers in data."""
 import csv
 import hashlib
 import json
@@ -24,8 +24,8 @@ for s in summaries:
     assert s['pickups']==sum(int(r['pickup']) for r in rows)
     z=1.959963984540054;n=len(rows);p=k/n;center=(p+z*z/(2*n))/(1+z*z/n);half=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/(1+z*z/n)
     assert all(math.isclose(a,b) for a,b in zip(s['ci'],[100*(center-half),100*(center+half)]))
-    for name in ['control_hz','handoff_age_s','correction_ms','arm_correction_deg','left_jerk_rms','whole_work']:
-        values=[float(r[name]) for r in rows if name!='whole_work' or r['success']=='1']
+    for name in ['control_hz','handoff_age_s','correction_ms','arm_correction_deg','left_jerk_rms']:
+        values=[float(r[name]) for r in rows]
         assert len(values)==s[name]['n'] and math.isclose(stats.mean(values),s[name]['mean'])
         assert math.isclose(stats.stdev(values)/math.sqrt(len(values)),s[name]['sem'])
 results=json.loads((root/'data/results.json').read_text())
@@ -34,8 +34,10 @@ for group in results.values():
         assert r['wilson_low']<=r['success_rate']<=r['wilson_high']
         assert math.isclose(r['success_rate'],r['successes']/r['episodes'])
 assert [r['successes'] for r in results['high_delay'] if r['suite']=='pooled' and r['method']=='larp']==[645]
+assert [r['successes'] for r in results['high_delay'] if r['suite']=='pooled' and r['method']=='rtc']==[678]
+assert 'whole_work' not in trials[0]
 page=(root/'index.html').read_text()
-assert 'Anonymous Authors' in page and 'A little nudge.' not in page
+assert 'Youngjin Hong' in page and 'Anonymous' not in page and 'A little nudge.' not in page
 assert len(re.findall('data-stage="[0-4]"',page))==5
 assert not re.search(r'<img[^>]+src="figures/(?!results/)',page)
 # Check published data as well as retained provenance copies; the account ID is allowed in GitHub URLs.

@@ -15,9 +15,9 @@ const names={naive_async:'Naive async',rtc:'RTC',a2c2:'A2C2',nudge:'NUDGE',nudge
 function row(body,values){const tr=document.createElement('tr');values.forEach((value,i)=>{const cell=document.createElement(i?'td':'th');if(!i)cell.scope='row';cell.textContent=value;tr.append(cell);});body.append(tr);}
 export function renderResearchResults(results){
   const body=$('high-delay-table');body.replaceChildren();
-  for(const method of ['naive_async','a2c2','larp','larp_plus']){
+  for(const method of ['naive_async','a2c2','rtc','larp','larp_plus']){
     const r=results.high_delay.find(r=>r.suite==='pooled'&&r.method===method);
-    row(body,[names[method],(r.success_rate*100).toFixed(2),r.mean_action_jerk_l2.toFixed(3),r.mean_episode_steps.toFixed(1),method==='naive_async'?'—':method==='a2c2'?'21.58M':'0.56M']);
+    row(body,[names[method],(r.success_rate*100).toFixed(2),r.mean_action_jerk_l2.toFixed(3),r.mean_episode_steps.toFixed(1),method==='naive_async'||method==='rtc'?'—':method==='a2c2'?'21.58M':'0.56M']);
   }
   const variable=$('variable-table');variable.replaceChildren();
   for(const r of results.variable)row(variable,[r.profile==='iid_train_grid'?'IID':'Bursty',names[r.method],`${(r.success_rate*100).toFixed(1)} [${(r.wilson_low*100).toFixed(1)}, ${(r.wilson_high*100).toFixed(1)}]`,r.mean_action_jerk_l2.toFixed(3),r.mean_episode_steps.toFixed(1)]);
@@ -36,7 +36,7 @@ function physicalResults(){
   const body=$('physical-table').querySelector('tbody');body.replaceChildren();
   for(const r of physical.filter(r=>r.regime===regime)){
     const metric=(key,d=2,scale=1)=>`${(r[key].mean*scale).toFixed(d)} ± ${(r[key].sem*scale).toFixed(d)}`;
-    row(body,[names[r.method],`${r.successes}/30 (${(r.successes/30*100).toFixed(1)}%; CI ${r.ci.map(v=>v.toFixed(1)).join('–')})`,`${r.pickups}/30`,metric('handoff_age_s',0,1000),metric('control_hz'),metric('arm_correction_deg',3),metric('correction_ms'),metric('left_jerk_rms'),`${metric('whole_work')} (n=${r.whole_work.n})`]);
+    row(body,[names[r.method],`${r.successes}/30 (${(r.successes/30*100).toFixed(1)}%; CI ${r.ci.map(v=>v.toFixed(1)).join('–')})`,`${r.pickups}/30`,metric('handoff_age_s',0,1000),metric('control_hz'),metric('arm_correction_deg',3),metric('correction_ms'),metric('left_jerk_rms')]);
   }
 }
 $('physical-regime').addEventListener('change',physicalResults);

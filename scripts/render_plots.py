@@ -46,17 +46,17 @@ def main():
     for suite in ['pooled', 'libero_spatial', 'libero_object', 'libero_goal', 'libero_10']:
         rows=results['trained_pooled'] if suite=='pooled' else [r for r in results['trained'] if r['suite']==suite]
         fig,ax=plt.subplots(figsize=(8,3.6)); clean(ax)
-        for method,marker in zip(['naive_async','a2c2','larp','larp_plus'],['^','s','o','D']):
+        for method,marker in zip(['naive_async','a2c2','rtc','larp','larp_plus'],['^','s','v','o','D']):
             series=sorted([r for r in rows if r['method']==method],key=lambda r:r['delay'])
             x=[r['delay']/20 for r in series]; y=[100*r['success_rate'] for r in series]
             ax.plot(x,y,marker=marker,label=LABEL[method],color=COLOR[method],linewidth=1.7,markersize=5)
             ax.fill_between(x,[100*r['wilson_low'] for r in series],[100*r['wilson_high'] for r in series],color=COLOR[method],alpha=.08)
         ax.set(xlabel='Inference delay (s)',ylabel='Success (%)',xticks=[0,.2,.4,.6,.8],
                ylim=(max(0,math.floor(min(r['wilson_low'] for r in rows)*20)*5),100))
-        ax.legend(ncol=4,fontsize=10,loc='lower left',frameon=False); save(fig,f'trained-{suite}')
+        ax.legend(ncol=5,fontsize=10,loc='lower left',frameon=False); save(fig,f'trained-{suite}')
     trials=list(csv.DictReader((ROOT/'data/physical-trials.csv').open()))
     summaries=[]
-    metrics=['control_hz','handoff_age_s','correction_ms','arm_correction_deg','left_jerk_rms','whole_work']
+    metrics=['control_hz','handoff_age_s','correction_ms','arm_correction_deg','left_jerk_rms']
     for regime in ['dmin','d25']:
         for method in ORDER:
             rows=[r for r in trials if r['regime']==regime and r['method']==method]
@@ -64,7 +64,7 @@ def main():
             k=sum(int(r['success']) for r in rows)
             s=dict(regime=regime,method=method,episodes=len(rows),successes=k,pickups=sum(int(r['pickup']) for r in rows),ci=wilson(k,len(rows)))
             for metric in metrics:
-                values=[float(r[metric]) for r in rows if metric!='whole_work' or r['success']=='1']
+                values=[float(r[metric]) for r in rows]
                 s[metric]=dict(mean=stats.mean(values),sem=stats.stdev(values)/math.sqrt(len(values)),n=len(values))
             summaries.append(s)
         selected=[s for s in summaries if s['regime']==regime]

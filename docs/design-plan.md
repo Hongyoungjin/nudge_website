@@ -1,7 +1,7 @@
 # NUDGE: research story and website direction
 
 Prepared September 14, 2026. This is a design proposal, not an implemented site.
-Author presentation: **Anonymous Authors**, confirmed by the user.
+Author presentation: real author names.
 
 ## 1. The research in plain language
 
@@ -88,7 +88,7 @@ retain its readability and accessibility guidance, not that theme.
 
 ## 3. Page sequence
 
-1. **Hero and physical teaser.** Approved title, Anonymous Authors, one-sentence
+1. **Hero and physical teaser.** Approved title, author names, one-sentence
    contribution, available research links, and matched Naive / NUDGE banana
    clips. Caption: selected examples at the same nominal pose and repetition.
    Label playback as elapsed-time or stage-aligned; never silently mix them.
@@ -108,7 +108,7 @@ retain its readability and accessibility guidance, not that theme.
    training settings. No interactive retraining-weight slider implying live results.
 7. **Abstract, limitations, resources.** Use the actual abstract; include concise
    limitations and verified citation metadata when available. Provide copyable
-   BibTeX only after the anonymous release metadata is established.
+   BibTeX only after the release metadata is established.
 
 ## 4. The signature interaction: one time cursor, several views
 

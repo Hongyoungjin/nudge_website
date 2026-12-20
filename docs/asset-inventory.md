@@ -87,11 +87,9 @@ or treat reruns as additional headline evidence.
 
 ## Other publication inputs
 
-- Author line stays anonymous. Do not copy author identities from other projects.
-- Final anonymous host, paper/download URL, code-release URL, and citation metadata
-  remain undecided. No public-release links should be invented.
-- Source repository is private. Personal GitHub hosting and source provenance can
-  disclose identity even when the heading says Anonymous Authors.
+- The author line uses the real author names.
+- The code release is at `https://github.com/Hongyoungjin/nudge`. The arXiv URL is added
+  when it exists.
 - Bundle font and robot-model license notices when those assets are introduced.
 - Current simulator imagery used inside conceptual figures is illustrative;
   it is not a selected-head baseline comparison.

@@ -151,7 +151,7 @@ $('reset-view').addEventListener('click',()=>robot?.reset());
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();document.querySelectorAll('video').forEach(v=>v.pause());}});
 const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting&&!episode)loadEpisode();else if(!e.isIntersecting)pause();}},{threshold:.02});observer.observe($('explorer'));
 
-const styles={naive_async:['Naive async','#707982'],a2c2:['A2C2','#467598'],larp:['NUDGE','#19776a'],larp_plus:['NUDGE+','#b05d35']};
+const styles={naive_async:['Naive async','#707982'],a2c2:['A2C2','#467598'],rtc:['RTC','#83729b'],larp:['NUDGE','#19776a'],larp_plus:['NUDGE+','#b05d35']};
 let results;
 function drawResults(){
   const suite=$('suite').value,rows=suite==='pooled'?results.trained_pooled:results.trained.filter(r=>r.suite===suite);
@@ -172,7 +172,7 @@ function drawResults(){
     for(const r of data){
       svg.append(svgNode('path',{d:`M${x(r.delay)},${y(r.wilson_low)}V${y(r.wilson_high)}M${x(r.delay)-3},${y(r.wilson_low)}h6M${x(r.delay)-3},${y(r.wilson_high)}h6`,stroke:color,opacity:.4,fill:'none'}));
       const px=x(r.delay),py=y(r.success_rate);
-      const c=method==='a2c2'?svgNode('rect',{x:px-4,y:py-4,width:8,height:8,fill:color}):method==='naive_async'?svgNode('path',{d:`M${px},${py-5}l5,9h-10Z`,fill:color}):method==='larp_plus'?svgNode('path',{d:`M${px},${py-5}l5,5l-5,5l-5,-5Z`,fill:color}):svgNode('circle',{cx:px,cy:py,r:4,fill:color});
+      const c=method==='a2c2'?svgNode('rect',{x:px-4,y:py-4,width:8,height:8,fill:color}):method==='naive_async'?svgNode('path',{d:`M${px},${py-5}l5,9h-10Z`,fill:color}):method==='larp_plus'?svgNode('path',{d:`M${px},${py-5}l5,5l-5,5l-5,-5Z`,fill:color}):method==='rtc'?svgNode('path',{d:`M${px},${py+5}l5,-9h-10Z`,fill:color}):svgNode('circle',{cx:px,cy:py,r:4,fill:color});
       c.append(svgNode('title',{},`${label}, ${r.delay/20} s: ${(r.success_rate*100).toFixed(1)}%, ${r.successes}/${r.episodes}; 95% CI ${(r.wilson_low*100).toFixed(1)}–${(r.wilson_high*100).toFixed(1)}%`));svg.append(c);
     }
     const tr=document.createElement('tr');for(const text of [label,...data.map(r=>`${(r.success_rate*100).toFixed(1)} [${(r.wilson_low*100).toFixed(1)}, ${(r.wilson_high*100).toFixed(1)}]`)]){const cell=document.createElement(tr.children.length?'td':'th');cell.textContent=text;tr.append(cell);}$('results-table').querySelector('tbody').append(tr);

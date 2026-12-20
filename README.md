@@ -1,19 +1,6 @@
 # NUDGE project website
 
-## Temporary landing page
-
-`index.html` is currently a standalone holding page, with no research details,
-PDF links, scripts, or external assets. This change has not been published.
-The full page is preserved locally in the ignored file
-`preview/research-index-before-holding-page.html` and in commit `6280876`.
-Restore it with `git show 6280876:index.html > index.html`.
-
-If publishing only the holding page, deploy **only `index.html`** to an empty
-publish directory. The existing root deployment and standard build include
-research files; changing the homepage does not hide their direct URLs or
-remove earlier copies from repository history or mirrors.
-
-Anonymous project page with synchronized camera recordings, measured ALOHA2
+Project page with synchronized camera recordings, measured ALOHA2
 joint replay, validated LIBERO/Franka reconstruction, action chunks, correction
 curves, and current paper results. All runtime assets live inside this directory.
 
@@ -34,11 +21,11 @@ checked-in Three.js bundle. Relative URLs also work under `/nudge_website/`.
 `site/`, refreshes `vendor/`, and creates lossless `.gz` and `.js` copies of data
 and geometry. It also creates an optional clean `dist/` export. Run it after
 editing browser code, styles or replay assets; commit the generated files too.
-Both viewers share model downloads. Ordinary hosts use gzip/fetch; sandboxed
-anonymous hosts use classic script assets without needing CORS headers.
+Both viewers share model downloads. Ordinary hosts use gzip/fetch. Sandboxed
+hosts use classic script assets without needing CORS headers.
 
-`paper.pdf` is the anonymous eight-page ICRA version, copied from
-`../paper/venues/icra_2027/main.pdf` (September 17, 2026 final submission).
+`paper.pdf` is the arXiv version of the paper (December 2026). The page does not
+link to it yet.
 
 ## GitHub Pages
 
@@ -54,14 +41,13 @@ excluded by Jekyll) and excludes source assets, internal evidence and developmen
 files. There is no custom deployment workflow. After changing dependencies,
 run `npm ci` and `npm run build`, then commit the refreshed generated files.
 
-## Anonymous GitHub
+## Sandboxed hosts
 
-The `/w/` host applies `Content-Security-Policy: sandbox allow-scripts
+Some preview hosts apply `Content-Security-Policy: sandbox allow-scripts
 allow-popups allow-forms allow-modals` without CORS headers. The page therefore
 uses a classic script bundle. In the sandbox, data and geometry load as gzip
 payloads inside classic scripts, and WOFF2 fonts are embedded in the stylesheet.
-All URLs stay on the anonymous host. No identified external asset host is used.
-Refresh the anonymous repository after pushing so its website receives the new
+All runtime assets stay on the same host. A mirror must receive the new
 `index.html`, `site/`, and generated data/model scripts together.
 
 `scripts/browser-anonymous-check.js` tests a local build under the observed
@@ -81,7 +67,7 @@ the fonts; ordinary builds use the checked-in WOFF2 files.
 
 ## Implemented
 
-- Research-focused anonymous page, final ICRA PDF, interactive five-stage method,
+- Research-focused page, interactive five-stage method,
   and 14 SVG plots regenerated from numerical data.
 - Matched physical NUDGE/naive trials: four cameras each, shared robot-time
   playhead, frame stepping, speed control, simultaneous videos and robot
@@ -174,7 +160,7 @@ models/, ...  deployable data, videos, fonts, figures and paper
 scripts/      build, local server, checks, and offline exporters
 docs/        design/evidence notes and reconstruction validation
 assets/       frozen source copies and internal provenance manifest
-data/         anonymous runtime replay and result data
+data/         runtime replay and result data
 assets/data/  frozen source result tables and internal provenance
 dist/         ignored static build
 preview/      ignored screenshots and reconstruction intermediates
@@ -206,7 +192,7 @@ Independent repository on `master`, origin
 GitHub Pages from `master / (root)`. Use `git -C website ...` from the research root; do not accidentally
 add the nested repository as a gitlink or submodule.
 
-Authors remain anonymous. Internal provenance and source paths are excluded
+Internal provenance and source paths are excluded
 from the Pages build via `_config.yml`, and from the optional `dist/` export.
 Citation metadata remains undecided. The manuscript and original experiment files were not edited.
 
@@ -215,7 +201,7 @@ Design: [guide](CODEX_PROJECT_WEBSITE_GUIDE.md),
 
 ## Final submission data and figures
 
-`data/physical-trials.csv` contains 300 anonymous trial rows (five methods,
+`data/physical-trials.csv` contains 300 trial rows (five methods,
 two schedules, 30 trials per cell). `data/results.json` includes completed
 LIBERO success counts, uncertainty, motion metrics and variable latency.
 `data/ablation.csv` is the separate controlled study. Plot scripts never read
@@ -224,19 +210,18 @@ paper raster images. All figure/source digests are in `data/plot-manifest.json`.
 To update from a finalized parent paper checkout:
 
 ```sh
-python3 scripts/import_submission.py
+python3 scripts/import_submission.py /path/to/paper
 # In a Python environment with Matplotlib and NumPy:
 python scripts/render_plots.py
 npm run build
 npm test
 ```
 
-The current plot export used Matplotlib 3.1.2. The renderer works from the
-checked-in anonymous tables alone; importing a new paper is optional.
+The trained-delay plots used Matplotlib 3.10.8, the other plots 3.1.2. The renderer works from the
+checked-in tables alone; importing a new paper is optional.
 It generates `figures/results/*.svg` and `data/physical-summary.json`.
 Ordinary `npm run build` does not require Matplotlib or the parent checkout.
 
-The page retains anonymous authors. The only project identity link is the
-GitHub account explicitly allowed for the anonymous wrapper. Personal checkout
+Personal checkout
 paths in retained provenance have been sanitized; `assets/manifest.json`
 preserves original-source hashes alongside hashes of the sanitized copies.
