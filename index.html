@@ -1,48 +1,103 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="NUDGE — Structured Action Correction for Vision-Language-Action Robot Policies. ICRA submission; technical materials temporarily unavailable.">
-  <title>NUDGE · Project status</title>
-  <style>
-    :root { color-scheme: light; color: #263732; background: #f8f8f4; font-family: Verdana, sans-serif; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding: clamp(24px, 5vw, 72px); }
-    header, footer { display: flex; justify-content: space-between; gap: 24px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
-    header { padding-bottom: 24px; border-bottom: 1px solid #d6ddd6; }
-    .name { font-weight: 700; letter-spacing: .08em; }
-    .label, footer { color: #5e6a63; }
-    main { width: 100%; max-width: 880px; margin-block: auto; padding-block: clamp(48px, 7vw, 80px); }
-    .eyebrow { margin: 0 0 28px; color: #396d5b; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; }
-    h1 { margin: 0 0 28px; font: 400 clamp(48px, 8vw, 108px)/1.05 Georgia, serif; letter-spacing: -.045em; }
-    .subtitle { max-width: 780px; margin: 0 0 32px; font: 400 clamp(24px, 3.2vw, 36px)/1.3 Georgia, serif; letter-spacing: -.02em; }
-    .description { max-width: 680px; margin: 0 0 20px; color: #5e6a63; font-size: 15px; line-height: 1.8; }
-    .status { max-width: 680px; margin-top: 36px; padding-top: 28px; border-top: 1px solid #d6ddd6; }
-    .status h2 { margin: 0 0 16px; font-size: 16px; font-weight: 700; }
-    .status ul { margin: 0; padding-left: 20px; color: #5e6a63; font-size: 14px; line-height: 1.8; }
-    .status li + li { margin-top: 8px; }
-    footer { padding-top: 24px; border-top: 1px solid #d6ddd6; line-height: 1.7; }
-    @media (max-width: 480px) { .label { display: none; } }
-  </style>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NUDGE — Efficient Structured Action Correction under Latency</title>
+  <meta name="description" content="NUDGE: compact, structured action correction for delayed vision-language-action policies. Research results on 40 LIBERO tasks and 300 physical ALOHA2 trials.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="site/style.css?v=20260917">
+  <script defer src="site/app.js?v=20260917"></script>
 </head>
 <body>
-  <header><span class="name">NUDGE</span><span class="label">Project page</span></header>
-  <main>
-    <p class="eyebrow">ICRA Submission</p>
-    <h1>NUDGE</h1>
-    <h2 class="subtitle">Structured Action Correction for Vision-Language-Action Robot Policies</h2>
-    <p class="description">NUDGE investigates robust execution of Vision-Language-Action (VLA) policies for physical robot manipulation.</p>
-    <p class="description">This project page previously accompanied the manuscript submission. Detailed technical materials are temporarily unavailable while intellectual-property protection is being pursued.</p>
-    <section class="status" aria-labelledby="status-heading">
-      <h2 id="status-heading">Project Status</h2>
-      <ul>
-        <li>Research manuscript submitted to ICRA</li>
-        <li>Robot manipulation experiments completed</li>
-        <li>Technical materials temporarily withheld for IP protection</li>
-      </ul>
-    </section>
-  </main>
-  <footer><span>Full project materials will be restored when appropriate.</span></footer>
-</body>
-</html>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead wrap"><a href="#" class="brand" aria-label="NUDGE home">NUDGE</a><nav aria-label="Sections"><a href="#explorer">Rollouts</a><a href="#idea">Method</a><a href="#results">Experiments</a></nav></header>
+<main id="main">
+<section class="hero wrap">
+  <p class="eyebrow">ICRA 2027 submission · Robotics &amp; embodied intelligence</p>
+  <h1><strong>NUDGE</strong><span>Efficient Structured Action Correction for<br class="desktop-break"> Vision-Language-Action Models under Latency</span></h1>
+  <p class="authors">Anonymous Authors</p>
+  <div class="paper-resources"><span class="fine">Paper PDF · coming soon</span><a href="#idea">Interactive method</a><a href="#results">Results &amp; data</a><a href="https://github.com/Hongyoungjin/nudge_website">Website source ↗</a></div>
+  <p class="research-summary">A compact corrector uses current feedback to adjust commands from a delayed, frozen VLA. Bounded gains, biases, and rotation preserve useful nominal motion; demonstration and delayed-rollout supervision offer different trade-offs.</p>
+</section>
+  <section id="explorer" class="explorer section">
+    <div class="wrap"><div class="section-number">01 / Qualitative results</div><div class="explorer-heading"><h2>Synchronized rollout comparisons</h2><p>Compare NUDGE and naive asynchronous execution from the same LIBERO initial state. Scrub the shared timeline or orbit either reconstruction. The ALOHA example is available in the experiment selector.</p></div>
+    <div class="explorer-toolbar"><label>Experiment <select id="experiment"><option value="libero" selected>LIBERO · synchronized comparisons</option><option value="physical">ALOHA · banana insertion</option><option value="libero-variable">LIBERO · variable-delay replay</option></select></label><label id="rollout-label">Rollout <select id="rollout"><option value="libero-object-36006">2 · Salad dressing · seed 36006</option><option value="libero-object-39002">4 · Tomato sauce · seed 39002</option><option value="libero-object-39007">5 · Tomato sauce · seed 39007</option><option value="libero-object-43001">6 · Orange juice · seed 43001</option></select></label><label>Method <select id="method"><option value="nudge">NUDGE</option><option value="naive">Naive asynchronous</option></select></label><span id="episode-note">Matched trial · repetition 1</span></div>
+    <div class="view-tabs" role="group" aria-label="Explorer view"><button data-view="both" aria-pressed="false">Overview</button><button data-view="video" aria-pressed="false">Cameras</button><button data-view="robot" aria-pressed="false">3D trajectory</button><button id="compare-view" data-view="compare" aria-pressed="true">Compare</button></div>
+    <p id="comparison-summary" class="fine" hidden></p>
+    <div id="load-status" role="status">Loading recorded rollout…</div>
+    <div class="explorer-views" data-view="compare" data-kind="libero">
+      <div class="video-panel"><div class="panel-title"><label id="primary-camera-title" for="camera">NUDGE · camera</label><select id="camera"><option value="cam_high">High camera</option><option value="cam_low">Low camera</option><option value="cam_left_wrist">Left wrist</option><option value="cam_right_wrist">Right wrist</option></select></div><div class="video-stage"><video id="rollout-video" muted playsinline preload="metadata" poster="videos/libero-object-36006-nudge.jpg"></video><span id="video-status" class="overlay-label">Recorded video</span></div></div>
+      <div class="robot-panel"><div class="panel-title"><span id="model-title">Measured-joint replay</span><div><button id="orbit-enable" aria-pressed="true">Orbit enabled</button><button id="reset-view">Reset view</button></div></div><div id="robot-stage" class="robot-stage" tabindex="0" role="img" aria-label="Interactive robot replay. Drag to orbit, use arrow keys to rotate, plus and minus to zoom."><p id="robot-fallback" class="robot-fallback">Loading 3D replay. Camera recordings remain available without WebGL.</p></div><div class="trajectory-key"><span class="key teal" id="history-key">Replayed history</span><span class="key gray" id="nominal-key">Nominal chunk</span><span class="key orange">Corrected command</span></div></div>
+      <div class="compare-panel"><div class="panel-title"><span id="compare-title">Naive asynchronous · matched trial</span><span>Same elapsed robot time</span></div><div class="video-stage"><video id="compare-video" muted playsinline preload="metadata"></video><span id="compare-status" class="overlay-label">Recorded camera</span></div></div>
+      <div class="compare-robot-panel"><div class="panel-title"><span id="compare-model-title">Naive asynchronous · 3D replay</span><span>Linked orbit</span></div><div id="compare-robot-stage" class="robot-stage" tabindex="0" role="img" aria-label="Comparison robot replay. Drag to orbit, use arrow keys to rotate, plus and minus to zoom."><p class="robot-fallback">Loading matched 3D replay…</p></div></div>
+    </div>
+    <div class="transport"><button id="play" aria-label="Play rollout">▶ <span>Play</span></button><button id="previous" aria-label="Previous recorded frame">←</button><button id="next" aria-label="Next recorded frame">→</button><input id="timeline" type="range" min="0" max="10" step="0.001" value="0" aria-label="Rollout time in seconds"><output id="time">0.00 / 0.00 s</output><label class="speed-label">Speed <select id="speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
+    <div class="signal-grid"><div><div class="signal-heading"><h3>Intervention magnitude</h3><output id="correction-value">0.000°</output></div><svg id="correction-chart" viewBox="0 0 700 125" role="img" aria-label="Correction magnitude over the rollout. Use the timeline to seek."></svg><p id="correction-unit" class="fine">Mean absolute correction across 12 arm joints · degrees</p></div><div><div class="signal-heading"><h3>Current action chunk</h3><output id="action-value">Bootstrap</output></div><div id="action-chunk" aria-label="Nominal action chunk with selected action highlighted"></div><p id="chunk-note" class="fine">50 nominal commands. Only the selected command is corrected.</p></div></div>
+    <details class="joint-details"><summary>Inspect joints and action values</summary><div class="table-scroll"><table id="joint-table"><thead><tr><th>Joint / component</th><th>Measured joint (rad)</th><th>Nominal command</th><th>Corrected command</th><th>Emitted command</th></tr></thead><tbody></tbody></table></div></details>
+    <p id="replay-note" class="replay-note">Measured joints; nominal ALOHA2 base placement. Object motion is shown in the camera recordings.</p>
+    <noscript><p>The interactive replay needs JavaScript. Watch NUDGE on the left and naive asynchronous execution on the right in the synchronized LIBERO video below, or read the paper.</p><video class="static-comparison" controls muted playsinline preload="metadata" src="videos/libero-object-36006-comparison.mp4" aria-label="NUDGE success and naive asynchronous failure, salad dressing seed 36006"></video></noscript>
+    </div>
+  </section>
+
+
+<section id="idea" class="section wrap">
+  <div class="section-number">02 / Method</div>
+  <div class="split-heading"><h2>Correcting the selected action</h2><p>Action-index alignment compensates for elapsed time. NUDGE then uses current motion context to correct the remaining state mismatch, while the base VLA stays frozen.</p></div>
+  <figure id="method-section" class="pipeline">
+    <figcaption><strong>NUDGE at a control step</strong><span>Select a stage to inspect its inputs, computation, and output.</span></figcaption>
+    <div class="pipeline-stages" role="group" aria-label="Pipeline stages">
+      <button data-stage="0" aria-pressed="true" aria-controls="pipeline-detail"><small>01 · Delayed inference</small><b>Frozen VLA</b><span>oₜ → Aₜ</span></button>
+      <button data-stage="1" aria-pressed="false" aria-controls="pipeline-detail"><small>02 · Temporal alignment</small><b>Select action</b><span>aₖ = Aₜ[d + u]</span></button>
+      <button data-stage="2" aria-pressed="false" aria-controls="pipeline-detail"><small>03 · Current feedback</small><b>Motion context</b><span>state + vision + history</span></button>
+      <button data-stage="3" aria-pressed="false" aria-controls="pipeline-detail"><small>04 · Per-step correction</small><b>Structured transform</b><span>a′ₖ = Tθ(zₖ, aₖ)</span></button>
+      <button data-stage="4" aria-pressed="false" aria-controls="pipeline-detail"><small>05 · Control loop</small><b>Execute &amp; observe</b><span>command → new feedback</span></button>
+    </div>
+    <div class="feedback-path" aria-hidden="true">└── New observations and emitted-action history feed the next motion context ↺</div>
+    <div id="pipeline-detail" class="pipeline-detail" aria-live="polite" aria-atomic="true"><div><p id="pipeline-kicker" class="eyebrow">01 / Frozen base policy</p><h3 id="pipeline-title">Predict a chunk from the query observation.</h3><p id="pipeline-copy">The frozen VLA reads images, robot state, and a task instruction at time t. It predicts 50 actions. During asynchronous inference, the robot continues executing the preceding chunk, so the world can change before the new chunk arrives.</p></div><div class="pipeline-math"><span id="pipeline-equation">Aₜ = π(oₜ)</span><p id="pipeline-note">Language conditions the base VLA. The NUDGE corrector itself uses no language or VLA hidden features.</p></div></div>
+  </figure>
+  <div class="latency-demo"><div class="demo-top"><span>Inspect temporal alignment · 50-action LIBERO chunk</span><label for="delay">Delay <output id="delay-value">0.6 s</output></label></div><input id="delay" type="range" min="0" max="16" step="1" value="12" aria-label="Inference delay in control steps"><div id="chunk-blocks" aria-hidden="true"></div><div class="latency-labels"><span>Query observation<br><b>t = 0</b></span><span>Elapsed prefix</span><span id="selected-label">Select action 12 → correct → execute</span></div><p class="fine">Illustration at 20 Hz, at the first step after a chunk switch (u = 0). Later commands use index d + u. The initial bootstrap chunk executes without NUDGE correction.</p></div>
+  <div class="supervision"><div><h3>Training supervision</h3><div class="segmented" role="group" aria-label="Training supervision"><button id="demo-supervision" aria-pressed="true">NUDGE</button><button id="rollout-supervision" aria-pressed="false">NUDGE+</button></div></div><div><h3 id="supervision-title">Learn from recorded demonstrations.</h3><p id="supervision-copy">Align stale actions from offline frozen-VLA queries with later recorded observations and expert actions. Train the corrector without collecting delayed robot rollouts.</p><p class="objective">Target agreement + nominal-action deviation + identity regularization</p><p class="fine">NUDGE+ uses a separately trained checkpoint and current-observation VLA targets from filtered delayed rollouts. Filtering is offline data selection. Both variants use the same architecture and loss; they are not a cascade.</p></div></div>
+  <details><summary>Implementation and embodiment</summary><p>The LIBERO head has 560,143 parameters: a three-layer, width-256 MLP maps 1,658 motion-context inputs to 15 bounded transform parameters. It adjusts planar direction, sign-dependent vertical gain, rotation components, and gripper bias. Zero initialization gives the identity transform.</p><p>For ALOHA2, gains and biases adjust intended joint motion relative to measured state in a 14-D action space. The planar rotation is omitted. Full notation, training details, and fixed scales are in the paper.</p></details>
+</section>
+
+<section id="results" class="section results"><div class="wrap">
+  <div class="section-number">03 / Experiments</div>
+  <div class="split-heading"><h2>Success, motion, and correction cost</h2><p>One fixed model per NUDGE variant across 40 LIBERO tasks. A separate joint-space model is evaluated on physical ALOHA2 with SmolVLA. All figures below are generated from numerical result tables.</p></div>
+  <p class="mobile-plot-note fine">On small screens, swipe across a figure to read the full plot. All values are also available in the tables.</p>
+  <article class="experiment-block">
+    <div class="results-toolbar"><h3>LIBERO · trained delays</h3><label>Suite <select id="suite"><option value="pooled">All 40 tasks</option><option value="libero_spatial">Spatial</option><option value="libero_object">Object</option><option value="libero_goal">Goal</option><option value="libero_10">LIBERO-10</option></select></label></div>
+    <p>Frozen PI0.5, 20 Hz, 50-action prediction horizon. Ten episodes per task and delay; 2,000 episodes per method over the full trained grid.</p>
+    <div class="chart-legend"><span class="key gray">△ Naive async</span><span class="key blue">□ A2C2</span><span class="key teal">○ NUDGE</span><span class="key orange">◇ NUDGE+</span></div>
+    <div class="chart-scroll" tabindex="0" role="group" aria-label="LIBERO success plot; scroll horizontally on a small screen"><svg id="results-chart" viewBox="0 0 1000 330" role="img" aria-label="LIBERO success and 95 percent Wilson confidence intervals across inference delays"></svg></div>
+    <p id="results-caption" class="fine">Success with 95% Wilson confidence intervals. Vertical axis is zoomed to the selected suite.</p>
+    <noscript><img src="figures/results/trained-pooled.svg" alt="Pooled LIBERO success across five trained delays with 95 percent confidence intervals"></noscript>
+    <div class="figure-links"><a id="trained-svg" href="figures/results/trained-pooled.svg">Open SVG figure ↗</a><a href="data/results.json">Numerical data ↗</a></div>
+    <details><summary>Numerical success rates and confidence intervals</summary><div class="table-scroll"><table id="results-table"><caption>Success (%) by inference delay; brackets show 95% Wilson intervals.</caption><thead><tr><th>Method</th><th>0 s</th><th>0.2 s</th><th>0.4 s</th><th>0.6 s</th><th>0.8 s</th></tr></thead><tbody></tbody></table></div></details>
+    <div class="result-finding"><strong>At 0.6–0.8 s delay:</strong> NUDGE reaches 80.63% success versus 80.25% for A2C2, with 38.5× fewer parameters and 12.9% lower executed-action jerk. NUDGE is not best on every suite: A2C2 leads on Goal.</div>
+    <details><summary>High-delay motion and model cost</summary><div class="table-scroll"><table><caption>800 episodes per method at d = 12, 16. Action jerk summarizes all episodes, including failures.</caption><thead><tr><th>Method</th><th>Success (%)</th><th>Action jerk ↓</th><th>Mean steps ↓</th><th>Head parameters</th></tr></thead><tbody id="high-delay-table"></tbody></table></div><p class="fine">Action jerk is the mean norm of third differences of executed commands, without the constant Δt⁻³ factor. It measures command irregularity, not measured physical jerk. Batch-one FP32 head inference on one CPU core: 0.281 ms for the shared NUDGE architecture (profiled with NUDGE+) versus 30.257 ms for A2C2.</p></details>
+  </article>
+  <article class="experiment-block" id="physical-results">
+    <div class="results-toolbar"><h3>ALOHA2 · physical banana insertion</h3><label>Delay regime <select id="physical-regime"><option value="dmin">Natural latency · dₘᵢₙ</option><option value="d25">Scheduled delay · d = 25</option></select></label></div>
+    <p>300 trials: five methods × two regimes × 30 trials. Five positions, three yaw angles, and two repetitions per placement; the base SmolVLA policy and motor settings are shared.</p>
+    <figure tabindex="0"><img id="physical-success-plot" src="figures/results/physical-success-dmin.svg" loading="lazy" width="800" height="340" alt="Natural-latency success: Naive 21, RTC 22, A2C2 20, NUDGE 24 and NUDGE+ 22 out of 30, with 95 percent Wilson intervals"><figcaption id="physical-caption">Natural latency: NUDGE achieves 24/30 (80.0%), versus 21/30 (70.0%) for naive execution. Error bars show 95% Wilson intervals.</figcaption></figure>
+    <p id="physical-setting" class="fine">At natural latency, new queries start after the nominal horizon and execution continues until a reply arrives. Mean measured delays range from 0.296 to 0.378 s.</p>
+    <div class="plot-grid"><figure tabindex="0"><img id="physical-correction-plot" src="figures/results/physical-arm_correction_deg-dmin.svg" loading="lazy" width="530" height="330" alt="Per-trial absolute arm-target corrections for A2C2, NUDGE and NUDGE+ at natural latency"><figcaption>Correction magnitude · mean absolute change over 12 arm joints.</figcaption></figure><figure tabindex="0"><img id="physical-cost-plot" src="figures/results/physical-correction_ms-dmin.svg" loading="lazy" width="530" height="330" alt="Per-trial correction computation time for A2C2, NUDGE and NUDGE+ at natural latency"><figcaption>Correction overhead · measured wall time per control step.</figcaption></figure></div>
+    <p class="fine">Dots are per-trial means; black markers show mean ± SEM across 30 trials. Telemetry uses the first 10 seconds or earlier termination; correction statistics exclude the initial chunk. Recorded final success labels are retained.</p>
+    <div class="figure-links"><a href="data/physical-trials.csv">300 anonymous trial rows ↗</a><a href="data/physical-summary.json">Means, SEMs &amp; success intervals ↗</a></div>
+    <details><summary>All five methods: success, timing, intervention, and motion</summary><div class="table-scroll"><table id="physical-table"><caption id="physical-table-caption">Natural inference latency · 30 trials per method</caption><thead><tr><th>Method</th><th>Success / 30</th><th>Pickup / 30</th><th>Latency (ms)</th><th>Control (Hz)</th><th>Correction (°)</th><th>Cost (ms)</th><th>Physical jerk</th><th>Work (success)</th></tr></thead><tbody></tbody></table></div><p class="fine">Continuous values are mean ± SEM. Physical jerk is left-arm RMS in rad/s³ after uniform resampling, 0.2-second smoothing, and edge trimming. Work is an uncalibrated motor-current × joint-velocity proxy, restricted to successful trials; it excludes stationary holding losses.</p></details>
+    <div class="result-finding"><strong>Different trade-offs across regimes.</strong> NUDGE has the highest observed success at natural latency; NUDGE+ leads at scheduled delay (23/30, 76.7%). RTC yields the smoothest measured motion in both regimes. These finite trial counts do not establish statistically significant superiority. The regimes also differ in query scheduling.</div>
+  </article>
+  <article class="experiment-block">
+    <h3>Unseen delays &amp; RTC composition</h3><p>LIBERO Spatial at 1.0–1.2 s, beyond the 0.8 s training maximum. Results pool 300 episodes per method. Neither head is retrained for composition.</p>
+    <div class="plot-grid"><figure tabindex="0"><img src="figures/results/extreme-success.svg" loading="lazy" width="600" height="390" alt="Unseen-delay success: NUDGE 63.0%, NUDGE+ 74.7%, RTC 69.7%, RTC plus NUDGE 67.7%, RTC plus NUDGE+ 76.7%, alongside naive and A2C2"><figcaption>Success · 95% Wilson confidence intervals.</figcaption></figure><figure tabindex="0"><img src="figures/results/extreme-jerk.svg" loading="lazy" width="600" height="390" alt="Executed-action jerk at unseen delays; RTC compositions reduce jerk relative to the corresponding standalone corrector"><figcaption>Action jerk · hollow markers denote RTC compositions.</figcaption></figure></div>
+    <p class="fine">NUDGE does not improve unseen-delay success over naive execution (63.0% vs. 63.3%). Rollout supervision benefits NUDGE+ (74.7%); RTC + NUDGE+ reaches 76.7%. RTC + NUDGE reduces jerk but has lower observed success than RTC alone.</p>
+    <details><summary>Changing latency at each query</summary><p>100 Spatial episodes per method/profile, with paired initial states and sampled delays. IID draws uniformly from 4, 8, 12, 16 steps; bursts alternate correlated intervals at 4 and 16. Both have nominal mean delay 0.5 s.</p><div class="table-scroll"><table><thead><tr><th>Profile</th><th>Method</th><th>Success (%) · 95% CI</th><th>Action jerk ↓</th><th>Mean steps</th></tr></thead><tbody id="variable-table"></tbody></table></div></details>
+  </article>
+  <article class="experiment-block">
+    <h3>Ablation · nominal-action deviation penalty</h3><p>A separate controlled study on Spatial at unseen delays d = 20, 24 (200 episodes per controller). Within each supervision source, the data are held fixed; training settings differ from the headline models.</p>
+    <figure class="wide-plot" tabindex="0"><img src="figures/results/ablation.svg" loading="lazy" width="1100" height="320" alt="Deviation regularization improves rollout-supervised success from 59 to 74 percent and lowers correction norm and action jerk; demo-supervised success changes from 60.5 to 63.5 percent"><figcaption>Open marker: λ₁ = 0. Filled marker: λ₁ = 1. Connecting lines compare the two weights within a supervision source.</figcaption></figure>
+    <div class="figure-links"><a href="figures/results/ablation.svg">Open SVG figure ↗</a><a href="data/ablation.csv">Ablation source table ↗</a></div>
+  </article>
+</div></section>
+<section class="section wrap abstract-section"><div class="section-number">04 / Paper</div><div class="prose"><h2>Abstract</h2><p id="abstract-text">Vision-language-action models incur inference delays that can leave commands based on earlier observations mismatched to the current robot state. We present NUDGE, an efficient per-step action corrector that adjusts delayed VLA commands using current robot state, visual feedback, and recent action history, without language or VLA hidden features. Rather than predicting an unrestricted action offset, it learns a bounded transform around the selected command. A nominal-action deviation penalty balances target agreement against preserving the nominal command. NUDGE constructs correction pairs from recorded demonstrations, aligning stale actions from offline frozen-VLA queries with later recorded observations and expert actions. Across 40 LIBERO tasks, NUDGE achieves success comparable to the evaluated A2C2 corrector at the two largest trained delays, with 38.5 times fewer parameters and 12.9% lower action jerk. Delayed-rollout supervision in NUDGE+ improves unseen-delay performance without changing the architecture. On physical ALOHA2 with SmolVLA, NUDGE achieves 80.0% success at natural inference latency and 70.0% under approximately one-second delays, versus 70.0% and 53.3% for naive asynchronous execution. Results support compact, structured correction as a competitive approach to delayed VLA execution.</p><h3>Scope &amp; limitations</h3><p>NUDGE corrects local motor commands and does not refresh semantic reasoning or guarantee recovery. Physical evaluation covers one manipulation task. NUDGE and NUDGE+ differ in supervision data, targets, weighting, and training budget. Simulation action jerk and physical motion jerk are distinct metrics.</p><p class="fine">Paper PDF coming soon.</p></div></section>
+</main><footer class="wrap"><a class="brand" href="#">NUDGE</a><p>Nominal Action Updates for Delays between Generation and Execution</p><a href="credits.html">Assets &amp; acknowledgments</a></footer>
+</body></html>
