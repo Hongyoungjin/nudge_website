@@ -17,6 +17,13 @@ for source in [*(root/'data').glob('*.json'), *(root/'models').glob('*/model.jso
     assert gzip.decompress(base64.b64decode(json.loads(script[len(prefix):-2])))==source.read_bytes(),f'Stale script asset: {source}'
 for path in (root/'data').glob('*.json'):
     d=json.loads(path.read_text())
+    if isinstance(d,dict) and d.get('model')=='aloha-scene':
+        # Scene pose file: one entry per frame of its trial file, 12 numbers per geom of the scene model.
+        trial=json.loads((root/'data'/path.name.replace('-scene.json','.json')).read_text())
+        ng=len(json.loads((root/'models/aloha-scene/model.json').read_text())['geoms'])
+        assert trial['scene']==f'data/{path.name}' and len(d['frames'])==len(trial['frames'])
+        assert all(len(f['pose'])==12*ng and isinstance(f['estimated'],bool) for f in d['frames'])
+        continue
     if 'frames' not in d:continue
     assert d['frames']
     if not d.get('model'):

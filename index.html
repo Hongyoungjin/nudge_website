@@ -4,8 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NUDGE — Efficient Structured Action Correction under Latency</title>
   <meta name="description" content="NUDGE: compact, structured action correction for delayed vision-language-action policies. Research results on 40 LIBERO tasks and 300 physical ALOHA2 trials.">
-  <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="site/style.css?v=20261220">
-  <script defer src="site/app.js?v=20261220"></script>
+  <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="site/style.css?v=20261220b">
+  <script defer src="site/app.js?v=20261220b"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +33,7 @@
     <div class="transport"><button id="play" aria-label="Play rollout">▶ <span>Play</span></button><button id="previous" aria-label="Previous recorded frame">←</button><button id="next" aria-label="Next recorded frame">→</button><input id="timeline" type="range" min="0" max="10" step="0.001" value="0" aria-label="Rollout time in seconds"><output id="time">0.00 / 0.00 s</output><label class="speed-label">Speed <select id="speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
     <div class="signal-grid"><div><div class="signal-heading"><h3>Intervention magnitude</h3><output id="correction-value">0.000°</output></div><svg id="correction-chart" viewBox="0 0 700 125" role="img" aria-label="Correction magnitude over the rollout. Use the timeline to seek."></svg><p id="correction-unit" class="fine">Mean absolute correction across 12 arm joints · degrees</p></div><div><div class="signal-heading"><h3>Current action chunk</h3><output id="action-value">Bootstrap</output></div><div id="action-chunk" aria-label="Nominal action chunk with selected action highlighted"></div><p id="chunk-note" class="fine">50 nominal commands. Only the selected command is corrected.</p></div></div>
     <details class="joint-details"><summary>Inspect joints and action values</summary><div class="table-scroll"><table id="joint-table"><thead><tr><th>Joint / component</th><th>Measured joint (rad)</th><th>Nominal command</th><th>Corrected command</th><th>Emitted command</th></tr></thead><tbody></tbody></table></div></details>
-    <p id="replay-note" class="replay-note">Measured joints; nominal ALOHA2 base placement. Object motion is shown in the camera recordings.</p>
+    <p id="replay-note" class="replay-note">Robot motion is measured joint feedback on the ALOHA2 model. The table, banana, box, ball and bottle are estimated from the camera recordings, so their shapes and motion are approximate. The camera views are fitted to the recordings and are not a laboratory calibration.</p>
     <noscript><p>The interactive replay needs JavaScript. Watch NUDGE on the left and naive asynchronous execution on the right in the synchronized LIBERO video below, or read the paper.</p><video class="static-comparison" controls muted playsinline preload="metadata" src="videos/libero-object-36006-comparison.mp4" aria-label="NUDGE success and naive asynchronous failure, salad dressing seed 36006"></video></noscript>
     </div>
   </section>

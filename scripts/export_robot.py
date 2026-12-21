@@ -119,7 +119,7 @@ def main():
             videos[camera] = 'videos/'+dest.name
             subprocess.run(['ffmpeg','-v','error','-y','-ss','0.5','-i',str(dest),'-frames:v','1',str(dest.with_suffix('.jpg'))],check=True)
         write_json(PUBLIC / 'data' / (name+'.json'), dict(name=name,kind='physical',duration=frames[-1]['t'],frames=frames,steps=output_steps,chunks=output_chunks,videos=videos,
-            model='aloha',note='Measured joints; nominal ALOHA2 base placement. Object motion is available in camera recordings only.'))
+            model='aloha',note='Robot motion is measured joint feedback on the ALOHA2 model. The table, banana, box, ball and bottle are estimated from the camera recordings, so their shapes and motion are approximate. The camera views are fitted to the recordings and are not a laboratory calibration.'))
         print(name, len(frames), 'frames,',len(steps),'steps,',len(chunks),'chunks')
 
 
