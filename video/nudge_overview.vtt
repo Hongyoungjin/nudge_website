@@ -1,0 +1,101 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:06.725
+NUDGE: efficient structured action correction for vision-language-action models under latency.
+
+00:00:08.275 --> 00:00:13.775
+A vision language action policy plans a chunk of actions from one camera image.
+
+00:00:14.225 --> 00:00:21.400
+Computing the chunk takes time, so the robot keeps moving and the next chunk starts from a scene that is already gone.
+
+00:00:21.650 --> 00:00:30.100
+In LIBERO at a delay of 0.6 seconds the gripper typically moves 3 to 13 centimeters during one policy inference.
+
+00:00:31.150 --> 00:00:33.275
+The policy stays frozen.
+
+00:00:33.725 --> 00:00:41.900
+At every control step a small network reads the current robot state and the age of the command, and corrects the stale command.
+
+00:00:42.350 --> 00:00:50.225
+It has 0.56 million parameters and runs in 0.28 milliseconds on one CPU core.
+
+00:00:52.375 --> 00:00:57.250
+Prior work predicts a free residual that can point anywhere with any size.
+
+00:00:57.700 --> 00:01:05.625
+NUDGE applies one structured transform to the command instead: a gain and a bias per axis and one rotation.
+
+00:01:05.875 --> 00:01:10.500
+These are fifteen bounded numbers per step, starting from no change.
+
+00:01:11.550 --> 00:01:15.725
+NUDGE learns from the demonstrations the policy was trained on.
+
+00:01:16.175 --> 00:01:22.300
+NUDGE plus also learns from the robot's own delayed rollouts, cut where they drift away for good.
+
+00:01:22.550 --> 00:01:26.025
+That helps most at delays never seen in training.
+
+00:01:27.075 --> 00:01:36.275
+LIBERO with pi zero point five at a delay of 0.6 seconds, naive asynchronous execution on the left and NUDGE on the right.
+
+00:01:36.725 --> 00:01:42.350
+The strip shows the action chunk and the graph shows the correction, which peaks at the grasp.
+
+00:01:47.650 --> 00:01:52.175
+Matched rollouts share the initial state, the base policy and the delay.
+
+00:01:52.425 --> 00:01:56.425
+Naive execution misses the bottle while NUDGE grasps it.
+
+00:01:56.675 --> 00:02:00.900
+The orange arrows show the correction, magnified twenty times.
+
+00:02:01.950 --> 00:02:05.275
+High delay on LIBERO, pooled over four suites.
+
+00:02:05.525 --> 00:02:12.425
+NUDGE reaches 80.63 percent success against 77.0 percent for naive execution.
+
+00:02:12.675 --> 00:02:19.025
+A2C2 is the prior free residual corrector and RTC is a chunk level method.
+
+00:02:20.075 --> 00:02:22.675
+These delays were not seen in training.
+
+00:02:22.925 --> 00:02:32.650
+NUDGE plus reaches 74.7 percent success on LIBERO Spatial, against 63.0 percent for NUDGE trained on demonstrations only.
+
+00:02:33.700 --> 00:02:41.275
+Real ALOHA2 with SmolVLA on banana insertion, naive execution on the left and NUDGE on the right.
+
+00:02:41.725 --> 00:02:45.700
+The strip marks the largest correction, which comes at the grasp.
+
+00:02:51.000 --> 00:02:58.925
+The same pair of trials replayed on the fitted ALOHA2 model, from an orbit around the table and from a close view at the grasp.
+
+00:02:59.175 --> 00:03:04.500
+In this example naive execution closes on the banana and leaves without it.
+
+00:03:04.750 --> 00:03:07.575
+NUDGE holds it and places it in the box.
+
+00:03:08.625 --> 00:03:11.375
+Thirty trials per method and regime.
+
+00:03:11.625 --> 00:03:21.725
+NUDGE raises success from 70.0 to 80.0 percent at natural latency, and from 53.3 to 70.0 percent with about one second of delay.
+
+00:03:21.975 --> 00:03:27.375
+A2C2 and RTC are the prior corrector and chunk level baselines.
+
+00:03:28.425 --> 00:03:33.700
+Correct a stale command with a small structured transform, not a free residual.
+
+00:03:33.950 --> 00:03:38.275
+Paper, code and interactive replays are on the project page.
+

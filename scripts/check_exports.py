@@ -61,7 +61,7 @@ for path in (root/'models').glob('*/model.json'):
         indices=struct.unpack_from('<'+'I'*m['indexCount'],buffer,m['indexOffset'])
         assert max(indices)<m['vertexCount']//3
 # GitHub Pages (Jekyll) does not publish paths with a segment that starts with an underscore or a dot.
-for folder in ('models','data','textures','videos','assets','figures','fonts'):
+for folder in ('models','data','textures','videos','assets','figures','fonts','images','video'):
     for path in (root/folder).rglob('*'):
         relative=path.relative_to(root)
         assert not any(part.startswith(('_','.')) for part in relative.parts),f'not published by Pages: {relative}'
@@ -82,10 +82,16 @@ for path in (root/'models').glob('*/model.json'):
     assert all(d['lookMeshes'][g['mesh']] for g in d['geoms'] if g['type']==7)
 for page in root.glob('*.html'):
     for link in re.findall(r'(?:src|href)="([^"]+)"',page.read_text()):
-        if link.startswith(('#','https:','http:')):continue
+        if link.startswith(('#','https:','http:','data:')):continue
         assert (root/re.split(r'[?#]',link)[0]).exists(),f'Broken link in {page.name}: {link}'
 results=json.loads((root/'data/results.json').read_text())
 for row in results['trained']:
     assert math.isclose(row['success_rate'],row['successes']/row['episodes'])
 assert not re.search(r'/home/|run-2k5|run-dado|Hongyoungjin', '\n'.join(p.read_text() for p in (root/'data').glob('*.json')))
 print('PASS: public recordings, geometry buffers, action references, results, local links, and anonymized data.')
+
+# The overview video carries its captions inline (the anonymous host blocks a separate caption fetch). They must equal the .vtt file.
+import base64 as _b64, re as _re
+_m = _re.search(r'<track kind="captions" src="data:text/vtt;base64,([^"]+)"', (root / 'index.html').read_text(encoding='utf-8'))
+assert _m and _b64.b64decode(_m.group(1)) == (root / 'video/nudge_overview.vtt').read_bytes(), 'inline captions differ from video/nudge_overview.vtt: run scripts/inline_captions.py'
+print('PASS: inline captions match video/nudge_overview.vtt.')
