@@ -39,7 +39,7 @@ assert 'whole_work' not in trials[0]
 page=(root/'index.html').read_text()
 assert 'Youngjin Hong' in page and 'Anonymous' not in page and 'A little nudge.' not in page
 assert len(re.findall('data-stage="[0-4]"',page))==5
-assert not re.search(r'<img[^>]+src="figures/(?!results/)',page)
+assert not re.search(r'<img[^>]+src="figures/(?!results/|paper/)',page)
 # Check published data as well as retained provenance copies; the account ID is allowed in GitHub URLs.
 for folder in ['data','assets/data','docs']:
     for path in (root/folder).rglob('*'):

@@ -25,9 +25,9 @@ export function renderResearchResults(results){
 let physical;
 function physicalResults(){
   const regime=$('physical-regime').value,natural=regime==='dmin',label=natural?'Natural latency':'Scheduled delay';
-  for(const [id,file] of [['physical-success-plot','success'],['physical-correction-plot','arm_correction_deg'],['physical-cost-plot','correction_ms']]){
+  for(const [id,file] of [['physical-success-plot','success']]){
     $(id).src=`figures/results/physical-${file}-${regime}.svg`;
-    $(id).alt=`${label}: ${file==='success'?'insertion success with 95% Wilson intervals':file==='arm_correction_deg'?'per-trial arm corrections in degrees, with mean and SEM':'per-trial correction time in milliseconds, with mean and SEM'}. Numerical values are in the table below.`;
+    $(id).alt=`${label}: insertion success with 95% Wilson intervals. Numerical values are in the table below.`;
   }
   $('physical-caption').textContent=natural?'Natural latency: NUDGE achieves 24/30 (80.0%), versus 21/30 (70.0%) for naive execution. Error bars show 95% Wilson intervals.':'Scheduled delay: NUDGE+ achieves 23/30 (76.7%), NUDGE 21/30 (70.0%), and naive execution 16/30 (53.3%). Error bars show 95% Wilson intervals.';
   $('physical-setting').textContent=natural?'At natural latency, new queries start after the nominal horizon and execution continues until a reply arrives. Mean measured delays range from 0.296 to 0.378 s.':'At d = 25, the next query starts at the current chunk’s beginning, with a nominal 25-step handoff. Mean measured delays range from 0.906 to 1.192 s. These schedules are not a single-factor delay ablation.';

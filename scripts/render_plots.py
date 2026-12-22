@@ -15,8 +15,10 @@ OUT = ROOT/'figures/results'
 LABEL = {'naive_async': 'Naive async', 'rtc': 'RTC', 'a2c2': 'A2C2', 'nudge': 'NUDGE',
          'nudge_plus': 'NUDGE+', 'larp': 'NUDGE', 'larp_plus': 'NUDGE+',
          'rtc_larp': 'RTC + NUDGE', 'rtc_larp_plus': 'RTC + NUDGE+'}
-COLOR = dict(zip(LABEL, ['#707982', '#83729b', '#467598', '#19776a', '#b05d35',
-                        '#19776a', '#b05d35', '#19776a', '#b05d35']))
+# paper method colors (paper/figure_sources); light hues get a darker marker outline
+COLOR = dict(zip(LABEL, ['#bdbdbd', '#a07a9c', '#d2b97a', '#5f93cd', '#a9c8ea',
+                        '#5f93cd', '#a9c8ea', '#5f93cd', '#a9c8ea']))
+EDGE = {**COLOR, 'naive_async': '#7d7d7d', 'a2c2': '#8f7a42', 'nudge_plus': '#3f6f9f', 'larp_plus': '#3f6f9f'}
 ORDER = ['naive_async', 'rtc', 'a2c2', 'nudge', 'nudge_plus']
 
 
@@ -49,7 +51,7 @@ def main():
         for method,marker in zip(['naive_async','a2c2','rtc','larp','larp_plus'],['^','s','v','o','D']):
             series=sorted([r for r in rows if r['method']==method],key=lambda r:r['delay'])
             x=[r['delay']/20 for r in series]; y=[100*r['success_rate'] for r in series]
-            ax.plot(x,y,marker=marker,label=LABEL[method],color=COLOR[method],linewidth=1.7,markersize=5)
+            ax.plot(x,y,marker=marker,label=LABEL[method],color=COLOR[method],linewidth=1.7,markersize=5,markeredgecolor=EDGE[method])
             ax.fill_between(x,[100*r['wilson_low'] for r in series],[100*r['wilson_high'] for r in series],color=COLOR[method],alpha=.08)
         ax.set(xlabel='Inference delay (s)',ylabel='Success (%)',xticks=[0,.2,.4,.6,.8],
                ylim=(max(0,math.floor(min(r['wilson_low'] for r in rows)*20)*5),100))
@@ -71,9 +73,9 @@ def main():
         fig,ax=plt.subplots(figsize=(8,3.4));clean(ax)
         for i,s in enumerate(selected):
             y=s['successes']/s['episodes']*100
-            ax.errorbar(i,y,yerr=[[y-s['ci'][0]],[s['ci'][1]-y]],fmt='o',color=COLOR[s['method']],capsize=5,markersize=8)
-            ax.annotate(f"{y:.1f}% · {s['successes']}/30",(i,y),xytext=(0,-22),textcoords='offset points',ha='center',fontsize=10)
-        ax.set(xticks=range(5),xticklabels=[LABEL[m] for m in ORDER],ylim=(0,105),xlim=(-.6,4.6),ylabel='Insertion success (%)')
+            ax.errorbar(i,y,yerr=[[y-s['ci'][0]],[s['ci'][1]-y]],fmt=dict(zip(ORDER,['^','v','s','o','D']))[s['method']],color=COLOR[s['method']],capsize=5,markersize=8,markeredgecolor=EDGE[s['method']],elinewidth=2,capthick=2)
+            ax.annotate(f"{y:.1f}% · {s['successes']}/30",(i,y),xytext=(9,0),textcoords='offset points',ha='left',va='center',fontsize=10)
+        ax.set(xticks=range(5),xticklabels=[LABEL[m] for m in ORDER],ylim=(0,105),xlim=(-.4,4.95),ylabel='Insertion success (%)')
         save(fig,f'physical-success-{regime}')
         for metric,title in [('arm_correction_deg','Absolute arm-target correction (°)'),('correction_ms','Correction time per step (ms)')]:
             fig,ax=plt.subplots(figsize=(5.3,3.3));clean(ax)
