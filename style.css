@@ -85,3 +85,9 @@ a:hover,.figure-links a:hover,.text-link:hover,.paper-resources a:hover{color:va
 .supervision>div:first-child,.supervision h3,.supervision .objective{text-align:center}
 .supervision .segmented{justify-content:center}
 .supervision figure.from-paper{max-width:none;margin-inline:0}
+/* Experiments and the Implementation fold share one centered column; wide plots and tables stay wider on the same center line */
+#results :is(.mobile-plot-note,.results-toolbar,.chart-legend,p,h3,summary,.figure-links,.result-finding,figure.from-paper:not(.wide),.experiment-block>figure),#idea details{width:min(760px,100%);margin-inline:auto}
+#results .results-toolbar{flex-direction:column;gap:12px}
+#results :is(h3,summary,.results-toolbar),#idea summary{text-align:center}
+#results :is(.chart-legend,.figure-links,.results-toolbar label){justify-content:center}
+#results :is(figure.from-paper:not(.wide),.experiment-block>figure){max-width:none}
