@@ -7,7 +7,11 @@ function svgNode(tag,attrs={},text=''){const node=document.createElementNS(NS,ta
 function blocks(container,count,selected,past=false){container.replaceChildren(...Array.from({length:count},(_,i)=>{const n=document.createElement('i');n.className=i===selected?'selected':i<selected?(past?'past':'stale'):'';return n;}));}
 function delayDemo(){const d=Number($('delay').value);$('delay-value').textContent=`${(d/20).toFixed(2)} s`;$('selected-label').textContent=`Select action ${d} → correct → execute`;blocks($('chunk-blocks'),50,d);}
 $('delay').addEventListener('input',delayDemo);delayDemo();
-const supervision={demo:['Learn from recorded demonstrations.','Align stale actions from offline frozen-VLA queries with later recorded observations and expert actions. Train the corrector without collecting delayed robot rollouts.'],rollout:['Learn from delayed-policy states.','NUDGE+ trains the same structured corrector on delayed rollouts, using expert supervision and filtered states. This changes the training distribution and improves performance at unseen delays.']};
+const supervision={demo:['Learn from recorded demonstrations.','Align stale actions from offline inference of the frozen VLA with later recorded observations and expert actions. Train the corrector without collecting delayed robot rollouts.'],rollout:['Learn from delayed-policy states.','NUDGE+ trains the same corrector on states from delayed rollouts. The target is the action the frozen VLA infers from the current observation. This raises success at unseen delays on LIBERO Spatial.']};
+function reserveSupervision(){
+  ['supervision-title','supervision-copy'].forEach((id,i)=>{const node=$(id),shown=node.textContent;node.style.minHeight='';const height=Math.max(...Object.values(supervision).map(texts=>{node.textContent=texts[i];return node.getBoundingClientRect().height;}));node.textContent=shown;node.style.minHeight=`${height}px`;});
+}
+reserveSupervision();document.fonts.ready.then(reserveSupervision);addEventListener('resize',reserveSupervision);
 for(const type of ['demo','rollout'])$(type+'-supervision').addEventListener('click',()=>{for(const t of ['demo','rollout'])$(t+'-supervision').setAttribute('aria-pressed',String(t===type));[$('supervision-title').textContent,$('supervision-copy').textContent]=supervision[type];});
 
 let episode,comparison,cursor=0,playing=false,last=0,animation=0,robot,robotPromise,comparisonRobot,comparisonRobotPromise,loadToken=0,camera='agentview';
@@ -33,7 +37,7 @@ function drawCorrection(){
   const chart=$('correction-chart');chart.replaceChildren();
   const max=Math.max(.001,...episode.steps.map(s=>s.correction));
   const path=episode.steps.map((s,i)=>`${i?'L':'M'}${(s.t/episode.duration*680+10).toFixed(2)},${(105-s.correction/max*85).toFixed(2)}`).join(' ');
-  chart.append(svgNode('line',{x1:10,y1:105,x2:690,y2:105,stroke:'#526256'}),svgNode('path',{d:path,fill:'none',stroke:'#74cdb3','stroke-width':1.8}),svgNode('text',{x:10,y:12,fill:'#afc4b4','font-size':10},max.toFixed(3)),svgNode('line',{id:'chart-cursor',x1:10,x2:10,y1:15,y2:110,stroke:'#e7b78f','stroke-width':2}));
+  chart.append(svgNode('line',{x1:10,y1:105,x2:690,y2:105,stroke:'#e9e5e0'}),svgNode('path',{d:path,fill:'none',stroke:episode.name==='naive'?'#707982':'#5f93cd','stroke-width':1.8}),svgNode('text',{x:10,y:12,fill:'#5f5b57','font-size':10},max.toFixed(3)),svgNode('line',{id:'chart-cursor',x1:10,x2:10,y1:15,y2:110,stroke:'#b0682f','stroke-width':2}));
 }
 // One time scale for the path colors of both linked views, even when the episodes differ in length.
 function timeSpan(){return Math.max(episode.duration,comparison?.duration??0);}
@@ -164,11 +168,11 @@ function drawResults(){
   const ticks=[];
   for(let value=yMin;value<100;value+=yMin<70?10:5)ticks.push(value);
   ticks.push(100);
-  for(const value of ticks)svg.append(svgNode('line',{x1:65,x2:915,y1:y(value/100),y2:y(value/100),stroke:'#c8d3c5','stroke-width':1}),svgNode('text',{x:50,y:y(value/100)+5,'text-anchor':'end',fill:'#64716c','font-size':13},`${value}%`));
+  for(const value of ticks)svg.append(svgNode('line',{x1:65,x2:915,y1:y(value/100),y2:y(value/100),stroke:'#e9e5e0','stroke-width':1}),svgNode('text',{x:50,y:y(value/100)+5,'text-anchor':'end',fill:'#5f5b57','font-size':13},`${value}%`));
   svg.setAttribute('aria-label',`Success rate across trained inference delays; vertical axis ${yMin}–100%.`);
   $('results-caption').textContent=`Success axis: ${yMin}–100%, zoomed to the selected suite. Whiskers: 95% Wilson intervals. Evaluated delay grid: 0–0.8 s at 20 Hz. 100 episodes per suite and delay, 400 pooled.`;
   $('trained-svg').href=`figures/results/trained-${suite}.svg`;
-  for(const d of [0,4,8,12,16])svg.append(svgNode('text',{x:x(d),y:302,'text-anchor':'middle',fill:'#64716c','font-size':13},`${(d/20).toFixed(1)} s`));
+  for(const d of [0,4,8,12,16])svg.append(svgNode('text',{x:x(d),y:302,'text-anchor':'middle',fill:'#5f5b57','font-size':13},`${(d/20).toFixed(1)} s`));
   $('results-table').querySelector('tbody').replaceChildren();
   for(const [method,[label,color]] of Object.entries(styles)){
     const data=rows.filter(r=>r.method===method).sort((a,b)=>a.delay-b.delay);if(!data.length)continue;

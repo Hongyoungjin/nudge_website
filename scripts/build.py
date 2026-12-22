@@ -33,7 +33,7 @@ dist = root / 'dist'
 if dist.exists():
     shutil.rmtree(dist)
 dist.mkdir()
-for name in ('index.html', 'credits.html', 'icon.svg', 'paper.pdf', 'style.css',
+for name in ('index.html', 'credits.html', 'icon.svg', 'style.css',
              'app.js', 'robot.js', 'timeline.js', 'load.js', 'research.js', 'site', 'data', 'figures', 'fonts', 'images', 'video', 'models', 'textures', 'videos', 'vendor'):
     source = root / name
     if source.is_dir():

@@ -1,5 +1,7 @@
 # Asset inventory and open requirements
 
+December 2026: the pilot assets (`libero-pilot*`), the format-1 LIBERO geometry files, the TTF/OTF fonts and `paper.pdf` were removed from this repository. Entries below that name them are history.
+
 September 14, 2026. Paths prefixed `paper/`, `results/`, or `outputs/` refer to
 the containing research checkout; they are internal provenance, not public URLs.
 

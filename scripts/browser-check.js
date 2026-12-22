@@ -35,7 +35,7 @@ async (page) => {
   assert(await page.locator('.signal-grid').isVisible()&&await page.locator('#correction-value').textContent()==='0.000','Failed naive rollout exposes its recorded zero-correction actions');
 
   assert(await page.locator('.hero video').count()===await page.locator('.hero .overview-video video').count(),'Duplicate ALOHA hero videos removed');
-  assert(await page.locator('.overview-video video').evaluate(v=>v.preload==='metadata'&&!v.autoplay&&v.controls&&v.querySelector('track[kind=captions]')&&v.getAttribute('poster')),'Overview video has metadata preload, controls, captions and poster, no autoplay');
+  assert(await page.locator('.overview-video video').evaluate(v=>v.preload==='metadata'&&!v.autoplay&&v.controls&&v.querySelector('track[kind=captions]')&&v.querySelector('track[kind=captions]').track.mode!=='showing'&&v.getAttribute('poster')),'Overview video has metadata preload, controls, captions and poster, no autoplay');
   assert(await page.evaluate(()=>Boolean(document.querySelector('#explorer').compareDocumentPosition(document.querySelector('#idea')) & Node.DOCUMENT_POSITION_FOLLOWING)),'Synchronized explorer precedes the idea section');
   assert(await page.locator('#rollout option').evaluateAll(options=>options.map(o=>o.value).join(','))==='libero-object-36006,libero-object-39002,libero-object-39007,libero-object-43001','Exactly gallery pairs 2, 4, 5 and 6 are offered');
   for(const seed of [39002,39007,43001,36006]){

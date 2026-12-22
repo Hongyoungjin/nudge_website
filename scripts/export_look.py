@@ -2,7 +2,8 @@
 
   LIBERO_CONFIG_PATH=$HOME/.libero PYTHONPATH=third_party/LIBERO MUJOCO_GL=osmesa python scripts/export_look.py [MODEL ...]
 
-Reads the simulator scene of each model, never re-simulates. geometry.bin, the geom order, ids, types, sizes and rgba of
+Reads the simulator scene of each model, never re-simulates. geometry.bin (format 1 only; published models no longer keep it, so
+restore it from git history before a rerun), the geom order, ids, types, sizes and rgba of
 model.json stay byte identical, so the recorded poses in data/*.json still drive the same geoms. Writes look.bin and
 textures/*.jpg, and adds `format`, `look`, `lookMeshes`, `materials` and `geoms[i].material` to model.json.
 """
@@ -18,8 +19,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 # model folder -> (suite, task id) of the LIBERO scene it was exported from (data/*.json `setting`).
-SCENES = {'libero': ('libero_spatial', 8), 'libero-pilot': ('libero_spatial', 5),
-          'libero-object-36006': ('libero_object', 2), 'libero-object-39002': ('libero_object', 5),
+SCENES = {'libero': ('libero_spatial', 8), 'libero-object-36006': ('libero_object', 2), 'libero-object-39002': ('libero_object', 5),
           'libero-object-39007': ('libero_object', 5), 'libero-object-43001': ('libero_object', 9)}
 TEX_SIDE = 1024
 SHARED_FILE = 'models/shared/panda.bin'

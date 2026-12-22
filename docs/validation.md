@@ -92,7 +92,7 @@ Final browser run: **75 checks passed**, with zero page errors and zero HTTP fai
 The Gaussian pilot was removed from the public site at the user's request.
 Its 11 browser checks are historical records only. The current build excludes
 its viewer, scene assets, Spark dependency and experimental test command.
-The archived experiment and its limitations remain in `gaussian-pilot.md`.
+The archived experiment was removed from this repository (see its history).
 
 Performed a local adversarial self-review; no external review agent was used.
 Research code/results/manuscript remain untouched. Exporters only read research
@@ -115,7 +115,7 @@ reconstructed; the UI labels them accordingly. The source traces do not include
 arm-joint arrays; exported joint values come from the validated simulation.
 
 The diagnostic ketchup pair 3 is excluded because its recorded success was not
-reproduced. Historical pilot assets/reports remain but are no longer selectable.
+reproduced. Historical pilot reports remain; the pilot assets were removed in December 2026.
 The separate variable-delay Spatial example still lacks a matched naive trace.
 None of these selected qualitative examples changes the paper's results.
 
@@ -142,7 +142,8 @@ layout; isolated replay intermediates retain their `public/` subdirectories.
 
 ## ICRA paper and replay loading (September 15, 2026)
 
-- `paper.pdf` matches the anonymous eight-page `paper/venues/icra_2027/main.pdf`
+- (`paper.pdf` was removed in December 2026 until the arXiv version is out.)
+- `paper.pdf` matched the anonymous eight-page `paper/venues/icra_2027/main.pdf`
   from the research checkout, built September 14, 2026. SHA-256:
   `3974dcb228a4fbc8f1d12a0385ae1a557a952087abbcb810f4d33d43deea9909`.
 - Build generates deterministic gzip sidecars. `check_exports.py` decompresses

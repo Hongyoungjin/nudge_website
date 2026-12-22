@@ -51,11 +51,12 @@ for path in (root/'data').glob('*.json'):
         assert other['comparison']==path.stem
         assert d['setting']==other['setting']
         if other.get('model') and d.get('poseSource','validated action replay')==other.get('poseSource','validated action replay'):assert d['frames'][0]['pose']==other['frames'][0]['pose']
-        if path.stem=='libero-pilot-nudge':assert d['success'] is True and other['success'] is False
         assert d['label']!=other['label']
     if d['name']=='naive':assert all(s['correction']==0 for s in d['steps'])
 for path in (root/'models').glob('*/model.json'):
-    d=json.loads(path.read_text());buffer=(path.parent/'geometry.bin').read_bytes()
+    d=json.loads(path.read_text())
+    if d.get('format')==2:continue  # checked with its look meshes below
+    buffer=(path.parent/'geometry.bin').read_bytes()
     for m in d['meshes']:
         assert m['indexOffset']+m['indexCount']*4<=len(buffer)
         indices=struct.unpack_from('<'+'I'*m['indexCount'],buffer,m['indexOffset'])
@@ -76,6 +77,15 @@ for path in (root/'models').glob('*/model.json'):
         sizes.setdefault(name,(root/name).stat().st_size)
         end=item['indexOffset']+item['indexBytes']*item['indexCount']
         assert end<=sizes[name] and item['normalOffset']+2*item['vertexCount']<=sizes[name] and item['vertexOffset']+6*item['vertexCount']<=sizes[name],f'look mesh outside {name}'
+        # Triangle indices (byte planes, zigzag deltas; see decodeMesh in robot.js) must address existing vertices.
+        n,width=item['indexCount'],item['indexBytes']
+        raw=(root/name).read_bytes()[item['indexOffset']:end]
+        rows=[sum(raw[k*n+i]<<8*k for k in range(width)) for i in range(n)]
+        rows=[v//2 if v%2==0 else -(v+1)//2 for v in rows]
+        first=0
+        for t in range(0,n,3):
+            first+=rows[t]
+            assert all(0<=v<item['vertexCount'] for v in (first,first+rows[t+1],first+rows[t+2])),f'bad triangle index in {name}'
     for material in d['materials']:
         assert material['map'] is None or (root/material['map']).is_file(),material['map']
     assert all(0<=g['material']<len(d['materials']) and g['role'] in ('robot','object','room') for g in d['geoms'])

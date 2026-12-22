@@ -1,7 +1,7 @@
 const pendingScripts=new Map();
 globalThis.nudgeAssets??=Object.create(null);
 // Keep updated submission results in sync with the versioned application bundle.
-const assetURL=(url,suffix='')=>`${url}${suffix}${url==='data/results.json'?'?v=20261223':''}`;
+const assetURL=(url,suffix='')=>`${url}${suffix}${url==='data/results.json'?'?v=20261224':''}`;
 
 // Anonymous GitHub gives the page an opaque origin: classic scripts work,
 // but module imports and fetch require CORS headers that the host omits.

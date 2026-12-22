@@ -28,9 +28,6 @@ installed by `scripts/apply_hires_videos.py`). Folders that start with an unders
 Both viewers share model downloads. Ordinary hosts use gzip/fetch. Sandboxed
 hosts use classic script assets without needing CORS headers.
 
-`paper.pdf` is the arXiv version of the paper (December 2026). The page does not
-link to it yet.
-
 ## GitHub Pages
 
 In **Settings → Pages → Build and deployment**, select:
@@ -55,13 +52,13 @@ All runtime assets stay on the same host. A mirror must receive the new
 `index.html`, `site/`, and generated data/model scripts together.
 
 `scripts/browser-anonymous-check.js` tests a local build under the observed
-sandbox/CORS policy. The original fonts are retained; WOFF2 conversion preserves
+sandbox/CORS policy. Only the WOFF2 files are kept; get the original TTF and OTF files from the font projects. WOFF2 conversion preserves
 all glyphs, character mappings and advance widths. To regenerate a WOFF2 file,
 use FontTools 4.65.0 with Brotli 1.2.0:
 
 ```python
 from fontTools.ttLib import TTFont
-font = TTFont('fonts/Lato-Regular.ttf', recalcTimestamp=False)
+font = TTFont('Lato-Regular.ttf', recalcTimestamp=False)
 font.flavor = 'woff2'
 font.save('fonts/Lato-Regular.woff2')
 ```
@@ -72,7 +69,7 @@ the fonts; ordinary builds use the checked-in WOFF2 files.
 ## Implemented
 
 - Research-focused page, interactive five-stage method,
-  and 14 SVG plots regenerated from numerical data.
+  and 7 SVG plots regenerated from numerical data.
 - Matched physical NUDGE/naive trials: four cameras each, shared robot-time
   playhead, frame stepping, speed control, simultaneous videos and robot
   replays, linked orbit, and ended-video hold.
@@ -142,8 +139,8 @@ report. Export both methods for each pair into the same isolated output root:
 Replace `TRACE`, `TASK` and `SEED` with the corresponding report values. Run
 both exports sequentially per pair. Publishing verifies all four pairs before
 copying public assets and creates a native-video fallback for JavaScript-disabled
-browsers. It requires ffmpeg. The old pilot assets and validation reports remain
-historical; they are no longer offered by the viewer. The separate variable-delay
+browsers. It requires ffmpeg. The old pilot assets were removed (December 2026). Its
+validation reports in `docs/` remain as historical records. The separate variable-delay
 Spatial example has no matched naive baseline.
 
 ## Archived Gaussian experiment
@@ -151,8 +148,8 @@ Spatial example has no matched naive baseline.
 The Gaussian reconstruction was rejected for visual quality and removed from
 all public pages, assets, and dependencies. The website uses camera recordings
 and measured-joint mesh replay. Experiment files are retained locally under
-`preview/gaussian-pilot/`; historical findings remain in
-[the pilot report](docs/gaussian-pilot.md).
+`preview/gaussian-pilot/`; its report was removed
+from this repository (see the history).
 
 ## Layout
 
@@ -160,7 +157,7 @@ and measured-joint mesh replay. Experiment files are retained locally under
 index.html    project page at the Pages source root
 app.js, ...   browser scripts and styles
 vendor/       checked-in Three.js browser bundle
-models/, ...  deployable data, videos, fonts, figures and paper
+models/, ...  deployable data, videos, fonts and figures
 scripts/      build, local server, checks, and offline exporters
 docs/        design/evidence notes and reconstruction validation
 assets/       frozen source copies and internal provenance manifest
@@ -200,8 +197,7 @@ Internal provenance and source paths are excluded
 from the Pages build via `_config.yml`, and from the optional `dist/` export.
 Citation metadata remains undecided. The manuscript and original experiment files were not edited.
 
-Design: [guide](CODEX_PROJECT_WEBSITE_GUIDE.md),
-[research summary/design](docs/design-plan.md), [asset inventory](docs/asset-inventory.md).
+Design: [asset inventory](docs/asset-inventory.md).
 
 ## Final submission data and figures
 

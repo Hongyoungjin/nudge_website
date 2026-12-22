@@ -5,13 +5,6 @@
     "data/ablation.csv": "d336b6f52af9ef9ade01bf1ab19ea6159cf7f286a9693a618472fc513d1fa387"
   },
   "outputs": {
-    "figures/results/ablation.svg": "985e2700c77691af0002c2923a9589000ece712663189d8e279d53feb00330e5",
-    "figures/results/extreme-jerk.svg": "201401feb4bcd8b8eabbf67d8c7f97e3409865c54a59dd50fe077ed77b2344de",
-    "figures/results/extreme-success.svg": "b7e40fb045e2ceda192266bc93ec4a9f1a93ded2ade6bcff2404e319cdf241f8",
-    "figures/results/physical-arm_correction_deg-d25.svg": "6b723cfa1bf2377c77b039b0f2f84718c06ec8f0310e828e719158ae3c49f859",
-    "figures/results/physical-arm_correction_deg-dmin.svg": "5999268fd9c729bb36044872f01c3442ced5dfd4bb715880ed276748576e16dd",
-    "figures/results/physical-correction_ms-d25.svg": "5e51a48ef519e480ec082f12e6e2a631c2fc3bc10bb34df9f61d09d7867cb81f",
-    "figures/results/physical-correction_ms-dmin.svg": "dea7b307dd2c3b39a47e04eb75e3e3e54c57b0de995b0c8df8010470c09b5c7b",
     "figures/results/physical-success-d25.svg": "dd2af9853cb268a1bd1c81be6ae62ede3c916ff3008b53bda328e5b39a6c0cb6",
     "figures/results/physical-success-dmin.svg": "2de121ffc373f406c2d908580a36e535df2a484164d765fd83ac79b83c3d0271",
     "figures/results/trained-libero_10.svg": "261ac24b4cd7fb584b930ad6ef7f37e35d8c3e25dbcf0018303f45b9edc3d6cc",

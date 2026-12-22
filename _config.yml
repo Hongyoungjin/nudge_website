@@ -9,6 +9,5 @@ exclude:
   - dist
   - node_modules
   - README.md
-  - CODEX_PROJECT_WEBSITE_GUIDE.md
   - package.json
   - package-lock.json

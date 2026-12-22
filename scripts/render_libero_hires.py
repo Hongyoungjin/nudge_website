@@ -26,14 +26,11 @@ from libero.libero.envs import OffScreenRenderEnv
 REPO = Path(os.environ['NUDGE_REPO'])  # checkout that holds the recorded traces
 NUDGE = REPO / 'results/demo_larp_frozen_energy_20260908/eval/trained/libero_object/energy/traces/libero_object/d12/larp/traj'
 NAIVE = REPO / 'results/demo_larp_sparse_spectral_20260830/eval/confirm/libero_object/naive_async/traces/libero_object/d12/naive_async/traj'
-PILOT = REPO / 'results/agreement_magnitude_overnight_20260826/traces/libero_spatial/d8'
 JOBS = {}
 for task, seed in [(2, 36006), (5, 39002), (5, 39007), (9, 43001)]:
     JOBS[f'libero-object-{seed}-nudge'] = NUDGE / f'traj_{task}_seed{seed}.h5'
     JOBS[f'libero-object-{seed}-naive'] = NAIVE / f'traj_{task}_seed{seed}.h5'
 JOBS['libero-agentview'] = REPO / 'results/demo_larp_frozen_energy_20260908/eval/variable/iid_train_grid/energy/traces/libero_spatial/profile_iid_train_grid/larp/traj/traj_8_seed44002.h5'
-JOBS['libero-pilot-nudge-agentview'] = PILOT / 'larp/task5_seed29000.h5'
-JOBS['libero-pilot-naive-agentview'] = PILOT / 'naive_async/task5_seed29000.h5'
 SIZE, SUPERSAMPLE = 1024, 2
 
 
