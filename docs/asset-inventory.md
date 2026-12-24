@@ -90,8 +90,7 @@ or treat reruns as additional headline evidence.
 ## Other publication inputs
 
 - The author line uses the real author names.
-- The code release is at `https://github.com/Hongyoungjin/nudge`. The arXiv URL is added
-  when it exists.
+- The paper is at `https://arxiv.org/abs/2612.38437`. The page shows the code as coming soon.
 - Bundle font and robot-model license notices when those assets are introduced.
 - Current simulator imagery used inside conceptual figures is illustrative;
   it is not a selected-head baseline comparison.

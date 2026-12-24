@@ -195,7 +195,7 @@ add the nested repository as a gitlink or submodule.
 
 Internal provenance and source paths are excluded
 from the Pages build via `_config.yml`, and from the optional `dist/` export.
-Citation metadata remains undecided. The manuscript and original experiment files were not edited.
+The paper is arXiv 2612.38437, and the citation is at the end of the page. The manuscript and original experiment files were not edited.
 
 Design: [asset inventory](docs/asset-inventory.md).
 

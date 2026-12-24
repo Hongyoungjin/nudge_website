@@ -91,3 +91,5 @@ a:hover,.figure-links a:hover,.text-link:hover,.paper-resources a:hover{color:va
 #results :is(h3,summary,.results-toolbar),#idea summary{text-align:center}
 #results :is(.chart-legend,.figure-links,.results-toolbar label){justify-content:center}
 #results :is(figure.from-paper:not(.wide),.experiment-block>figure){max-width:none}
+.paper-resources{align-items:center}
+.bibtex{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;margin:12px 0 0;padding:16px 18px;background:#f4f1ed;border:1px solid var(--line);border-radius:4px;font-size:12.5px;line-height:1.55;color:var(--ink)}
